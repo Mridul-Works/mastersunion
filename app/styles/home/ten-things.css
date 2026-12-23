@@ -1,0 +1,216 @@
+/* Semantic classes for home/ten-things. Filled in by the class rename. */
+@layer components {
+  /* "Ten things worth knowing" deck: root section */
+  .chapter-deck {
+    @apply relative h-[clamp(30rem,70svh,35rem)] min-h-[40rem] overflow-hidden bg-[#0A0A0A] text-[#F1EFE7] select-none sm:h-[clamp(32rem,82svh,43.75rem)] md:h-[min(92dvh,820px)] md:min-h-0;
+  }
+
+  /* Chapter counter (top left) */
+  .chapter-deck__counter {
+    @apply pointer-events-none absolute left-5 top-5 z-30 font-mono text-[11px] tracking-[0.15em] text-[#F1EFE7]/70 md:left-10 md:top-6 md:text-[12px] md:text-[#888];
+  }
+  .chapter-deck__counter-current {
+    @apply inline-block;
+  }
+  .chapter-deck__counter-separator {
+    @apply mx-1 text-[#444];
+  }
+  .chapter-deck__counter-total {
+    @apply text-[#444];
+  }
+
+  /* Previous and next chapter buttons */
+  .chapter-deck__nav {
+    @apply pointer-events-auto max-md:!hidden absolute bottom-5 z-40 rounded-full border border-[#F1EFE7]/30 bg-[#111]/45 p-2.5 text-[#F1EFE7] backdrop-blur-sm transition hover:border-[#555] hover:bg-[#1a1a1a] disabled:pointer-events-none disabled:opacity-20 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:p-3;
+  }
+  .chapter-deck__nav--prev {
+    @apply left-5 md:left-8;
+  }
+  .chapter-deck__nav--next {
+    @apply right-5 md:right-8;
+  }
+
+  /* Mobile swipe hint */
+  .chapter-deck__swipe-hint {
+    @apply pointer-events-none absolute inset-x-0 bottom-6 z-30 flex items-center justify-center gap-3 md:hidden;
+  }
+  .chapter-deck__swipe-label {
+    @apply font-mono text-[10px] uppercase tracking-[0.25em] text-[#F1EFE7]/60;
+  }
+
+  /* Chapter progress dots */
+  .chapter-deck__dots {
+    @apply pointer-events-none absolute max-md:hidden inset-x-[76px] bottom-5 z-30 flex flex-col items-center gap-4 md:inset-x-0 md:bottom-7 md:px-6;
+  }
+  .chapter-deck__dots-row {
+    @apply flex w-full items-center justify-center gap-1 md:w-auto md:flex-wrap md:gap-2;
+  }
+  .chapter-deck__dot {
+    @apply pointer-events-auto h-11 min-w-0 flex-1 cursor-pointer rounded-none p-0 hover:bg-transparent md:h-6 md:w-8 md:flex-none;
+  }
+  .chapter-deck__dot-bar {
+    @apply block h-[2px] w-full transition-opacity;
+  }
+  .chapter-deck__dot-bar--active {
+    @apply bg-startup-ink;
+  }
+  .chapter-deck__dot-bar--inactive {
+    @apply bg-startup-muted/35;
+  }
+
+  /* Chapter slide: shared shell, used by the intro and the chapter slides */
+  .chapter-slide {
+    @apply absolute inset-0;
+  }
+  .chapter-slide--chapter {
+    @apply md:grid md:grid-cols-[1fr_48%];
+  }
+  .chapter-slide__clip {
+    @apply absolute inset-0;
+  }
+  .chapter-slide__cover {
+    @apply h-full w-full object-cover object-[38%_center];
+  }
+  .chapter-slide__tint {
+    @apply pointer-events-none absolute inset-0 bg-[#0A0A0A]/25 md:bg-[#0A0A0A]/15;
+  }
+  .chapter-slide__gradient-horizontal {
+    @apply pointer-events-none absolute inset-0 hidden md:block;
+  }
+  .chapter-slide__gradient-vertical {
+    @apply pointer-events-none absolute inset-0 hidden md:block;
+  }
+  .chapter-slide__gradient-mobile {
+    @apply pointer-events-none absolute inset-0 md:hidden;
+  }
+
+  /* Chapter slide: intro (cover image, headline, start button) */
+  .chapter-slide__watermark-frame {
+    @apply pointer-events-none absolute inset-0 hidden items-center justify-end overflow-hidden pr-[4vw] md:flex;
+  }
+  .chapter-slide__watermark {
+    @apply font-black leading-none tracking-tighter text-transparent;
+  }
+  .chapter-slide__layout {
+    @apply relative z-10 grid h-full grid-cols-1 md:grid-cols-[1fr_48%];
+  }
+  .chapter-slide__spacer {
+    @apply hidden md:block;
+  }
+  .chapter-slide__panel {
+    @apply relative z-10 flex flex-col justify-end px-5 pb-12 pt-10 sm:pb-20 sm:pt-16 md:justify-between md:pl-12 md:pr-[88px] md:py-14;
+  }
+  .chapter-slide__panel-spacer {
+    @apply mb-auto md:mb-0;
+  }
+  .chapter-slide__copy {
+    @apply w-full max-w-[420px] md:max-w-[605px] pb-2 pt-4 sm:pb-3 sm:pt-10 md:p-0;
+  }
+  .chapter-slide__headline {
+    @apply font-normal text-[#F1EFE7];
+  }
+  .chapter-slide__headline--spaced {
+    @apply mt-3 md:mt-5;
+  }
+  .chapter-slide__intro-body {
+    @apply mt-2 line-clamp-2 text-[12px] leading-[1.5] text-[#ddd] sm:mt-3 sm:line-clamp-3 sm:text-[12.5px] sm:leading-[1.6] md:mt-6 md:line-clamp-none md:text-[13.5px] md:leading-[1.7] md:text-[#bbb];
+  }
+  .chapter-slide__rule {
+    @apply mt-4 h-px w-16 bg-[#F1EFE7]/30 md:mt-7;
+  }
+  .chapter-slide__stat-row {
+    @apply mt-4 flex items-end gap-3 md:mt-5 md:gap-4;
+  }
+  .chapter-slide__stat-value {
+    @apply text-[24px] font-black leading-none md:text-[28px];
+  }
+  .chapter-slide__stat-label {
+    @apply pb-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#888];
+  }
+  .chapter-slide__cta {
+    @apply mt-5 inline-flex min-h-11 items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-[#F1EFE7] md:mt-0 md:text-[12px];
+  }
+  .chapter-slide__cta-label {
+    @apply relative;
+  }
+  .chapter-slide__cta-underline {
+    @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-100 bg-[#F1EFE7] transition-transform duration-500 group-hover:scale-x-0;
+  }
+  .chapter-slide__cta-arrow {
+    @apply transition-transform duration-500 group-hover:translate-x-1;
+  }
+  .chapter-slide__cta-icon {
+    @apply h-4 w-4;
+  }
+
+  /* Chapter slide: chapter (photo or gallery, copy, stats, chips) */
+  .chapter-slide__media {
+    @apply absolute inset-0 h-full w-full overflow-hidden md:relative md:inset-auto;
+  }
+  .chapter-slide__photo {
+    @apply flex h-full w-full items-center justify-center bg-[#151515];
+  }
+  .chapter-slide__gallery {
+    @apply relative h-full w-full;
+  }
+  .chapter-slide__image {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+  .chapter-slide__image--shifted {
+    @apply object-[52%_center] md:object-[48%_center];
+  }
+  .chapter-slide__image--centered {
+    @apply object-center;
+  }
+  .chapter-slide__placeholder {
+    @apply flex flex-col items-center gap-3;
+  }
+  .chapter-slide__placeholder-number {
+    @apply font-light italic text-[#F1EFE7]/12;
+  }
+  .chapter-slide__placeholder-caption {
+    @apply font-mono text-[10px] uppercase tracking-[0.3em] text-[#F1EFE7]/30;
+  }
+  .chapter-slide__food-lab {
+    @apply relative h-full w-full bg-[#151515];
+  }
+  .chapter-slide__food-lab-image {
+    @apply h-full w-full object-cover;
+  }
+  .chapter-slide__text {
+    @apply absolute inset-0 z-10 flex items-end px-5 pb-14 pt-12 md:relative md:inset-auto md:items-center md:pl-12 md:pr-[88px] md:pb-0 md:pt-0;
+  }
+  .chapter-slide__chapter-copy {
+    @apply w-full max-w-[420px] md:max-w-[605px] pb-2 pt-6 md:p-0;
+  }
+  .chapter-slide__eyebrow {
+    @apply text-[11px] uppercase tracking-[0.2em] text-[#888];
+  }
+  .chapter-slide__eyebrow-separator {
+    @apply mx-2 text-[#333];
+  }
+  .chapter-slide__body {
+    @apply mt-3 text-[12.5px] text-[#ddd] md:mt-6 md:text-[13.5px] md:text-[#bbb];
+  }
+  .chapter-slide__stats {
+    @apply mt-4 grid grid-cols-2 gap-x-4 gap-y-3 md:mt-7;
+  }
+  .chapter-slide__stat-caption {
+    @apply mt-1 font-mono text-[9px] uppercase text-startup-muted;
+  }
+  .chapter-slide__footer-note {
+    @apply mt-4;
+  }
+  .chapter-slide__external-link {
+    @apply mt-3 inline-flex items-center gap-2 border-b border-[#333] pb-1 text-[11px] uppercase tracking-[0.18em] text-[#bbb] transition-colors hover:border-[#F1EFE7] hover:text-[#F1EFE7];
+  }
+  .chapter-slide__external-icon {
+    @apply size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5;
+  }
+  .chapter-slide__chips {
+    @apply mt-4 hidden flex-wrap gap-2 sm:flex md:mt-6;
+  }
+  .chapter-slide__chip {
+    @apply border border-[#222] px-3 py-1 text-[10.5px] uppercase tracking-[0.15em] text-[#999];
+  }
+}

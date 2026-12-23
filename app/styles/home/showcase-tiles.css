@@ -1,0 +1,499 @@
+/* Semantic classes for home/showcase-tiles. Filled in by the class rename. */
+@layer components {
+  /* Shared tile aspect ratios (used by story, link and venture tiles) */
+  .story-tile--portrait {
+    @apply aspect-[4/5];
+  }
+
+  .story-tile--square {
+    @apply aspect-square;
+  }
+
+  .story-tile--tall {
+    @apply aspect-[3/4];
+  }
+
+  /* Image tile: logo or client image shown at its natural height */
+  .image-tile__img {
+    @apply w-auto max-w-full object-contain opacity-95 transition duration-300 hover:opacity-100;
+  }
+
+  /* Image tile: frame that crops the image to its visible pixels */
+  .image-tile__crop {
+    @apply relative block shrink-0 overflow-hidden;
+  }
+
+  .image-tile__crop-img {
+    @apply opacity-95;
+  }
+
+  /* Logo wall grid, one variant per size */
+  .logo-wall__grid--sm {
+    @apply grid grid-cols-3 gap-x-2 gap-y-2 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-4 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8;
+  }
+
+  .logo-wall__grid--md {
+    @apply grid grid-cols-3 gap-x-6 gap-y-8 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6;
+  }
+
+  .logo-wall__grid--lg {
+    @apply grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5;
+  }
+
+  /* Logo wall tile, one variant per size */
+  .logo-wall__tile--sm {
+    @apply flex h-12 items-center justify-center rounded-md border border-black/[0.05] bg-white px-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition hover:border-black/15 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] sm:h-14 sm:px-2;
+  }
+
+  .logo-wall__tile--md {
+    @apply flex h-20 items-center justify-center rounded-lg border border-black/[0.06] bg-white px-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition hover:border-black/15 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)];
+  }
+
+  .logo-wall__tile--lg {
+    @apply flex h-28 items-center justify-center rounded-lg border border-black/[0.06] bg-white px-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition hover:border-black/15 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)];
+  }
+
+  /* Logo wall filter tabs */
+  .logo-wall__filters {
+    @apply -mx-5 mb-4 flex items-center gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mb-6 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden;
+  }
+
+  .logo-wall__tab {
+    @apply inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium tracking-tight transition;
+  }
+
+  .logo-wall__tab--active {
+    @apply bg-black text-white;
+  }
+
+  .logo-wall__tab--idle {
+    @apply bg-black/[0.04] text-black/70 hover:bg-black/[0.08];
+  }
+
+  .logo-wall__tab-count {
+    @apply font-mono text-[10px];
+  }
+
+  .logo-wall__tab-count--active {
+    @apply text-white/60;
+  }
+
+  .logo-wall__tab-count--idle {
+    @apply text-black/40;
+  }
+
+  /* Faculty grid: tab list on the left, carousel on the right */
+  .faculty-grid {
+    @apply grid min-w-0 gap-6 md:grid-cols-2 md:gap-8;
+  }
+
+  .faculty-grid__column {
+    @apply flex min-w-0 flex-col;
+  }
+
+  /* Faculty grid header row ("The 40 / 30 / 30 mix" and "Show all") */
+  .faculty-grid__header {
+    @apply flex items-baseline justify-between border-b pb-2;
+  }
+
+  .faculty-grid__header--dark {
+    @apply border-white/10;
+  }
+
+  .faculty-grid__header--light {
+    @apply border-black/10;
+  }
+
+  .faculty-grid__label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.22em];
+  }
+
+  .faculty-grid__label--dark {
+    @apply text-foreground/45;
+  }
+
+  .faculty-grid__label--light {
+    @apply text-black/40;
+  }
+
+  .faculty-grid__show-all {
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em] transition;
+  }
+
+  .faculty-grid__show-all--dark {
+    @apply text-foreground/55 hover:text-foreground;
+  }
+
+  .faculty-grid__show-all--light {
+    @apply text-black/45 hover:text-black;
+  }
+
+  /* Faculty grid tab list */
+  .faculty-grid__list {
+    @apply divide-y border-b;
+  }
+
+  .faculty-grid__list--dark {
+    @apply divide-white/10 border-white/10;
+  }
+
+  .faculty-grid__list--light {
+    @apply divide-black/10 border-black/10;
+  }
+
+  .faculty-grid__tab {
+    @apply relative w-full overflow-hidden px-4 py-3.5 text-left transition-colors duration-300 sm:py-5 md:px-5;
+  }
+
+  .faculty-grid__tab--active-dark {
+    @apply bg-white/[0.06];
+  }
+
+  .faculty-grid__tab--active-light {
+    @apply bg-[#111];
+  }
+
+  .faculty-grid__tab--idle-dark {
+    @apply bg-transparent hover:bg-white/[0.04];
+  }
+
+  .faculty-grid__tab--idle-light {
+    @apply bg-transparent hover:bg-black/[0.03];
+  }
+
+  /* Faculty grid tab: left accent bar */
+  .faculty-grid__tab-bar {
+    @apply absolute inset-y-0 left-0 w-[3px] transition-all duration-300;
+  }
+
+  .faculty-grid__tab-bar--active {
+    @apply bg-[var(--school-highlight,#C9A84C)];
+  }
+
+  .faculty-grid__tab-bar--idle-dark {
+    @apply bg-transparent group-hover:bg-white/15;
+  }
+
+  .faculty-grid__tab-bar--idle-light {
+    @apply bg-transparent group-hover:bg-black/15;
+  }
+
+  /* Faculty grid tab: percentage, title, count and description */
+  .faculty-grid__tab-main {
+    @apply flex items-start gap-5;
+  }
+
+  .faculty-grid__pct {
+    @apply min-w-[62px] text-[29px] font-semibold leading-none tracking-normal transition-colors sm:min-w-[74px] sm:text-[34px] md:text-[40px];
+  }
+
+  .faculty-grid__pct--active {
+    @apply text-white;
+  }
+
+  .faculty-grid__pct--idle-dark {
+    @apply text-foreground;
+  }
+
+  .faculty-grid__pct--idle-light {
+    @apply text-black;
+  }
+
+  .faculty-grid__tab-text {
+    @apply min-w-0 flex-1;
+  }
+
+  .faculty-grid__tab-row {
+    @apply flex items-center justify-between gap-3;
+  }
+
+  .faculty-grid__tab-title {
+    @apply text-[13px] font-semibold tracking-tight;
+  }
+
+  .faculty-grid__tab-title--active {
+    @apply text-white;
+  }
+
+  .faculty-grid__tab-title--idle-dark {
+    @apply text-foreground;
+  }
+
+  .faculty-grid__tab-title--idle-light {
+    @apply text-black;
+  }
+
+  .faculty-grid__tab-count {
+    @apply shrink-0 font-mono text-[10px] tabular-nums;
+  }
+
+  .faculty-grid__tab-count--active {
+    @apply text-white/45;
+  }
+
+  .faculty-grid__tab-count--idle-dark {
+    @apply text-foreground/40;
+  }
+
+  .faculty-grid__tab-count--idle-light {
+    @apply text-black/35;
+  }
+
+  .faculty-grid__tab-desc {
+    @apply mt-1.5 text-[12px] leading-snug;
+  }
+
+  .faculty-grid__tab-desc--active {
+    @apply text-white/70;
+  }
+
+  .faculty-grid__tab-desc--idle-dark {
+    @apply text-foreground/60;
+  }
+
+  .faculty-grid__tab-desc--idle-light {
+    @apply text-black/55;
+  }
+
+  /* Faculty carousel: mobile swipe rail, desktop paged rail and pager */
+  .faculty-carousel {
+    @apply relative min-w-0 overflow-hidden;
+  }
+
+  .faculty-carousel__rail--mobile {
+    @apply flex w-full min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden overscroll-x-contain;
+  }
+
+  .faculty-carousel__rail--desktop {
+    @apply hidden lg:flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain;
+  }
+
+  .faculty-carousel__card {
+    @apply w-[46vw] max-w-[220px] shrink-0 snap-start sm:w-[30vw];
+  }
+
+  .faculty-carousel__page {
+    @apply w-full flex-shrink-0 snap-start;
+  }
+
+  .faculty-carousel__page-grid {
+    @apply grid grid-cols-4 gap-3;
+  }
+
+  .faculty-carousel__controls {
+    @apply mt-4 hidden items-center justify-between lg:flex;
+  }
+
+  .faculty-carousel__counter {
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em];
+  }
+
+  .faculty-carousel__counter--dark {
+    @apply text-foreground/55;
+  }
+
+  .faculty-carousel__counter--light {
+    @apply text-black/50;
+  }
+
+  .faculty-carousel__buttons {
+    @apply flex gap-2;
+  }
+
+  .faculty-carousel__nav {
+    @apply flex h-9 w-9 items-center justify-center border transition disabled:opacity-30;
+  }
+
+  .faculty-carousel__nav--dark {
+    @apply border-white/15 text-foreground hover:border-white/50 disabled:hover:border-white/15;
+  }
+
+  .faculty-carousel__nav--light {
+    @apply border-black/15 text-black hover:border-black disabled:hover:border-black/15;
+  }
+
+  /* Testimonial film strip: hairline guide grid of equal cells (2 cols phone, 3 tablet, 6 desktop) */
+  .film-strip {
+    @apply py-4 sm:py-6;
+  }
+
+  .film-strip__grid {
+    @apply grid grid-cols-2 gap-px border-y border-foreground/10 bg-foreground/10 md:grid-cols-3 lg:grid-cols-6;
+  }
+
+  .film-strip__cell {
+    @apply m-0 flex flex-col bg-background;
+  }
+
+  .film-strip__frame {
+    @apply relative aspect-[3/4] w-full overflow-hidden bg-muted;
+  }
+
+  .film-strip__photo {
+    @apply absolute inset-0 h-full w-full object-cover object-top grayscale contrast-[1.05] transition-[filter,transform] duration-500 ease-out group-hover/alum:grayscale-0 group-hover/alum:scale-[1.04];
+  }
+
+  .film-strip__index {
+    @apply absolute right-2 top-2 font-mono text-[9px] font-semibold tracking-[0.18em] text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.6)];
+  }
+
+  /* Gradient edge line that grows on hover */
+  .film-strip__edge {
+    @apply absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/alum:scale-x-100;
+  }
+
+  .film-strip__caption {
+    @apply flex flex-1 flex-col px-3 pb-4 pt-3;
+  }
+
+  .film-strip__name {
+    @apply truncate text-[13px] font-semibold leading-tight text-foreground;
+  }
+
+  .film-strip__role {
+    @apply mt-2 truncate text-[10px] uppercase leading-snug tracking-[0.14em] text-foreground/60;
+  }
+
+  .film-strip__company {
+    @apply mt-0.5 truncate text-[10px] uppercase leading-snug tracking-[0.14em] text-foreground/40;
+  }
+
+  /* Story tile: stat and CTA tiles in the campus board */
+  .story-tile {
+    @apply relative flex flex-col justify-between break-inside-avoid p-3 sm:p-5;
+  }
+
+  .story-tile__header {
+    @apply hidden items-start justify-between gap-3 sm:flex;
+  }
+
+  .story-tile__note {
+    @apply text-[10px] font-medium uppercase tracking-[0.18em];
+  }
+
+  .story-tile__delta {
+    @apply rounded-full border px-2 py-[3px] text-[9px] font-medium tracking-[0.06em];
+  }
+
+  .story-tile__value {
+    @apply whitespace-nowrap text-[clamp(1.25rem,6.1vw,1.7rem)] font-medium leading-none tracking-[-0.045em] sm:text-[clamp(2.2rem,5.5vw,3.6rem)] sm:tracking-[-0.05em];
+  }
+
+  .story-tile__label {
+    @apply mt-2 max-w-[15ch] text-[11.5px] font-normal leading-[1.18] tracking-[-0.01em] sm:mt-3 sm:text-[clamp(0.95rem,1.5vw,1.3rem)] sm:tracking-[-0.02em];
+  }
+
+  .story-tile__brand {
+    @apply hidden text-[11px] uppercase tracking-[0.18em] sm:block;
+  }
+
+  /* Link tile: "Build here" call-to-action tile */
+  .link-tile {
+    @apply relative flex flex-col items-start justify-between overflow-hidden break-inside-avoid p-3 sm:p-5 transition-transform duration-500 hover:scale-[1.01];
+  }
+
+  .link-tile__eyebrow {
+    @apply hidden text-[10px] font-medium uppercase tracking-[0.18em] sm:block;
+  }
+
+  .link-tile__text {
+    @apply min-w-0;
+  }
+
+  .link-tile__headline {
+    @apply text-base font-medium leading-none tracking-normal sm:text-[clamp(1.6rem,4.2vw,2.7rem)] sm:tracking-[-0.04em];
+  }
+
+  .link-tile__body {
+    @apply mt-1.5 max-w-[18ch] text-[9px] leading-[1.2] sm:mt-2 sm:text-[clamp(0.85rem,1.3vw,1.05rem)] sm:leading-[1.25];
+  }
+
+  .link-tile__body-short {
+    @apply sm:hidden;
+  }
+
+  .link-tile__body-full {
+    @apply hidden sm:inline;
+  }
+
+  .link-tile__footer {
+    @apply mt-2 flex items-center gap-1.5 sm:mt-5 sm:gap-2;
+  }
+
+  .link-tile__cta {
+    @apply text-[7px] font-semibold uppercase tracking-[0.06em] min-[360px]:text-[8px] sm:text-[11px] sm:tracking-[0.14em];
+  }
+
+  .link-tile__arrow {
+    @apply inline-flex size-5 shrink-0 items-center justify-center rounded-full border transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-7;
+  }
+
+  .link-tile__arrow-icon {
+    @apply size-3 sm:size-3.5;
+  }
+
+  /* Venture tile: student startup photo card */
+  .venture-tile {
+    @apply relative overflow-hidden break-inside-avoid;
+  }
+
+  .venture-tile__photo {
+    @apply absolute inset-0 size-full transition-transform duration-700 group-hover:scale-[1.03];
+  }
+
+  .venture-tile__photo--contain {
+    @apply object-contain object-center bg-[#E6E2DC];
+  }
+
+  .venture-tile__photo--cover {
+    @apply object-cover object-[50%_30%];
+  }
+
+  .venture-tile__shade-top {
+    @apply absolute inset-x-0 top-0 h-[20%] bg-gradient-to-b from-black/70 via-black/25 to-transparent sm:h-[28%];
+  }
+
+  .venture-tile__shade-bottom {
+    @apply absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-black/85 via-black/50 to-transparent sm:h-[45%];
+  }
+
+  .venture-tile__top-bar {
+    @apply absolute inset-x-0 top-0 flex items-start justify-between gap-1 px-2 pt-1.5 sm:gap-3 sm:px-4 sm:pt-3;
+  }
+
+  .venture-tile__logo {
+    @apply h-2.5 w-auto max-w-[46px] object-contain object-left brightness-0 invert opacity-90 sm:h-3.5 sm:max-w-[92px];
+  }
+
+  .venture-tile__company-fallback {
+    @apply text-[8px] font-medium uppercase tracking-[0.18em] text-white/90 sm:text-[10px];
+  }
+
+  .venture-tile__stage {
+    @apply hidden text-[10px] uppercase tracking-[0.16em] text-white/80 sm:inline-block;
+  }
+
+  .venture-tile__caption {
+    @apply absolute inset-x-0 bottom-0 px-2 pb-1.5 sm:px-4 sm:pb-3;
+  }
+
+  .venture-tile__caption-row {
+    @apply flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-end sm:justify-between sm:gap-3;
+  }
+
+  .venture-tile__title-block {
+    @apply min-w-0;
+  }
+
+  .venture-tile__company {
+    @apply truncate text-[10px] font-normal leading-[1.05] tracking-normal text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] sm:text-[clamp(0.95rem,1.6vw,1.35rem)] sm:tracking-[-0.035em];
+  }
+
+  .venture-tile__sector {
+    @apply mt-0.5 hidden text-[10px] uppercase tracking-[0.14em] text-white/75 sm:block;
+  }
+
+  .venture-tile__raised {
+    @apply shrink-0 text-[8px] font-medium leading-none tracking-normal text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] sm:text-[13px] sm:tracking-[-0.03em] sm:text-white;
+  }
+}

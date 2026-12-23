@@ -1,0 +1,115 @@
+/* Semantic classes for home/home-sections. Filled in by the class rename. */
+@layer components {
+  /* Wrapper for the sections below the hero */
+  .landing__sections {
+    @apply bg-white pb-24 text-black md:pb-0;
+  }
+
+  /* Pedagogy (Campus Radio) section wrapper */
+  .landing__pedagogy {
+    @apply relative;
+  }
+
+  /* Campus stories rail (news section) */
+  .campus-stories {
+    @apply bg-white;
+  }
+
+  .campus-stories__inner {
+    @apply mx-auto max-w-[1440px] px-5 py-7 sm:py-9 md:px-10 md:py-16;
+  }
+
+  .campus-stories__header {
+    @apply mb-5 flex flex-col gap-3 sm:mb-8 sm:gap-4 md:flex-row md:items-end md:justify-between;
+  }
+
+  .campus-stories__eyebrow {
+    @apply mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-black/50;
+  }
+
+  .campus-stories__title {
+    @apply text-[clamp(1.55rem,7vw,3.25rem)] font-semibold leading-[1.05] tracking-tight text-black sm:text-[clamp(1.75rem,4vw,3.25rem)];
+  }
+
+  .campus-stories__title-accent {
+    @apply italic font-light;
+  }
+
+  .campus-stories__aside {
+    @apply flex items-end justify-between gap-4 md:flex-col md:items-end;
+  }
+
+  .campus-stories__intro {
+    @apply max-w-[28ch] text-[13px] font-medium leading-snug text-black/60;
+  }
+
+  .campus-stories__nav {
+    @apply flex gap-2;
+  }
+
+  /* Previous and next arrow buttons */
+  .campus-stories__nav-button {
+    @apply rounded-none border-black/10 bg-transparent text-black hover:bg-black/5;
+  }
+
+  .campus-stories__nav-icon {
+    @apply size-4 text-black/60;
+  }
+
+  .campus-stories__rail-wrap {
+    @apply relative;
+  }
+
+  /* Horizontal scrolling track of story cards */
+  .campus-stories__rail {
+    @apply -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden overscroll-x-contain;
+  }
+
+  .campus-stories__card {
+    @apply w-[86vw] max-w-[430px] flex-shrink-0 snap-start p-5 md:w-[calc(50%-8px)] md:max-w-[560px];
+  }
+
+  .campus-stories__card-meta {
+    @apply flex items-center gap-2;
+  }
+
+  .campus-stories__tag {
+    @apply bg-black px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-white;
+  }
+
+  .campus-stories__date {
+    @apply text-[9px] font-semibold uppercase tracking-[0.12em] text-black/50;
+  }
+
+  .campus-stories__media {
+    @apply relative mt-3 aspect-video overflow-hidden bg-black/5;
+  }
+
+  .campus-stories__image {
+    @apply h-full w-full object-cover;
+  }
+
+  .campus-stories__card-title {
+    @apply mt-4 text-[1rem] font-medium leading-[1.25] tracking-tight text-black;
+  }
+
+  .campus-stories__card-summary {
+    @apply mt-3 max-w-[52ch] text-[12px] leading-relaxed text-black/60;
+  }
+
+  .campus-stories__card-link {
+    @apply mt-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-black underline underline-offset-4 decoration-black/20 transition-colors hover:decoration-black;
+  }
+
+  .campus-stories__card-arrow {
+    @apply size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5;
+  }
+
+  .campus-stories__footer {
+    @apply mt-5 flex justify-center sm:mt-7;
+  }
+
+  .campus-stories__browse-link {
+    @apply font-sans border-b-2 border-black pb-1 text-xs font-semibold uppercase tracking-[0.3em] text-black transition-colors hover:border-black/50 hover:text-black/60;
+  }
+}

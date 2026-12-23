@@ -1,26 +1,38 @@
+/* Layer order is declared before Tailwind so every layer below keeps this order. */
+@layer theme, base, components, utilities;
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/theme.css";
+@import "./styles/utilities.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Semantic component classes (each built from Tailwind utilities with @apply).
+   Order matters: a component's own classes come before the classes of the
+   components that use it, so a class passed in from outside wins, as it did
+   when tailwind-merge resolved the utility lists. */
+@import "./styles/ui/primitives.css";
+@import "./styles/site/shared.css";
+@import "./styles/site/apply-dialog.css";
+@import "./styles/site/events.css";
+@import "./styles/site/student-chat.css";
+@import "./styles/site/navigation.css";
+@import "./styles/site/top-bar.css";
+@import "./styles/site/footer.css";
+@import "./styles/home/showcase-core.css";
+@import "./styles/home/showcase-tiles.css";
+@import "./styles/home/campus-radio.css";
+@import "./styles/home/showcase.css";
+@import "./styles/home/ten-things.css";
+@import "./styles/home/student-life.css";
+@import "./styles/home/events-section.css";
+@import "./styles/home/program-chat.css";
+@import "./styles/home/programme-finder.css";
+@import "./styles/home/prospectus-fab.css";
+@import "./styles/home/home-sections.css";
+@import "./styles/home/home-page.css";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Handwritten styles carried over from mastersunion.org. They are unlayered, so they
+   win over every layer above exactly as they do on the live site. Order matters:
+   site.css is the live site's main sheet, components.css its component sheet. */
+@import "./styles/site.css";
+@import "./styles/components.css";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}

@@ -1,0 +1,272 @@
+/* Semantic classes for home/showcase. Filled in by the class rename. */
+@layer components {
+  /* Student ventures funding board */
+  .ventures-board {
+    @apply mt-3 border-t border-black/10 pb-5 pt-3 sm:mt-4 sm:pb-8 sm:pt-4 md:pb-14;
+  }
+
+  /* Ventures board header row (title and "See all" link) */
+  .ventures-board__header {
+    @apply mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3;
+  }
+
+  /* Ventures board small eyebrow line */
+  .ventures-board__eyebrow {
+    @apply font-mono text-[9px] uppercase tracking-[0.28em] text-black/40;
+  }
+
+  /* Ventures board heading */
+  .ventures-board__title {
+    @apply mb-3 mt-1.5 text-[clamp(1.5rem,7vw,3rem)] font-bold leading-[0.98] tracking-normal text-black sm:mb-5 sm:mt-2 sm:text-[clamp(1.7rem,4vw,3rem)] sm:tracking-[-0.035em];
+  }
+
+  /* Ventures board heading, italic serif part */
+  .ventures-board__title-accent {
+    @apply font-normal italic text-black;
+  }
+
+  /* Ventures board "See all ventures" pill link */
+  .ventures-board__cta {
+    @apply inline-flex items-center gap-2 rounded-full border border-black/15 px-3 py-1.5 text-[10px] font-semibold tracking-[0.02em] text-black transition-colors hover:bg-black hover:text-white;
+  }
+
+  /* Arrow icon inside the "See all ventures" link */
+  .ventures-board__cta-icon {
+    @apply size-3;
+  }
+
+  /* Ventures board mobile masonry columns */
+  .ventures-board__mobile-grid {
+    @apply columns-3 gap-[3px] sm:columns-4 xl:hidden;
+  }
+
+  /* One tile in the mobile masonry */
+  .ventures-board__mobile-tile {
+    @apply mb-[3px] inline-block w-full break-inside-avoid align-top;
+  }
+
+  /* Ventures board desktop five-column grid */
+  .ventures-board__desktop-grid {
+    @apply hidden grid-cols-5 gap-[3px] xl:grid;
+  }
+
+  /* One column of the desktop grid */
+  .ventures-board__desktop-column {
+    @apply flex flex-col gap-[3px];
+  }
+
+  /* Vertical gap above the ventures board section */
+  .ventures-board__spacer {
+    @apply mt-5 sm:mt-8;
+  }
+
+  /* Shark Tank feature panel */
+  .shark-tank {
+    @apply relative overflow-hidden text-foreground;
+  }
+
+  /* Vertical gap above the Shark Tank panel */
+  .shark-tank__spacer {
+    @apply mt-5 sm:mt-8;
+  }
+
+  /* Decorative colour glow behind the Shark Tank panel */
+  .shark-tank__glow {
+    @apply pointer-events-none absolute inset-0;
+  }
+
+  /* Shark Tank two-column body (copy, divider, logo grid) */
+  .shark-tank__body {
+    @apply relative grid gap-4 p-4 sm:gap-6 sm:p-6 md:grid-cols-[minmax(0,300px)_1px_1fr] md:items-center md:gap-9 md:p-9;
+  }
+
+  /* Shark Tank "Featured on" eyebrow */
+  .shark-tank__eyebrow {
+    @apply font-mono text-[10px] font-bold uppercase tracking-[0.34em] text-[#C9A34E];
+  }
+
+  /* Shark Tank "Shark Tank India." title */
+  .shark-tank__title {
+    @apply mt-3 text-[clamp(1.7rem,3vw,2.35rem)] font-bold uppercase leading-[0.95] tracking-[-0.015em];
+  }
+
+  /* Shark Tank intro paragraph */
+  .shark-tank__intro {
+    @apply mt-3 max-w-[30ch] text-[12.5px] leading-relaxed text-white/60;
+  }
+
+  /* Shark Tank "ventures on air" counter pill */
+  .shark-tank__count {
+    @apply mt-4 inline-flex items-center gap-2 border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-white/70;
+  }
+
+  /* Gold dot inside the counter pill */
+  .shark-tank__count-dot {
+    @apply h-1.5 w-1.5 rounded-full bg-[#F5CE4B];
+  }
+
+  /* Vertical divider between copy and logo grid (desktop only) */
+  .shark-tank__divider {
+    @apply hidden h-full w-px bg-white/10 md:block;
+  }
+
+  /* Shark Tank logo grid */
+  .shark-tank__logo-grid {
+    @apply grid grid-cols-2 gap-px overflow-hidden bg-border sm:grid-cols-3;
+  }
+
+  /* One venture cell in the Shark Tank logo grid */
+  .shark-tank__logo-cell {
+    @apply flex h-16 items-center justify-center bg-card px-3 sm:h-[92px] sm:px-4;
+  }
+
+  /* Text fallback when a venture has no logo */
+  .shark-tank__logo-fallback {
+    @apply text-[11px] font-semibold text-muted-foreground;
+  }
+
+  /* Consumer brand logo marquee grid */
+  .logo-marquee {
+    @apply grid grid-cols-4 gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 md:grid-cols-8;
+  }
+
+  /* Vertical gap above the logo marquee */
+  .logo-marquee__spacer {
+    @apply mt-5 sm:mt-8;
+  }
+
+  /* One logo cell in the marquee (hover tints the background) */
+  .logo-marquee__cell {
+    @apply flex h-16 items-center justify-center bg-white px-2 transition-colors duration-300 hover:bg-[#F8F5F0] sm:h-[92px] sm:px-4;
+  }
+
+  /* Logo image inside a marquee cell (greyscale until hovered) */
+  .logo-marquee__logo {
+    @apply max-h-9 w-auto max-w-[85%] object-contain opacity-55 grayscale transition duration-300 group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0;
+  }
+
+  /* Full-screen video dialog backdrop */
+  .video-modal {
+    @apply fixed inset-0 z-[130] grid place-items-center bg-black/85 p-4 backdrop-blur-sm;
+  }
+
+  /* Video dialog panel */
+  .video-modal__panel {
+    @apply relative w-full max-w-[980px] overflow-hidden rounded-2xl bg-black shadow-2xl;
+  }
+
+  /* Video dialog close button */
+  .video-modal__close {
+    @apply absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30;
+  }
+
+  /* 16:9 frame that holds the video dialog media */
+  .video-modal__frame {
+    @apply aspect-video w-full;
+  }
+
+  /* Iframe or video element filling the video dialog frame */
+  .video-modal__media {
+    @apply h-full w-full;
+  }
+
+  /* Career series film card, italic accent in the title */
+  .career-film__accent {
+    @apply font-normal;
+  }
+
+  /* Entrepreneurship film card title line */
+  .ventures-film__line {
+    @apply block;
+  }
+
+  /* Entrepreneurship film card title, italic accent line */
+  .ventures-film__accent {
+    @apply font-normal;
+  }
+
+  /* Founder quote panel section */
+  .founder-quote {
+    @apply bg-background;
+  }
+
+  /* Founder quote centred container */
+  .founder-quote__container {
+    @apply mx-auto max-w-[1440px] px-5 py-5 md:px-10 md:py-7 lg:py-9;
+  }
+
+  /* Founder quote dark panel */
+  .founder-quote__panel {
+    @apply relative overflow-hidden bg-founder-quote-surface;
+  }
+
+  /* Founder quote two-column grid (copy and photo) */
+  .founder-quote__grid {
+    @apply grid min-h-[340px] grid-cols-[minmax(0,58%)_minmax(0,42%)] md:min-h-[300px] md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:min-h-[340px];
+  }
+
+  /* Founder quote text column */
+  .founder-quote__copy {
+    @apply relative z-10 flex min-w-0 flex-col justify-center p-4 pr-1 sm:p-5 sm:pr-2 md:p-8 lg:p-10;
+  }
+
+  /* Founder quote text block width limit */
+  .founder-quote__text {
+    @apply max-w-[44ch];
+  }
+
+  /* Quote mark icon above the founder quote */
+  .founder-quote__icon {
+    @apply mb-3 size-5 text-white/35 md:mb-4 md:size-6;
+  }
+
+  /* Founder quote text */
+  .founder-quote__quote {
+    @apply text-[1.15rem] font-normal leading-[1.12] tracking-tight text-white sm:text-[1.5rem] md:text-[2rem] lg:text-[2.35rem];
+  }
+
+  /* Italic serif part of the founder quote */
+  .founder-quote__quote-accent {
+    @apply italic text-white/75;
+  }
+
+  /* Founder name and role row */
+  .founder-quote__attribution {
+    @apply mt-4 flex items-center gap-3 md:mt-5 md:gap-4;
+  }
+
+  /* Short gradient rule before the founder name */
+  .founder-quote__rule {
+    @apply hidden h-px w-10 sm:block md:w-12;
+  }
+
+  /* Founder name */
+  .founder-quote__name {
+    @apply font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 md:text-[11px] md:tracking-[0.2em];
+  }
+
+  /* Founder role line */
+  .founder-quote__role {
+    @apply mt-0.5 font-sans text-[8px] uppercase tracking-[0.12em] text-white/55 md:text-[9px] md:tracking-[0.18em];
+  }
+
+  /* Founder photo column */
+  .founder-quote__photo-col {
+    @apply relative min-w-0;
+  }
+
+  /* Founder photo */
+  .founder-quote__photo {
+    @apply absolute inset-0 h-full w-full object-cover object-[55%_15%] sm:object-[56%_center] md:object-center;
+  }
+
+  /* Fade from the panel colour into the founder photo */
+  .founder-quote__shade {
+    @apply absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-founder-quote-surface to-transparent sm:w-full sm:via-founder-quote-surface/25;
+  }
+
+  /* Vertical gap above the recruiter logo wall */
+  .recruiter-wall__spacer {
+    @apply mt-5 sm:mt-8;
+  }
+}

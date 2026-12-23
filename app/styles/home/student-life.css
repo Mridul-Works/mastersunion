@@ -1,0 +1,174 @@
+/* Semantic classes for home/student-life. Filled in by the class rename. */
+@layer components {
+  /* Student life section: intro heading and copy */
+  .campus-life {
+    @apply relative w-full bg-[#F5F3EE] text-[#1A211A];
+  }
+  .campus-life__inner {
+    @apply mx-auto max-w-[1440px] px-5 pt-7 sm:pt-9 md:px-10 md:pt-14;
+  }
+  .campus-life__header {
+    @apply grid grid-cols-1 items-end gap-5 md:grid-cols-[1.05fr_0.95fr] md:gap-10;
+  }
+  .campus-life__eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.32em] text-[#1A211A]/50;
+  }
+  .campus-life__title {
+    @apply mt-2 text-[clamp(1.65rem,7vw,3.75rem)] font-semibold leading-[1.04] sm:mt-3 sm:text-[clamp(2rem,4.6vw,3.75rem)] md:mt-5;
+  }
+  .campus-life__title-accent {
+    @apply italic font-light text-[#1A211A]/80;
+  }
+  .campus-life__intro {
+    @apply md:pl-10;
+  }
+  .campus-life__intro-text {
+    @apply text-[13px] leading-[1.6] text-[#1A211A]/70 md:text-[15px] md:leading-[1.75];
+  }
+
+  /* Student life stage: dark slider frame */
+  .campus-life__stage {
+    @apply relative mt-5 h-[clamp(28rem,64svh,34rem)] min-h-0 w-full overflow-hidden bg-background text-foreground max-md:mb-16 sm:mt-6 sm:h-[clamp(31rem,78svh,41.25rem)] md:mt-8 md:h-[min(720px,82dvh)];
+  }
+
+  /* Slide counter (top left) */
+  .campus-life__counter {
+    @apply pointer-events-none absolute left-5 top-5 z-30 font-mono text-[11px] tracking-[0.18em] text-white/75 md:left-8 md:top-6 md:text-[12px];
+  }
+  .campus-life__counter-current {
+    @apply inline-block;
+  }
+  .campus-life__counter-separator {
+    @apply mx-1 text-white/25;
+  }
+  .campus-life__counter-total {
+    @apply text-white/25;
+  }
+
+  /* Chapter label (top centre) */
+  .campus-life__chapter-label {
+    @apply pointer-events-none absolute inset-x-16 top-5 z-30 max-md:hidden text-right md:inset-x-0 md:top-6 md:text-center;
+  }
+  .campus-life__chapter-name {
+    @apply truncate text-[9px] uppercase tracking-[0.16em] text-white/65 md:text-[10px] md:tracking-[0.28em];
+  }
+  .campus-life__chapter-time {
+    @apply hidden md:inline;
+  }
+
+  /* Slide progress dots */
+  .campus-life__dots {
+    @apply pointer-events-none absolute inset-x-0 bottom-5 z-30 flex flex-col items-center gap-4 px-6 max-md:hidden md:bottom-6;
+  }
+  .campus-life__dots-row {
+    @apply flex items-center gap-2;
+  }
+  .campus-life__dot {
+    @apply pointer-events-auto h-11 w-10 cursor-pointer rounded-none p-0 hover:bg-transparent;
+  }
+  .campus-life__dot-bar {
+    @apply block h-[2px] w-full transition-colors duration-300;
+  }
+  .campus-life__dot-bar--active {
+    @apply bg-foreground;
+  }
+  .campus-life__dot-bar--inactive {
+    @apply bg-foreground/35 group-hover:bg-foreground/70;
+  }
+
+  /* Mobile swipe hint */
+  .campus-life__swipe {
+    @apply pointer-events-none absolute inset-x-0 z-30 flex items-center justify-center gap-3 md:hidden bottom-[calc(50%+10px)];
+  }
+  .campus-life__swipe-label {
+    @apply font-mono text-[10px] uppercase tracking-[0.25em] text-white/60;
+  }
+
+  /* Previous and next slide buttons */
+  .campus-life__nav {
+    @apply !absolute bottom-5 z-40 max-md:!hidden cursor-pointer rounded-full p-0 hover:bg-transparent focus-visible:ring-2 focus-visible:ring-ring md:bottom-auto md:top-1/2 md:-translate-y-1/2;
+  }
+  .campus-life__nav--prev {
+    @apply left-5 md:left-8;
+  }
+  .campus-life__nav--next {
+    @apply right-5 md:right-8;
+  }
+  .campus-life__nav-icon {
+    @apply size-6;
+  }
+
+  /* Student life slide: image half, text half */
+  .campus-life-slide__frame {
+    @apply absolute inset-0 md:grid md:grid-cols-[1fr_600px];
+  }
+  .campus-life-slide__media {
+    @apply absolute inset-x-0 top-0 h-[50%] overflow-hidden md:relative md:inset-auto md:h-auto;
+  }
+  .campus-life-slide__clip {
+    @apply absolute inset-0;
+  }
+  .campus-life-slide__image {
+    @apply h-full w-full object-cover;
+  }
+  .campus-life-slide__image--right {
+    @apply object-right;
+  }
+  .campus-life-slide__image--center {
+    @apply object-center;
+  }
+  .campus-life-slide__gradient-horizontal {
+    @apply absolute inset-0 hidden md:block;
+  }
+  .campus-life-slide__gradient-vertical {
+    @apply absolute inset-0 hidden md:block;
+  }
+  .campus-life-slide__fade {
+    @apply absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0A0A0A] to-transparent md:hidden;
+  }
+  .campus-life-slide__text {
+    @apply absolute inset-x-0 bottom-0 z-10 flex h-[50%] flex-col items-start justify-center overflow-hidden bg-[#0A0A0A] px-5 pb-6 pt-2 md:relative md:inset-auto md:h-auto md:items-center md:bg-transparent md:px-12 md:pb-0 md:pt-0;
+  }
+  .campus-life-slide__content {
+    @apply max-w-[560px];
+  }
+  .campus-life-slide__meta {
+    @apply text-[10px] uppercase tracking-[0.16em] text-white/70 md:text-[11px] md:tracking-[0.22em];
+  }
+  .campus-life-slide__meta-separator {
+    @apply mx-2 text-white/40;
+  }
+  .campus-life-slide__meta-dot {
+    @apply mx-2 text-white/25;
+  }
+  .campus-life-slide__title {
+    @apply mt-3 font-normal text-white md:mt-5;
+  }
+  .campus-life-slide__title-accent {
+    @apply italic font-light text-white/85;
+  }
+  .campus-life-slide__role {
+    @apply mt-2 line-clamp-2 italic text-[12px] max-md:hidden text-white/75 md:mt-4 md:text-[15px];
+  }
+  .campus-life-slide__description {
+    @apply mt-2 line-clamp-2 text-[12px] text-white/85 sm:mt-3 sm:line-clamp-3 sm:text-[12.5px] md:mt-6 md:line-clamp-none md:text-[13.5px];
+  }
+  .campus-life-slide__tags {
+    @apply mt-4 hidden flex-wrap gap-2 sm:flex md:mt-7;
+  }
+  .campus-life-slide__tag {
+    @apply border border-white/15 px-3 py-1 text-[10.5px] uppercase tracking-[0.16em] text-white/70;
+  }
+  .campus-life-slide__cta {
+    @apply mt-4 inline-flex min-h-11 items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-white md:mt-8 md:text-[12px] md:tracking-[0.22em];
+  }
+  .campus-life-slide__cta-label {
+    @apply relative;
+  }
+  .campus-life-slide__cta-underline {
+    @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-100 bg-white transition-transform duration-500 group-hover:scale-x-0;
+  }
+  .campus-life-slide__cta-icon {
+    @apply size-4 transition-transform duration-500 group-hover:translate-x-1;
+  }
+}

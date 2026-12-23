@@ -1,0 +1,107 @@
+/* Semantic classes for site/footer. Filled in by the class rename. */
+@layer components {
+  /* Site footer wrapper */
+  .footer-main {
+    @apply bg-black pb-[max(5.5rem,env(safe-area-inset-bottom))] text-white md:pb-24;
+  }
+
+  /* Footer content width and padding */
+  .footer-main__inner {
+    @apply mx-auto max-w-[1440px] px-5 pb-7 pt-14 sm:px-6 sm:pb-11 sm:pt-16 md:px-10 md:pb-12 md:pt-20;
+  }
+
+  /* Footer column grid (brand column plus link columns) */
+  .footer-main__grid {
+    @apply grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 md:grid-cols-12 md:gap-x-6 md:gap-y-10;
+  }
+
+  /* Brand column: logo, address, socials and accreditations */
+  .footer-brand {
+    @apply col-span-2 border-b border-white/10 pb-8 sm:col-span-3 md:col-span-5 md:border-b-0 md:pb-0;
+  }
+
+  /* Footer logo */
+  .footer-brand__logo {
+    @apply h-8 w-auto sm:h-10 md:h-12;
+  }
+
+  /* Address and contact lines under the logo */
+  .footer-brand__address {
+    @apply mt-5 max-w-sm text-[12px] leading-relaxed text-white/55 sm:mt-6 sm:text-[13px];
+  }
+
+  /* Email and other inline links in the address block */
+  .footer-brand__link {
+    @apply transition-colors hover:text-white/85;
+  }
+
+  /* Accreditations block wrapper */
+  .footer-brand__accreditations {
+    @apply mt-7 sm:mt-8;
+  }
+
+  /* Accreditations heading */
+  .footer-brand__accreditations-title {
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50 sm:text-[11px];
+  }
+
+  /* Accreditations logo strip */
+  .footer-brand__accreditations-logo {
+    @apply mt-3 h-10 w-auto max-w-full object-contain object-left sm:h-12;
+  }
+
+  /* Social icon row */
+  .footer-social {
+    @apply mt-5 flex items-center gap-2.5 sm:mt-6;
+  }
+
+  /* Social icon button */
+  .footer-social__link {
+    @apply flex size-10 shrink-0 items-center justify-center rounded-none border border-white/15 text-white/60 transition-colors hover:border-white hover:text-white;
+  }
+
+  /* Social icon glyph */
+  .footer-social__icon {
+    @apply size-4;
+  }
+
+  /* Link column: one column per group of footer links */
+  .footer-nav__column {
+    @apply min-w-0 md:col-span-2 lg:col-span-2;
+  }
+
+  /* Link column heading */
+  .footer-nav__heading {
+    @apply whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:text-[11px] sm:tracking-[0.22em] md:tracking-[0.12em] lg:tracking-[0.22em];
+  }
+
+  /* Link column list */
+  .footer-nav__list {
+    @apply mt-4 space-y-2.5 sm:mt-5 sm:space-y-3;
+  }
+
+  /* Footer link (internal or external) */
+  .footer-nav__link {
+    @apply relative block text-[12px] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] leading-snug text-white/70 transition-colors hover:text-white sm:text-[13px];
+  }
+
+  /* Legal bar: copyright and policy links */
+  .footer-legal {
+    @apply mt-9 grid gap-4 border-t border-white/10 pt-6 text-[9px] uppercase leading-relaxed tracking-[0.16em] text-white/40 sm:text-[10px] md:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8 md:pt-7 md:text-[11px] md:tracking-[0.18em];
+  }
+
+  /* Copyright line in the legal bar */
+  .footer-legal__copyright {
+    @apply min-w-0;
+  }
+
+  /* Policy links group in the legal bar */
+  .footer-legal__links {
+    @apply flex min-w-0 flex-wrap gap-x-5 gap-y-2 md:justify-end;
+  }
+
+  /* Policy link in the legal bar */
+  .footer-legal__link {
+    @apply hover:text-white/80;
+  }
+}

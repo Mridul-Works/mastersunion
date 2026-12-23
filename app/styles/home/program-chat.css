@@ -1,0 +1,142 @@
+/* Semantic classes for home/program-chat. Filled in by the class rename. */
+@layer components {
+  /* Chat side panel shell */
+  .program-chat {
+    @apply fixed inset-y-0 right-0 z-[160] flex h-[100dvh] w-full max-w-[440px] flex-col border-l border-black/10 bg-[#FBFAF6] shadow-[-8px_0_40px_-12px_rgba(0,0,0,0.15)];
+  }
+
+  /* Header: assistant identity and close button */
+  .program-chat__header {
+    @apply relative flex items-center border-b border-black/10 bg-white px-5 py-4;
+  }
+  .program-chat__identity {
+    @apply flex min-w-0 items-center gap-2.5 pr-20;
+  }
+  .program-chat__avatar {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-500/60;
+  }
+  .program-chat__avatar-icon {
+    @apply size-4.5 text-white;
+  }
+  .program-chat__title-block {
+    @apply min-w-0 flex-1;
+  }
+  .program-chat__title-row {
+    @apply flex min-w-0 items-center gap-1.5;
+  }
+  .program-chat__name {
+    @apply text-[13px] font-bold uppercase tracking-[0.14em] text-black;
+  }
+  .program-chat__badge {
+    @apply rounded-sm bg-orange-600/50 px-1 py-0.5 text-[8px] font-bold uppercase tracking-[0.12em] text-white;
+  }
+  .program-chat__status {
+    @apply ml-1 flex items-center gap-1 text-[10px] font-medium text-emerald-600;
+  }
+  .program-chat__status-dot {
+    @apply size-1.5 rounded-full bg-emerald-500 animate-pulse;
+  }
+  .program-chat__topic {
+    @apply truncate text-[10px] uppercase tracking-[0.14em] text-black/50;
+  }
+  .program-chat__close {
+    @apply absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-1.5 rounded-full border border-black/10 bg-white px-2 py-1.5 text-[11px] font-medium text-black/60 transition-colors hover:border-black/20 hover:bg-black/5 hover:text-black;
+  }
+  .program-chat__close-icon {
+    @apply size-3.5;
+  }
+  .program-chat__close-label {
+    @apply hidden sm:inline;
+  }
+
+  /* Message thread */
+  .program-chat__thread {
+    @apply flex-1 space-y-3 overflow-y-auto px-5 py-5;
+  }
+  .program-chat__message {
+    @apply flex;
+  }
+  .program-chat__message--user {
+    @apply justify-end;
+  }
+  .program-chat__message--sage {
+    @apply justify-start;
+  }
+  .program-chat__bubble {
+    @apply max-w-[88%] whitespace-pre-wrap px-3.5 py-2.5 text-[13px] leading-relaxed;
+  }
+  .program-chat__bubble--user {
+    @apply bg-black text-white;
+  }
+  .program-chat__bubble--story {
+    @apply border-l-4 border-orange-400/70 bg-orange-50/70 text-black;
+  }
+  .program-chat__bubble--stat {
+    @apply border-l-4 border-emerald-500/70 bg-emerald-50/70 text-black;
+  }
+  .program-chat__bubble--fact {
+    @apply border-l-4 border-sky-500/70 bg-sky-50/70 text-black;
+  }
+  .program-chat__bubble--text {
+    @apply border border-black/10 bg-white text-black;
+  }
+  .program-chat__kind-label {
+    @apply mb-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-black/50;
+  }
+
+  /* Typing indicator */
+  .program-chat__typing-row {
+    @apply flex justify-start;
+  }
+  .program-chat__typing {
+    @apply flex items-center gap-1.5 border border-black/10 bg-white px-3.5 py-3;
+  }
+  .program-chat__typing-dot {
+    @apply size-1.5 animate-bounce rounded-full bg-orange-500/60;
+  }
+  .program-chat__typing-dot--early {
+    @apply [animation-delay:-0.3s];
+  }
+  .program-chat__typing-dot--middle {
+    @apply [animation-delay:-0.15s];
+  }
+  .program-chat__typing-text {
+    @apply ml-1 text-[11px] text-black/50;
+  }
+
+  /* Quick prompt chips */
+  .program-chat__prompts {
+    @apply pt-2;
+  }
+  .program-chat__prompts-heading {
+    @apply mb-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-black/40;
+  }
+  .program-chat__prompt-list {
+    @apply flex flex-wrap gap-1.5;
+  }
+  .program-chat__prompt {
+    @apply border border-black/10 bg-white px-2.5 py-1.5 text-left text-[11px] text-black/70 transition-colors hover:border-orange-400/50 hover:bg-orange-50/60 hover:text-black;
+  }
+
+  /* Message input form */
+  .program-chat__form {
+    @apply border-t border-black/10 bg-white p-3;
+  }
+  .program-chat__input-row {
+    @apply flex items-end gap-2;
+  }
+  .program-chat__input {
+    @apply min-h-[44px] flex-1 resize-none border border-black/15 bg-white px-3 py-2 text-[13px] text-black placeholder:text-black/40 focus:border-orange-400/60 focus:outline-none;
+  }
+  .program-chat__send-icon {
+    @apply size-4;
+  }
+  .program-chat__disclaimer {
+    @apply mt-2 font-mono text-[8px] uppercase tracking-[0.18em] text-black/35;
+  }
+
+  /* Send button (overrides the shared button base) */
+  .program-chat__send-button {
+    @apply h-[44px] shrink-0 rounded-none bg-orange-500/70 px-3 text-white hover:bg-orange-500/90;
+  }
+}

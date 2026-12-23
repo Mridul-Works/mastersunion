@@ -1,0 +1,47 @@
+/* Semantic classes for site/apply-dialog. Filled in by the class rename. */
+@layer components {
+  /* Apply dialog: full-screen overlay that holds the dialog */
+  .apply-dialog {
+    @apply fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-6;
+  }
+  /* Apply dialog: dark backdrop, click to close */
+  .apply-dialog__backdrop {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm;
+  }
+  /* Apply dialog: white panel */
+  .apply-dialog__panel {
+    @apply relative my-auto flex max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-[720px] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)] sm:max-h-[calc(100dvh-3rem)];
+  }
+  /* Apply dialog: header row with eyebrow, title and close button */
+  .apply-dialog__header {
+    @apply flex items-start justify-between gap-4 border-b border-black/10 px-5 py-4;
+  }
+  /* Apply dialog: wrapper for eyebrow and title */
+  .apply-dialog__heading {
+    @apply min-w-0;
+  }
+  /* Apply dialog: small uppercase eyebrow line */
+  .apply-dialog__eyebrow {
+    @apply font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-black/45;
+  }
+  /* Apply dialog: title line */
+  .apply-dialog__title {
+    @apply mt-1 truncate text-[15px] font-semibold tracking-[-0.005em] text-[#1a1a1a];
+  }
+  /* Apply dialog: round close button */
+  .apply-dialog__close {
+    @apply grid size-8 shrink-0 place-items-center rounded-full text-black/55 transition hover:bg-black/5 hover:text-black;
+  }
+  /* Apply dialog: close button icon */
+  .apply-dialog__close-icon {
+    @apply size-4;
+  }
+  /* Apply dialog: scrolling body that holds the form */
+  .apply-dialog__body {
+    @apply min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 sm:p-4;
+  }
+  /* Apply dialog: slot where the external widget is mounted */
+  .apply-dialog__widget {
+    @apply min-h-[min(420px,65dvh)];
+  }
+}

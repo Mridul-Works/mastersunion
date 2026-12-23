@@ -1,0 +1,297 @@
+/* Semantic classes for site/events. Filled in by the class rename. */
+@layer components {
+  /* Registration dialog: shell, header and body */
+  .event-register__dialog {
+    @apply max-h-[88dvh] max-w-[94vw] overflow-y-auto rounded-2xl border border-white/15 bg-[#0c0f16] p-0 text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] sm:max-w-lg md:max-w-2xl lg:max-w-3xl;
+  }
+
+  /* Registration dialog: top colour bar */
+  .event-register__accent {
+    @apply h-1 w-full bg-[linear-gradient(90deg,var(--film-cyan),var(--film-yellow)_52%,var(--film-orange))];
+  }
+
+  /* Registration dialog: padded body around header and form */
+  .event-register__body {
+    @apply px-5 pb-5 pt-5 sm:px-7 sm:pb-6 sm:pt-6 md:px-10 md:pb-9 md:pt-8;
+  }
+
+  /* Registration dialog: title block */
+  .event-register__header {
+    @apply mb-5 text-left sm:mb-6;
+  }
+
+  .event-register__title {
+    @apply text-lg font-semibold tracking-tight text-white sm:text-xl md:text-[26px];
+  }
+
+  .event-register__description {
+    @apply mt-1 text-[12.5px] leading-relaxed text-white/55 sm:text-[13px] md:text-[14px];
+  }
+
+  /* Connect registration dialog: shell and two-column split */
+  .event-register__connect {
+    @apply z-[100] gap-0 overflow-y-auto border border-foreground/15 bg-background p-0 text-foreground shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] sm:rounded-none;
+  }
+
+  .event-register__split {
+    @apply grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)];
+  }
+
+  .event-register__panel {
+    @apply min-w-0 p-5 sm:p-7 md:p-8;
+  }
+
+  .event-register__eyebrow {
+    @apply text-[10px] text-school-highlight;
+  }
+
+  .event-register__heading {
+    @apply mt-3 pr-10 font-display text-[1.6rem] font-medium leading-[1.05] text-foreground md:text-[1.9rem];
+  }
+
+  .event-register__heading-accent {
+    @apply text-school-highlight;
+  }
+
+  .event-register__lede {
+    @apply mt-2 text-[13.5px] leading-6 text-foreground/60;
+  }
+
+  .event-register__form-wrap {
+    @apply mt-6;
+  }
+
+  /* Registration done state */
+  .event-register__done {
+    @apply flex flex-col items-center py-10 text-center md:py-16;
+  }
+
+  .event-register__done-badge {
+    @apply mb-5 flex size-14 items-center justify-center rounded-full text-black;
+  }
+
+  .event-register__done-icon {
+    @apply size-6;
+  }
+
+  .event-register__done-title {
+    @apply text-lg font-semibold text-white;
+  }
+
+  .event-register__done-text {
+    @apply mt-2 max-w-[28ch] text-[13px] leading-relaxed text-white/55;
+  }
+
+  /* Gradient fill for round badges (session summary and done state) */
+  .event-register__gradient {
+    @apply bg-[linear-gradient(135deg,var(--film-cyan),var(--film-yellow)_52%,var(--film-orange))];
+  }
+
+  /* Selected session summary shown above the form */
+  .event-summary {
+    @apply mb-5 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 md:mb-6 md:px-5 md:py-4;
+  }
+
+  .event-summary__badge {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-full text-black md:size-10;
+  }
+
+  .event-summary__badge-icon {
+    @apply size-4;
+  }
+
+  .event-summary__text {
+    @apply min-w-0;
+  }
+
+  .event-summary__name {
+    @apply truncate text-[13px] font-semibold text-white md:text-[15px];
+  }
+
+  .event-summary__date {
+    @apply text-[11px] text-white/50 md:text-[12px];
+  }
+
+  /* Hosted-by line */
+  .event-summary__host {
+    @apply flex flex-wrap items-baseline gap-x-2.5 gap-y-1;
+  }
+
+  .event-summary__host-label {
+    @apply font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  .event-summary__host-name {
+    @apply text-[16px] font-light italic leading-none text-foreground;
+  }
+
+  .event-summary__host-row {
+    @apply mt-3 hidden md:block;
+  }
+
+  /* Event details aside in the connect dialog */
+  .event-summary__aside {
+    @apply min-w-0 border-b border-foreground/10 bg-foreground/[0.03] md:border-b-0 md:border-r;
+  }
+
+  .event-summary__sticky {
+    @apply md:sticky md:top-0;
+  }
+
+  .event-summary__media {
+    @apply relative hidden bg-foreground/5 md:block;
+  }
+
+  .event-summary__image {
+    @apply block h-auto w-full;
+  }
+
+  .event-summary__image-placeholder {
+    @apply grid aspect-[3/2] place-items-center;
+  }
+
+  .event-summary__image-icon {
+    @apply size-7 text-foreground/30;
+  }
+
+  .event-summary__details {
+    @apply grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 p-5 sm:px-7 md:block md:p-6;
+  }
+
+  .event-summary__date-block {
+    @apply flex items-end gap-2 md:mb-4;
+  }
+
+  .event-summary__day {
+    @apply font-display text-[2.2rem] font-medium leading-none text-foreground;
+  }
+
+  .event-summary__month-block {
+    @apply pb-1;
+  }
+
+  .event-summary__month {
+    @apply block text-[10px] leading-tight text-foreground/70;
+  }
+
+  .event-summary__weekday {
+    @apply block text-[10px] leading-tight text-foreground/40;
+  }
+
+  .event-summary__category {
+    @apply text-[10px] text-school-highlight;
+  }
+
+  .event-summary__title {
+    @apply mt-1.5 font-display text-[1.05rem] font-medium leading-[1.2] text-foreground md:text-[1.2rem];
+  }
+
+  .event-summary__meta {
+    @apply mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-foreground/60;
+  }
+
+  .event-summary__meta-item {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  .event-summary__meta-icon {
+    @apply size-3.5 shrink-0;
+  }
+
+  /* Registration form: layout */
+  .event-form--grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-5;
+  }
+
+  .event-form--stacked {
+    @apply flex flex-col gap-4;
+  }
+
+  .event-form__item--wide {
+    @apply sm:col-span-2;
+  }
+
+  .event-form__label {
+    @apply text-[12px] font-medium text-white/70;
+  }
+
+  .event-form__message {
+    @apply text-[11px];
+  }
+
+  /* Registration form: inputs and menus */
+  .event-form__field {
+    @apply h-11 rounded-xl border-white/15 bg-white/[0.06] text-white placeholder:text-white/35 focus-visible:border-white/40 focus-visible:ring-white/10 md:h-12 md:text-[14px];
+  }
+
+  .event-form__select-menu {
+    @apply z-[120] rounded-xl border-white/15 bg-[#12151d] text-white;
+  }
+
+  /* Registration form: consent block */
+  .event-form__consent {
+    @apply flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3.5;
+  }
+
+  .event-form__checkbox {
+    @apply mt-0.5 size-4 shrink-0 accent-[var(--film-yellow)];
+  }
+
+  .event-form__consent-text {
+    @apply text-[11px] leading-5 text-white/50;
+  }
+
+  .event-form__consent-link {
+    @apply underline decoration-white/40 underline-offset-2;
+  }
+
+  /* Registration form: submit row and buttons */
+  .event-form__submit-error {
+    @apply col-span-full text-[12px] text-destructive;
+  }
+
+  .event-form__submit-row {
+    @apply col-span-full pt-1;
+  }
+
+  .event-form__submit {
+    @apply w-full text-[13px] font-medium tracking-[-0.01em] disabled:opacity-60;
+  }
+
+  .event-form__done-button {
+    @apply mt-7 rounded-full border border-white/25 bg-transparent px-8 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-white/10;
+  }
+
+  /* City autocomplete */
+  .city-search {
+    @apply relative;
+  }
+
+  .city-search__spinner {
+    @apply pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 animate-spin text-white/40;
+  }
+
+  .city-search__menu {
+    @apply absolute inset-x-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-white/15 bg-[#12151d] p-1 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)];
+  }
+
+  .city-search__status {
+    @apply px-3 py-2.5 text-[12.5px] text-white/45;
+  }
+
+  .city-search__option {
+    @apply flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13px] text-white;
+  }
+
+  .city-search__option--active {
+    @apply bg-white/[0.08];
+  }
+
+  .city-search__option-icon {
+    @apply size-3.5 shrink-0 text-white/40;
+  }
+
+  .city-search__option-label {
+    @apply min-w-0 whitespace-normal break-words font-medium;
+  }
+}

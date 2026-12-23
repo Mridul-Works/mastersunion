@@ -1,0 +1,28 @@
+/* Semantic classes for home/prospectus-fab. Filled in by the class rename. */
+@layer components {
+  /* Draggable prospectus button, fixed on screen */
+  .prospectus-fab {
+    @apply fixed z-[90] touch-none select-none;
+  }
+
+  .prospectus-fab__button {
+    @apply grid size-[52px] cursor-grab place-items-center overflow-hidden rounded-full border border-reader-line/60 bg-reader-surface shadow-[0_12px_30px_-12px_rgba(0,0,0,0.85)] active:cursor-grabbing;
+  }
+
+  .prospectus-fab__icon {
+    @apply pointer-events-none h-7 w-auto;
+  }
+
+  .prospectus-fab__label {
+    @apply pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.22em] text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.9)];
+  }
+
+  /* Hide button in the corner of the prospectus button */
+  .prospectus-fab__close {
+    @apply absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border border-reader-muted/40 bg-reader-surface text-reader-ink shadow;
+  }
+
+  .prospectus-fab__close-icon {
+    @apply size-3;
+  }
+}

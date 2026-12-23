@@ -1,0 +1,42 @@
+/* Semantic classes for site/top-bar. Filled in by the class rename. */
+@layer components {
+  /* Top bar logo image */
+  .top-bar__logo-image {
+    @apply h-6 w-auto brightness-0 invert;
+  }
+
+  /* Top bar shell (desktop only) */
+  .top-bar__shell {
+    @apply hidden lg:block;
+  }
+
+  /* Icon inside a programme or section menu link */
+  .top-bar__menu-icon {
+    @apply size-4 shrink-0;
+  }
+
+  /* Menu link with no page yet ("Coming soon") */
+  .top-bar__menu-link--muted {
+    @apply text-muted-foreground;
+  }
+
+  /* "Coming soon" note inside a menu link */
+  .top-bar__menu-note {
+    @apply text-xs;
+  }
+
+  /* Close icon on the top bar toggle */
+  .top-bar__toggle-icon {
+    @apply size-3.5;
+  }
+
+  /* School name link in the programme browser heading */
+  .academics-menu__school-link {
+    @apply inline-flex items-center gap-3 hover:underline;
+  }
+
+  /* Arrow icon on the school name link */
+  .academics-menu__school-link-icon {
+    @apply size-6;
+  }
+}

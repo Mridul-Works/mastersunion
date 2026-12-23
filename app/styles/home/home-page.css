@@ -1,0 +1,259 @@
+/* Semantic classes for home/home-page. Filled in by the class rename. */
+@layer components {
+  /* Landing page root and curtain */
+  .landing {
+    @apply min-h-screen overflow-x-clip bg-background text-foreground;
+  }
+
+  .landing__curtain {
+    @apply relative;
+  }
+
+  /* Sheet that sits over the hero and holds the sections below it */
+  .landing__sheet {
+    @apply relative z-10 bg-background shadow-[0_-30px_80px_-20px_rgba(0,0,0,0.55)];
+  }
+
+  /* Nav wrapper above the hero (hidden while the film plays) */
+  .landing-nav {
+    @apply relative z-[100] pointer-events-auto;
+  }
+
+  .landing-nav--hidden {
+    @apply invisible;
+  }
+
+  .landing-nav--visible {
+    @apply opacity-100;
+  }
+
+  /* Fixed top bar over the hero */
+  .landing-nav__top {
+    @apply pointer-events-none fixed inset-x-0 top-0 z-[60] px-5 pt-[max(1.25rem,env(safe-area-inset-top))] transition-opacity duration-500 sm:pt-[max(1.5rem,env(safe-area-inset-top))] md:px-10 md:pt-8;
+  }
+
+  .landing-nav__top--hidden {
+    @apply invisible;
+  }
+
+  .landing-nav__top--visible {
+    @apply opacity-100;
+  }
+
+  .landing-nav__top-inner {
+    @apply mx-auto max-w-[1440px];
+  }
+
+  .landing-nav__top-inner--inert {
+    @apply pointer-events-none;
+  }
+
+  .landing-nav__top-inner--interactive {
+    @apply pointer-events-auto;
+  }
+
+  /* Hero section: full viewport, sticky */
+  .landing-hero {
+    @apply sticky top-0 h-[100svh] min-h-[32rem] w-full overflow-hidden bg-background select-none sm:h-[100dvh] sm:min-h-[32rem];
+  }
+
+  .landing-hero--raised {
+    @apply z-[150];
+  }
+
+  /* Hero background image */
+  .landing-hero__image {
+    @apply absolute inset-0 h-full w-full object-cover transition-opacity duration-700;
+  }
+
+  .landing-hero__image--hidden {
+    @apply opacity-0;
+  }
+
+  .landing-hero__image--visible {
+    @apply opacity-100;
+  }
+
+  /* Hero gradient and tint layers */
+  .landing-hero__gradient {
+    @apply pointer-events-none absolute inset-0 transition-opacity duration-700;
+  }
+
+  .landing-hero__gradient--hidden {
+    @apply opacity-0;
+  }
+
+  .landing-hero__gradient--visible {
+    @apply opacity-100;
+  }
+
+  .landing-hero__gradient-layer {
+    @apply absolute inset-0;
+  }
+
+  .landing-hero__tint {
+    @apply absolute inset-0 bg-[#2A312A]/10 mix-blend-multiply;
+  }
+
+  /* Campus film video inside the hero */
+  .landing-hero__film {
+    @apply absolute inset-x-0 top-0 h-[calc(100%-5rem-env(safe-area-inset-bottom))] w-full bg-black object-contain transition-opacity duration-700;
+  }
+
+  .landing-hero__film--playing {
+    @apply opacity-100;
+  }
+
+  .landing-hero__film--idle {
+    @apply opacity-0 pointer-events-none;
+  }
+
+  /* Hero text and controls layer */
+  .landing-hero__content {
+    @apply absolute inset-0 transition-opacity duration-500;
+  }
+
+  .landing-hero__content--hidden {
+    @apply opacity-0 pointer-events-none;
+  }
+
+  .landing-hero__content--visible {
+    @apply opacity-100;
+  }
+
+  .landing-hero__layout {
+    @apply relative mx-auto flex h-full w-full max-w-[1440px] flex-col justify-between px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pt-[max(1.5rem,env(safe-area-inset-top))] md:px-10 md:py-8;
+  }
+
+  .landing-hero__top-slot {
+    @apply hidden shrink-0 sm:block sm:h-12 lg:h-[84px];
+  }
+
+  .landing-hero__brand {
+    @apply hidden w-fit;
+  }
+
+  .landing-hero__row {
+    @apply mb-2 grid grid-cols-12 items-end gap-4 sm:mb-8 sm:gap-6 md:mb-12 md:gap-8;
+  }
+
+  .landing-hero__copy {
+    @apply col-span-12 flex min-w-0 flex-col gap-4 sm:gap-10 md:col-span-10 lg:col-span-9;
+  }
+
+  .landing-hero__title {
+    @apply ml-[0.05em] text-[clamp(2.8rem,15vw,7rem)] italic leading-[0.88] tracking-normal text-foreground sm:text-[clamp(3.15rem,17vw,7rem)] md:text-[110px] lg:text-[130px];
+  }
+
+  .landing-hero__title-end {
+    @apply mt-2 block not-italic md:ml-24;
+  }
+
+  .landing-hero__subline {
+    @apply md:ml-24;
+  }
+
+  /* Watch Now button that starts the film */
+  .landing-hero__play {
+    @apply relative flex h-auto w-fit cursor-pointer items-center justify-start gap-3 rounded-none p-0 text-left hover:bg-transparent focus-visible:ring-ring sm:gap-5 md:ml-24;
+  }
+
+  .landing-hero__play-disc {
+    @apply relative flex size-14 items-center justify-center sm:size-20;
+  }
+
+  .landing-hero__play-ring {
+    @apply absolute inset-0 rounded-full border border-[#C9A84C]/20 transition-all duration-1000 ease-out group-hover:scale-150 group-hover:opacity-0;
+  }
+
+  .landing-hero__play-halo {
+    @apply absolute inset-0 rounded-full border border-[#C9A84C]/10 transition-all duration-1000 ease-out delay-150 group-hover:scale-[1.75] group-hover:opacity-0;
+  }
+
+  .landing-hero__play-spinner {
+    @apply absolute -inset-4 transition-all duration-500 group-hover:[animation-duration:6s];
+  }
+
+  .landing-hero__play-svg {
+    @apply size-full opacity-60 transition-opacity duration-500 group-hover:opacity-100;
+  }
+
+  .landing-hero__play-caption {
+    @apply text-[6px] uppercase tracking-[0.4em] fill-[#FAF8F4];
+  }
+
+  .landing-hero__play-button {
+    @apply relative size-14 overflow-hidden rounded-full p-[2px] transition-transform duration-500 ease-out group-hover:scale-110 sm:size-16;
+  }
+
+  .landing-hero__play-shimmer {
+    @apply absolute inset-0;
+  }
+
+  .landing-hero__play-core {
+    @apply relative flex h-full w-full items-center justify-center rounded-full bg-[#1A211A]/80 backdrop-blur-xl;
+  }
+
+  .landing-hero__play-tint {
+    @apply absolute inset-0 rounded-full bg-gradient-to-br from-[#C9A84C]/15 via-transparent to-[#1F4D3F]/25 opacity-60 transition-opacity duration-500 group-hover:opacity-100;
+  }
+
+  .landing-hero__play-icon {
+    @apply relative z-10 size-6 fill-current text-[#C9A84C] transition-all duration-500 group-hover:scale-110 group-hover:text-[#FAF8F4];
+  }
+
+  .landing-hero__play-glow {
+    @apply absolute inset-0 rounded-full bg-[#C9A84C]/0 blur-2xl transition-all duration-700 group-hover:bg-[#C9A84C]/20;
+  }
+
+  .landing-hero__play-label {
+    @apply text-left;
+  }
+
+  .landing-hero__play-kicker {
+    @apply block text-[10px] font-semibold uppercase tracking-[3px] text-[#C9A84C];
+  }
+
+  .landing-hero__play-title {
+    @apply mt-1 block text-lg font-light italic text-[#FAF8F4];
+  }
+
+  .landing-hero__film-error {
+    @apply text-sm text-foreground;
+  }
+
+  /* Bottom bar with the scroll cue */
+  .landing-hero__footer {
+    @apply flex items-end justify-center border-t border-foreground/10 pt-4 sm:pt-8;
+  }
+
+  .landing-hero__scroll-cue {
+    @apply mx-auto flex flex-col items-center gap-2 sm:gap-4;
+  }
+
+  .landing-hero__scroll-label {
+    @apply text-[9px] font-bold uppercase tracking-[0.3em] text-white;
+  }
+
+  .landing-hero__scroll-track {
+    @apply relative h-7 w-px overflow-hidden bg-white/20 sm:h-12;
+  }
+
+  .landing-hero__scroll-line {
+    @apply absolute left-0 top-0 h-1/2 w-full bg-white;
+  }
+
+  /* Close button shown while the film plays */
+  .landing-hero__close-anchor {
+    @apply absolute right-4 top-4 z-[210] flex items-center gap-2 sm:right-6 sm:top-6 md:right-10;
+  }
+
+  .landing-hero__close-button {
+    @apply size-11 rounded-full border-foreground/30 bg-background/80 text-foreground backdrop-blur-md;
+  }
+
+  .landing-hero__close-icon {
+    @apply size-4;
+  }
+}
+

@@ -1,0 +1,15 @@
+/* Semantic classes for site/shared. Filled in by the class rename. */
+@layer components {
+  /* Image placeholder box (grey gradient, optional label) */
+  .image-placeholder {
+    @apply flex w-full items-center justify-center border border-black/10 bg-gradient-to-br from-neutral-100 via-neutral-200 to-neutral-300;
+  }
+  /* Image placeholder text label */
+  .image-placeholder__label {
+    @apply font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-black/40;
+  }
+  /* Image placeholder dot, shown when there is no label */
+  .image-placeholder__dot {
+    @apply block h-1 w-1 rounded-full bg-black/30;
+  }
+}

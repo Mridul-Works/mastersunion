@@ -1,0 +1,345 @@
+/* Semantic classes for site/student-chat. Filled in by the class rename. */
+@layer components {
+  /* Student avatar: initials or photo with a live dot. Size comes from a modifier. */
+  .student-chat-avatar {
+    @apply relative grid shrink-0 place-items-center rounded-full bg-accent font-display text-sm font-semibold text-primary ring-1 ring-border;
+  }
+
+  .student-chat-avatar--xs {
+    @apply size-9;
+  }
+
+  .student-chat-avatar--sm {
+    @apply size-10;
+  }
+
+  .student-chat-avatar--md {
+    @apply size-11;
+  }
+
+  .student-chat-avatar--lg {
+    @apply size-12;
+  }
+
+  .student-chat-avatar--xl {
+    @apply size-16;
+  }
+
+  /* Student avatar photo */
+  .student-chat-avatar__photo {
+    @apply size-full rounded-full object-cover;
+  }
+
+  /* Student avatar live dot */
+  .student-chat-avatar__live {
+    @apply absolute bottom-0 right-0 size-3 rounded-full bg-chat-live ring-2 ring-card;
+  }
+
+  /* Conversation thread: root, scroll area, status text, messages, composer */
+  .student-chat__thread {
+    @apply flex min-h-0 flex-1 flex-col;
+  }
+
+  .student-chat__thread-scroll {
+    @apply min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4;
+  }
+
+  .student-chat__status {
+    @apply text-center text-xs text-white/45;
+  }
+
+  .student-chat__thread-empty {
+    @apply pt-6 text-center text-xs text-white/45;
+  }
+
+  .student-chat__message {
+    @apply flex flex-col;
+  }
+
+  .student-chat__message--mine {
+    @apply items-end;
+  }
+
+  .student-chat__message--theirs {
+    @apply items-start;
+  }
+
+  .student-chat__bubble {
+    @apply max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-[14px] leading-snug;
+  }
+
+  .student-chat__bubble--mine {
+    @apply rounded-br-md bg-teal text-white;
+  }
+
+  .student-chat__bubble--theirs {
+    @apply rounded-bl-md bg-white/10 text-white;
+  }
+
+  .student-chat__message-time {
+    @apply mt-1 px-1 text-[10px] text-muted-foreground;
+  }
+
+  .student-chat__thread-error {
+    @apply px-4 pb-1 text-xs text-destructive;
+  }
+
+  .student-chat__composer {
+    @apply flex items-end gap-2 border-t border-white/10 p-3;
+  }
+
+  .student-chat__input {
+    @apply max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-[16px] text-white placeholder:text-white/40 focus:border-teal focus:outline-none sm:text-sm;
+  }
+
+  /* Chat surface root (fixed bottom-right dock) */
+  .student-chat__root {
+    @apply fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-[240] sm:right-6;
+  }
+
+  /* Online invitation card (single student and student list) */
+  .student-chat__invite {
+    @apply w-[min(420px,calc(100vw-2rem))] p-6 text-card-foreground;
+  }
+
+  .student-chat__invite-header {
+    @apply flex items-start gap-4;
+  }
+
+  .student-chat__invite-body {
+    @apply min-w-0 flex-1;
+  }
+
+  /* Small uppercase label above the invitation heading */
+  .student-chat__kicker {
+    @apply mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase text-primary;
+  }
+
+  .student-chat__live-dot {
+    @apply size-1.5 rounded-full bg-chat-live;
+  }
+
+  .student-chat__invite-title {
+    @apply font-display text-xl font-semibold;
+  }
+
+  .student-chat__invite-name {
+    @apply break-words font-display text-xl font-semibold;
+  }
+
+  .student-chat__invite-programme {
+    @apply mt-1 break-words text-sm text-muted-foreground;
+  }
+
+  .student-chat__invite-intro {
+    @apply my-4 text-sm leading-relaxed text-muted-foreground;
+  }
+
+  .student-chat__invite-prompt {
+    @apply my-5 text-sm leading-relaxed text-muted-foreground;
+  }
+
+  .student-chat__invite-list {
+    @apply max-h-[min(280px,40dvh)] space-y-2 overflow-y-auto;
+  }
+
+  /* One student button inside the invitation list */
+  .student-chat__student-option {
+    @apply flex w-full items-center gap-3 rounded-xl border border-white/15 p-3 text-left transition-colors hover:border-white/50;
+  }
+
+  .student-chat__option-text {
+    @apply min-w-0 flex-1;
+  }
+
+  .student-chat__option-name {
+    @apply block truncate text-sm font-semibold;
+  }
+
+  .student-chat__option-programme {
+    @apply block truncate text-xs text-muted-foreground;
+  }
+
+  /* Arrow and small icons */
+  .student-chat__arrow {
+    @apply size-4 shrink-0;
+  }
+
+  .student-chat__icon {
+    @apply size-4;
+  }
+
+  .student-chat__icon--large {
+    @apply size-5;
+  }
+
+  /* Chat panel: frame, header and its parts */
+  .student-chat__panel {
+    @apply flex h-[min(560px,calc(100dvh-8rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-border bg-background text-foreground;
+  }
+
+  .student-chat__header {
+    @apply flex items-center gap-3 border-b border-border bg-card px-4 py-4;
+  }
+
+  .student-chat__header-text {
+    @apply min-w-0 flex-1;
+  }
+
+  .student-chat__header-title {
+    @apply truncate font-display text-[15px] font-medium;
+  }
+
+  .student-chat__header-subtitle {
+    @apply truncate text-xs text-muted-foreground;
+  }
+
+  .student-chat__header-icon {
+    @apply grid size-10 shrink-0 place-items-center rounded-full bg-accent text-primary;
+  }
+
+  /* Unread count on the back button */
+  .student-chat__back-badge {
+    @apply absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[9px] font-semibold text-primary-foreground;
+  }
+
+  /* Unread count on a conversation row */
+  .student-chat__thread-badge {
+    @apply grid min-w-5 place-items-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground;
+  }
+
+  /* New message notice bar */
+  .student-chat__notice {
+    @apply flex items-center gap-3 border-b border-border bg-card px-4 py-3;
+  }
+
+  .student-chat__notice-button {
+    @apply min-w-0 flex-1 text-left;
+  }
+
+  .student-chat__notice-kicker {
+    @apply block text-[10px] font-semibold uppercase text-primary;
+  }
+
+  .student-chat__notice-body {
+    @apply block truncate text-sm;
+  }
+
+  /* Panel body when no thread is open: conversation list, student list, or name form */
+  .student-chat__list {
+    @apply min-h-0 flex-1 overflow-y-auto p-3;
+  }
+
+  .student-chat__list-error {
+    @apply p-3 text-sm text-destructive;
+  }
+
+  .student-chat__section-label {
+    @apply px-1 pb-2 text-[10px] font-semibold uppercase text-muted-foreground;
+  }
+
+  .student-chat__thread-list {
+    @apply mb-4 space-y-2;
+  }
+
+  .student-chat__row-text {
+    @apply min-w-0 flex-1;
+  }
+
+  .student-chat__row-name {
+    @apply block truncate text-sm font-medium;
+  }
+
+  .student-chat__row-preview {
+    @apply block truncate text-xs text-muted-foreground;
+  }
+
+  .student-chat__thread-open {
+    @apply text-xs text-primary;
+  }
+
+  .student-chat__disclaimer {
+    @apply px-1 pb-3 text-xs text-muted-foreground;
+  }
+
+  .student-chat__empty {
+    @apply p-6 text-center;
+  }
+
+  .student-chat__empty-title {
+    @apply font-display text-lg;
+  }
+
+  .student-chat__empty-hint {
+    @apply mt-2 text-sm text-muted-foreground;
+  }
+
+  .student-chat__start-list {
+    @apply space-y-2;
+  }
+
+  .student-chat__start-label {
+    @apply text-xs text-primary;
+  }
+
+  /* Visitor first-name form */
+  .student-chat__name-form {
+    @apply flex flex-1 flex-col justify-center gap-4 p-6;
+  }
+
+  .student-chat__name-title {
+    @apply font-display text-2xl font-light leading-tight;
+  }
+
+  .student-chat__form-hint {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .student-chat__form-error {
+    @apply text-sm text-destructive;
+  }
+
+  .student-chat__name-input {
+    @apply h-12 rounded-xl border border-border bg-card px-4 text-[16px] placeholder:text-muted-foreground focus:border-primary focus:outline-none;
+  }
+
+  /* Send button in the message composer */
+  .student-chat__send {
+    @apply grid size-11 shrink-0 place-items-center rounded-full bg-teal text-white transition disabled:opacity-40;
+  }
+
+  /* "Chat with" button on the single-student invitation */
+  .student-chat__invite-action {
+    @apply h-auto min-h-12 w-full gap-2 whitespace-normal rounded-full px-4 py-3 text-sm;
+  }
+
+  /* Back arrow button in the panel header */
+  .student-chat__back-button {
+    @apply relative grid size-9 place-items-center rounded-full hover:bg-accent;
+  }
+
+  /* Close button in the panel header */
+  .student-chat__close-button {
+    @apply grid size-9 place-items-center rounded-full hover:bg-accent;
+  }
+
+  /* Conversation row button in "Your conversations" */
+  .student-chat__row-button {
+    @apply h-auto w-full justify-start gap-3 rounded-lg border border-border bg-card p-4 text-left hover:bg-accent;
+  }
+
+  /* Student row button in the list of students who can be messaged */
+  .student-chat__start-button {
+    @apply h-auto w-full justify-start gap-3 rounded-lg border border-border bg-card p-4 text-left hover:bg-accent disabled:opacity-50;
+  }
+
+  /* Continue button on the visitor name form */
+  .student-chat__continue-button {
+    @apply h-12 rounded-lg;
+  }
+
+  /* Nav pill button (ChatNavButton) icon */
+  .chat-launcher__icon {
+    @apply size-3;
+  }
+}

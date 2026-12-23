@@ -1,0 +1,610 @@
+export type FacultyMember = {
+  name: string;
+  role: string;
+  company: string;
+  img?: string;
+  category: string;
+};
+
+export type FacultyTab = {
+  key: string;
+  pct: string;
+  title: string;
+  body: string;
+};
+
+const industryFaculty: { name: string; role: string; company: string; img: string; blurb: string }[] = [
+  {
+    name: `Naveen Munjal`,
+    role: `Managing Director`,
+    company: `Hero Electric`,
+    img: "/__l5e/assets-v1/daddc247-3a7a-4809-9c61-5d03a9719839/naveen-munjal.webp",
+    blurb: `Teaches the business of electric vehicles — strategy, supply chains and category creation — from the front seat of India's EV transition.`,
+  },
+  {
+    name: `Arjun Vaidya`,
+    role: `Founder`,
+    company: `Dr. Vaidya's · V3 Ventures`,
+    img: "/__l5e/assets-v1/206d0a36-6091-4edb-a3db-365721596603/arjun-vaidya.webp",
+    blurb: `Teaches D2C brand building and consumer psychology. Built and exited a modern ayurveda brand to a Fortune 500 group in his early thirties.`,
+  },
+  {
+    name: `Thomas Kuruvilla`,
+    role: `Managing Partner`,
+    company: `Arthur D. Little, Middle East`,
+    img: "/__l5e/assets-v1/12074ea8-4c76-4d53-96b1-85aef15daea4/thomas-kuruvilla.webp",
+    blurb: `Teaches management and strategy as a Master-in-Residence, drawing on global consulting mandates across the Gulf and Europe.`,
+  },
+  {
+    name: `Dr Edward W. Rogers`,
+    role: `Former Chief Knowledge Officer`,
+    company: `NASA`,
+    img: "/__l5e/assets-v1/c4aa5397-336c-4b21-98a4-a12b24b1648f/edward-rogers.webp",
+    blurb: `Teaches the art of managing complexity, innovation systems and organisational learning. His previous employer sent people to space.`,
+  },
+  {
+    name: `Satish Krishnan`,
+    role: `Former Managing Director`,
+    company: `Standard Chartered`,
+    img: "/__l5e/assets-v1/aa6c0926-ec5f-468f-9672-f6cf211d39ed/satish-krishnan.webp",
+    blurb: `Teaches derivatives and structured products from two decades on global banking and markets desks.`,
+  },
+  {
+    name: `Nitin Gaur`,
+    role: `Former Director, Financial Sciences & Digital Assets`,
+    company: `IBM`,
+    img: "/__l5e/assets-v1/538e9830-db0e-4703-a296-c779733255db/nitin-gaur.webp",
+    blurb: `Teaches DeFi, digital assets and blockchain architecture from the team that built IBM's digital currency research division.`,
+  },
+  {
+    name: `Barkha Dutt`,
+    role: `Former Editor`,
+    company: `NDTV`,
+    img: "/__l5e/assets-v1/fba00ee7-e1be-4aac-a557-3b5bd3b1f83f/barkha-dutt.webp",
+    blurb: `Teaches women in leadership, public narrative and media strategy — one of India's most recognised journalists.`,
+  },
+  {
+    name: `Gurneesh Khurana`,
+    role: `Former Sales Director`,
+    company: `General Motors`,
+    img: "/__l5e/assets-v1/c487ff3e-0053-48fa-99aa-7e2563e3e942/gurneesh-khurana.webp",
+    blurb: `Teaches sales strategy and enterprise selling from a career leading large automotive sales organisations.`,
+  },
+  {
+    name: `Jamshed K Daboo`,
+    role: `Former Managing Director`,
+    company: `Star Bazaar (Trent · Tata)`,
+    img: "/__l5e/assets-v1/da3c9937-ea39-4062-8344-e2ecc70e969a/jamshed-daboo.webp",
+    blurb: `Teaches the ins and outs of retail — formats, margins and merchandising — from running a national grocery chain.`,
+  },
+  {
+    name: `Dr Avantika Tomar`,
+    role: `Partner`,
+    company: `EY-Parthenon`,
+    img: "/__l5e/assets-v1/fe6c7552-346e-4675-9adc-c7cc146e79fa/avantika-tomar.webp",
+    blurb: `Teaches strategic human resource management and organisation design, advising boards on talent and transformation.`,
+  },
+  {
+    name: `Rahul Wadhawan`,
+    role: `Expert Associate Partner`,
+    company: `Bain & Company`,
+    img: "/__l5e/assets-v1/e6e1e6ca-1210-4e04-acf1-e4b454458c0b/rahul-wadhawan.webp",
+    blurb: `Teaches digital strategy and marketing analytics from consulting engagements across consumer and technology sectors.`,
+  },
+  {
+    name: `Monica Jasuja`,
+    role: `Former Head of Product, Emerging Markets`,
+    company: `Mastercard`,
+    img: "/__l5e/assets-v1/1a72fa4f-f14e-47de-ba9c-e69c67ca9901/monica-jasuja.webp",
+    blurb: `Teaches payments, fintech and digital financial infrastructure from inside one of the world's largest payment networks.`,
+  },
+  {
+    name: `Subhonil Ghoshal`,
+    role: `Former MD`,
+    company: `Accenture`,
+    img: "/__l5e/assets-v1/d7cdc0ed-9a90-47f4-94fd-3a50959770ea/subhonil-ghoshal.webp",
+    blurb: `Teaches commodity markets, trading and global supply chains from one of the world's largest physical commodity traders.`,
+  },
+  {
+    name: `Dr Narendra Jadhav`,
+    role: `Former Chief Economist, RBI`,
+    company: `Former Member, Planning Commission of India`,
+    img: "/__l5e/assets-v1/e27e5778-9ccf-44db-b9b9-a3c53b0eea87/narendra-jadhav.webp",
+    blurb: `Teaches macroeconomics and public policy from a career at the centre of India's monetary and planning institutions.`,
+  },
+];
+
+const fullTimeFaculty: { name: string; role: string; credential: string; img?: string }[] = [
+  { name: `Dr Bhupesh Manoharan`, role: `Dean`, credential: `Ph.D., IIM Calcutta`, img: "/__l5e/assets-v1/d70c3bd3-ca52-4ca7-be54-aef796081390/bhupesh-manoharan.webp" },
+  {
+    name: `Dr Nandini Seth`,
+    role: `Assistant Professor, Quantitative Methods & Decision Sciences`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/f0c0c0ee-ae2a-44df-bec4-e2e57fbd2dd8/nandini-seth.webp",
+  },
+  {
+    name: `Dr Garima Chaklader`,
+    role: `Assistant Professor, Economics`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/9e7f21af-121d-48bb-9a0d-2a841b59b891/garima-chaklader.webp",
+  },
+  {
+    name: `Dr Vipin Sreekumar`,
+    role: `Assistant Professor, Strategic Management`,
+    credential: `Ph.D., IIM Calcutta`,
+    img: "/__l5e/assets-v1/ad943149-5b57-4fe1-b099-61fe341166d0/vipin-sreekumar.webp",
+  },
+  {
+    name: `Dr Kashika Sud`,
+    role: `Assistant Professor, Organisational Behaviour`,
+    credential: `Ph.D., IIM Ahmedabad`,
+    img: "/__l5e/assets-v1/f914957e-2aef-4cad-ba01-c2f5847c8983/kashika-sud.webp",
+  },
+  {
+    name: `Dr Manu Prasad`,
+    role: `Assistant Professor, Organisational Behaviour & HRM`,
+    credential: `Ph.D., IIM Tiruchirappalli`,
+    img: "/__l5e/assets-v1/ba00c773-029a-499c-932f-39542888c014/manu-prasad.webp",
+  },
+  {
+    name: `Dr Nimisha Bora`,
+    role: `Assistant Professor, Accounting & Finance`,
+    credential: `Ph.D., Xavier Institute of Management`,
+    img: "/__l5e/assets-v1/f76b9b08-550c-4894-8dc8-b1c72d31cdce/nimisha-bora.webp",
+  },
+  {
+    name: `Dr Aarti Sharma`,
+    role: `Assistant Professor, Management Finance`,
+    credential: `Ph.D., Shiv Nadar University Delhi`,
+    img: "/__l5e/assets-v1/07050821-1f99-4c02-85c6-0f24db68d611/aarti-sharma.webp",
+  },
+  {
+    name: `Dr Rinku Mahindru`,
+    role: `Assistant Professor, Organisational Behaviour`,
+    credential: `Ph.D., Delhi University`,
+    img: "/__l5e/assets-v1/23e826cc-58de-4748-aa9a-7740d074594b/rinku-mahindru.webp",
+  },
+  {
+    name: `Dr Anushree Poddar`,
+    role: `Assistant Professor, Business Sustainability & Marketing`,
+    credential: `Ph.D., TERI School of Advanced Studies`,
+    img: "/__l5e/assets-v1/6b5b0455-8ce5-4334-b218-b11c6271d03b/anushree-poddar.webp",
+  },
+  {
+    name: `Dr Ashish Bhandari`,
+    role: `Assistant Professor, Production & Operations Management`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/dd60251d-6610-4817-93be-93c38cbdab4b/ashish-bhandari.webp",
+  },
+  {
+    name: `Dr Shivangi Rajora`,
+    role: `Assistant Professor, Public Policies`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/c697c060-46a3-404e-8600-426a0889595a/shivangi-rajora.webp",
+  },
+  {
+    name: `Dr Bhasker Malu`,
+    role: `Assistant Professor, Psychology`,
+    credential: `Ph.D., Christ University`,
+    img: "/__l5e/assets-v1/613f1ac2-a573-49e4-92a8-d1ba0fc1f937/bhasker-malu.webp",
+  },
+  {
+    name: `Dr Ajith Babu`,
+    role: `Assistant Professor, Operations Management`,
+    credential: `Ph.D., IIM Calcutta`,
+    img: "/__l5e/assets-v1/4d7b257e-2cd9-4707-85b7-dd9092fdba71/ajith-babu.webp",
+  },
+  { name: `Rajat Mathur`, role: `Professor of Practice`, credential: `Former MD`, img: "/__l5e/assets-v1/d6e20dbe-1cd0-4658-b46d-eafb8ec18ce1/rajat-mathur.webp" },
+  {
+    name: `Ankur Kulshrestha`,
+    role: `Financial Accounting & Analysis`,
+    credential: `Educator`,
+    img: "/__l5e/assets-v1/b9a2c192-a844-4d58-a4d2-fa1e3717734d/ankur-kulshrestha.webp",
+  },
+  {
+    name: `Dr Muneer Kalliyil`,
+    role: `Assistant Professor, Economics`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/32a0636e-ffdb-4147-8e2a-199c1f1b3681/muneer-kalliyil.webp",
+  },
+  {
+    name: `Dr Antra`,
+    role: `Assistant Professor, Decision Sciences`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/337ea286-7253-4d4d-8a09-9e79717b6adf/antra.webp",
+  },
+  {
+    name: `Prof. Aditya Kulashri`,
+    role: `Assistant Professor, Organisational Behaviour`,
+    credential: `Ph.D., IIM Calcutta`,
+    img: "/__l5e/assets-v1/3cb1d3a1-2df8-4d79-8069-52b5eeeab23b/aditya-kulashri.webp",
+  },
+  {
+    name: `Prof. Devprio Ray`,
+    role: `Assistant Professor, Operations Research`,
+    credential: `Ph.D., IIM Ahmedabad`,
+    img: "/__l5e/assets-v1/90ecf439-7204-4dee-b149-bd7929232314/devprio-ray.webp",
+  },
+  {
+    name: `Dr Tanya Jain`,
+    role: `Assistant Professor, Economics`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/06733cf6-d1dd-41d0-8776-dae21c925005/tanya-jain.webp",
+  },
+  {
+    name: `Dr Naina Duggal`,
+    role: `Assistant Professor, Economics`,
+    credential: `Ph.D., IIT Bombay`,
+    img: "/__l5e/assets-v1/878bfb1a-8739-4e4a-b67b-39b3299276d1/naina-duggal.webp",
+  },
+  {
+    name: `Dr Harish Shetty`,
+    role: `Assistant Professor, Organizational Behaviour`,
+    credential: `Ph.D., University of Bath UK`,
+    img: "/__l5e/assets-v1/4cfd7fe6-49c4-4a66-87fc-a04a7dbcab3d/harish-shetty.webp",
+  },
+  {
+    name: `Dr Meera Simon`,
+    role: `Assistant Professor, Quantitative Techniques`,
+    credential: `Ph.D., IIM Kozhikode`,
+    img: "/__l5e/assets-v1/62b7aedd-48ab-4045-9f78-e8cf20f62915/meera-simon.webp",
+  },
+  {
+    name: `Dr Abhishek Vashisht`,
+    role: `Associate Professor, Quantitative Methods and Decision Sciences`,
+    credential: `Ph.D., IIM Tiruchirappalli`,
+    img: "/__l5e/assets-v1/d006c34d-e4c8-4580-9f79-b2703f159bb2/abhishek-vashisht.webp",
+  },
+  {
+    name: `Dr Shiril Saju`,
+    role: `Assistant Professor, Operations Management`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/2f0f06ac-00a0-4419-862e-dca5032fddb2/shiril-saju.webp",
+  },
+  {
+    name: `Dr Satyajit Roy`,
+    role: `Assistant Professor, Operations Management`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/8f02fbd5-e527-44d7-bba4-81b89002bb86/satyajit-roy.webp",
+  },
+  {
+    name: `Sharukh Moin Khan`,
+    role: `Associate Professor of Practice, Finance & Accounting`,
+    credential: `PGDM, IIM Calcutta`,
+    img: "/__l5e/assets-v1/85f2d000-47e5-42ab-97c0-1ce64275df5a/sharukh-moin-khan.webp",
+  },
+  {
+    name: `Sumit Shukla`,
+    role: `Associate Professor of Practice, Artificial Intelligence/Machine Learning`,
+    credential: `M.Sc., IIT Kanpur`,
+    img: "/__l5e/assets-v1/b4815cdf-e1d9-4ba1-a72a-b91fa0d06b07/sumit-shukla.webp",
+  },
+  {
+    name: `Prof Shreyansh Chaurasiya`,
+    role: `Assistant Professor, Finance & Accounting`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/5f8a1515-5b23-4ca9-8ed4-06793c2317be/shreyansh-chaurasiya.webp",
+  },
+  {
+    name: `Prof Akshay Dhuria`,
+    role: `Assistant Professor, Finance & Accounting`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/7dbb0769-54bc-4430-9968-0551e204a854/akshay-dhuria.webp",
+  },
+  {
+    name: `Prof Arindam B.`,
+    role: `Assistant Professor, Organizational Behaviour`,
+    credential: `Ph.D., IIM Calcutta`,
+    img: "/__l5e/assets-v1/6511f632-a364-4f46-a27d-4cbc96eca8c2/arindam-b.webp",
+  },
+  {
+    name: `Anubha Shokhand`,
+    role: `Assistant Professor, Strategic Management`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/1257b8e3-510a-4e76-bfad-62ad49840d07/anubha-shokhand.webp",
+  },
+  {
+    name: `Prof. Shikhar Bharadwaj`,
+    role: `Assistant Professor, Strategic Management`,
+    credential: `Ph.D., IIM Ahmedabad`,
+    img: "/__l5e/assets-v1/a0ec69bd-d998-4274-b896-510b7e72ffa5/shikhar-bharadwaj.webp",
+  },
+  {
+    name: `Prof. Sukanya Roy`,
+    role: `Assistant Professor, Strategic Management`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/1c99d2b2-906a-4b0a-909f-071f621220c4/sukanya-roy.webp",
+  },
+  {
+    name: `Prof. Kunal Biswas`,
+    role: `Assistant Professor, Economics`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/b04d1e3b-882e-4078-ae56-ea9fb23ac3de/kunal-biswas.webp",
+  },
+  {
+    name: `Prof. Rochak Khandelwal`,
+    role: `Assistant Professor, Marketing`,
+    credential: `Ph.D., IIM Bangalore`,
+    img: "/__l5e/assets-v1/d72d0786-6656-481d-a14f-171554aaa979/rochak-khandelwal.webp",
+  },
+];
+
+const visitingFaculty: { name: string; role: string; company: string; img?: string }[] = [
+  {
+    name: `Dr Zal Phiroz`,
+    role: `Adjunct Professor, Supply Chain`,
+    company: `Harvard University`,
+    img: "/__l5e/assets-v1/16f32240-ced6-45fd-b875-a42654d77812/zal-phiroz.webp",
+  },
+  {
+    name: `Daniel G. Van Der Vliet`,
+    role: `Executive Director, Family Business`,
+    company: `Cornell University`,
+    img: "/__l5e/assets-v1/f46baffe-bbad-4ac9-a978-6275564d8614/daniel-vandervliet.webp",
+  },
+  {
+    name: `Dr Lan Ma`,
+    role: `Adjunct Professor of Business`,
+    company: `NYU Stern`,
+    img: "/__l5e/assets-v1/3b69a95e-9c09-4670-aafa-ef319fdc5c2f/lan-ma.webp",
+  },
+  {
+    name: `Mihir Mankad`,
+    role: `Senior Lecturer`,
+    company: `Harvard Kennedy School`,
+    img: "/__l5e/assets-v1/76360b13-e554-4dbb-a1a2-9c4ad0e6ef49/mihir-mankad.webp",
+  },
+  {
+    name: `Dr Rajesh Bhargave`,
+    role: `Associate Professor of Marketing`,
+    company: `Imperial College London`,
+    img: "/__l5e/assets-v1/576d9416-b838-4b6b-9aae-48c4f6ee207e/rajesh-bhargave.webp",
+  },
+  {
+    name: `Rajat Baijal`,
+    role: `Adjunct Professor, Enterprise Risk`,
+    company: `Columbia University`,
+    img: "/__l5e/assets-v1/c80428b9-59d2-47ff-8d4b-f66925699ccb/rajat-baijal.webp",
+  },
+  {
+    name: `Dr Shad Morris`,
+    role: `Professor of Global Strategy`,
+    company: `Brigham Young University`,
+    img: "/__l5e/assets-v1/accd3b70-990d-4818-ba45-ff3898428d47/shad-morris.webp",
+  },
+  {
+    name: `Meenakshi Rishi`,
+    role: `Professor of Economics`,
+    company: `Seattle University`,
+    img: "/__l5e/assets-v1/ebbe44fd-a0c9-41ee-8167-0cb0cd5e8ec9/meenakshi-rishi.webp",
+  },
+  {
+    name: `Dr Alireza Kabirian`,
+    role: `Professor of Data Sciences`,
+    company: `USC`,
+    img: "/__l5e/assets-v1/3e3b5a39-fcf7-494a-9d66-f87156f6b1b5/alireza-kabirian.webp",
+  },
+  {
+    name: `Benjamin Dunford`,
+    role: `Professor of Management`,
+    company: `Purdue University`,
+    img: "/__l5e/assets-v1/e05d3c66-ef62-4da4-8b79-73170dce13a2/benjamin-dunford.webp",
+  },
+  {
+    name: `Dr Garrick Hileman`,
+    role: `Visiting Fellow`,
+    company: `London School of Economics`,
+    img: "/__l5e/assets-v1/0f3e4ef7-7177-46a6-af1c-8eb04d3fa2de/garrick-hileman.webp",
+  },
+  {
+    name: `Shruti Mantri`,
+    role: `Associate Director`,
+    company: `ISB`,
+    img: "/__l5e/assets-v1/f3ca54b9-fddf-424b-966d-5a51634dbd61/shruti-mantri.webp",
+  },
+  {
+    name: `Dr Krishanu Rakshit`,
+    role: `Professor of Marketing`,
+    company: `IIM Calcutta`,
+    img: "/__l5e/assets-v1/525e4ab1-e4fb-4142-ae02-7847a8e04655/krishanu-rakshit.webp",
+  },
+  {
+    name: `Dr Jyotsna Bhatnagar`,
+    role: `Professor of OB & HRM`,
+    company: `MDI Gurgaon`,
+    img: "/__l5e/assets-v1/1983fe0e-7a32-4db0-8055-e2a5f85b5161/jyotsna-bhatnagar.webp",
+  },
+  {
+    name: `Vijaya Bhaskar Marisetty`,
+    role: `Professor of Finance`,
+    company: `University of Hyderabad`,
+    img: "/__l5e/assets-v1/99dc0531-2ecd-4f70-a4d5-4d5c5c671950/vijaya-marisetty.webp",
+  },
+  {
+    name: `Dr Sundar Venkatesh`,
+    role: `Visiting Faculty`,
+    company: `Asian Institute of Technology`,
+    img: "/__l5e/assets-v1/c04d5343-65ee-4a68-ab26-09c4b93ffdef/sundar-venkatesh.webp",
+  },
+  {
+    name: `Utkarsh Majmudar`,
+    role: `Visiting Faculty · Finance`,
+    company: `IIM Bangalore`,
+    img: "/__l5e/assets-v1/8711f737-e642-486d-a64a-dfb909ec424f/utkarsh-majmudar.webp",
+  },
+  {
+    name: `Kaushal Kumar Bhagat`,
+    role: `Visiting Faculty`,
+    company: `IIT Kharagpur`,
+    img: "/__l5e/assets-v1/f571a3d3-14cd-4bc7-9fcf-853d36fc715a/kaushal-bhagat.webp",
+  },
+  {
+    name: `Dr Thomas Joseph`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/b8799e20-77e3-4578-9a2a-b8820e3883c9/thomas-joseph.webp",
+  },
+  {
+    name: `Dr Pratap Giri`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/8732373a-767f-4d79-b94d-f16082bc4960/pratap-giri.webp",
+  },
+  {
+    name: `Dr Harshali Damle`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/11034f23-84ad-4809-902b-80c9248d33a0/harshali-damle.webp",
+  },
+  {
+    name: `Souvik Dutta`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/766059a1-869a-4937-9ec2-8a404cab2ec4/souvik-dutta.webp",
+  },
+  {
+    name: `Radhika Narayanan`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/5d1ec600-22fe-4dc2-9af2-b68e90d06bf0/radhika-narayanan.webp",
+  },
+  {
+    name: `Akash Krishnan`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/55553864-49ae-4e76-9950-23eb20659679/akash-krishnan.webp",
+  },
+  {
+    name: `Pradeep Hota`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/57f18f43-4471-4875-83dd-e9cf8a2ed19b/pradeep-hota.webp",
+  },
+  {
+    name: `Amit Shrivastava`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/edd8fcbe-1a9b-4d9d-b64f-55efea791d8c/amit-shrivastava.webp",
+  },
+  {
+    name: `Dr Vishnuprasad N.`,
+    role: `Visiting Faculty`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/0c2e718d-e78e-4a35-b318-3dd44e5ecd6c/vishnuprasad-n.webp",
+  },
+];
+
+export const homepageFaculty: FacultyMember[] = [
+  ...industryFaculty.map((e) => ({ name: e.name, role: e.role, company: e.company, img: e.img, category: `Industry` })),
+  {
+    name: `Manoj Kohli`,
+    role: `Former CEO & MD`,
+    company: `Bharti Airtel`,
+    img: "/__l5e/assets-v1/4b518fe6-784d-4e56-aaa0-bbe57287bd44/manoj.png",
+    category: `Industry`,
+  },
+  {
+    name: `Captain Raghu Raman`,
+    role: `Former President`,
+    company: `Reliance Industries`,
+    img: "/__l5e/assets-v1/c745623b-7ad4-4c8f-b0a5-4f82ee37b3e3/raghu-raman.webp",
+    category: `Industry`,
+  },
+  {
+    name: `Rajat Mathur`,
+    role: `Former Managing Director`,
+    company: `Morgan Stanley`,
+    category: `Industry`,
+  },
+  { name: `Rohit Kapoor`, role: `CEO, Food Marketplace`, company: `Swiggy`, category: `Industry` },
+  { name: `Malthi Satish`, role: `Former Director, Product`, company: `PayPal`, category: `Industry` },
+  {
+    name: `Dr Arvind Mayaram`,
+    role: `Former Finance Secretary`,
+    company: `Government of India`,
+    category: `Industry`,
+  },
+  { name: `Saurabh Sengupta`, role: `Former VP`, company: `Zomato`, category: `Industry` },
+  {
+    name: `Rachel Konrad`,
+    role: `Former Director of Communications`,
+    company: `Tesla`,
+    category: `Industry`,
+  },
+  { name: `Vivek Gambhir`, role: `Former CEO`, company: `boAt`, category: `Industry` },
+  { name: `Sanjiv Bhasin`, role: `Former Director`, company: `IIFL`, category: `Industry` },
+  { name: `Dave Lewis`, role: `Former Group CEO`, company: `Tesco`, img: "/__l5e/assets-v1/d51da8fb-bafe-4258-a15d-54c3e4ea9b4a/dave-lewis.webp", category: `Industry` },
+  {
+    name: `Havish Madhvapaty`,
+    role: `Industry Practitioner`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/788261a2-544f-4170-b4ee-7a688d5fb091/havish-madhvapaty.webp",
+    category: `Industry`,
+  },
+  {
+    name: `Ekhlaque Bari`,
+    role: `Industry Practitioner`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/0c4ebd7c-7485-4894-b5bb-ec0e5362f811/ekhlaque-bari.webp",
+    category: `Industry`,
+  },
+  {
+    name: `Sumit Shukla`,
+    role: `Industry Practitioner`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/f9bbe32b-3971-43ee-9fc8-aa1865143281/sumit-shukla.webp",
+    category: `Industry`,
+  },
+  {
+    name: `Aditya Turalapati`,
+    role: `Industry Practitioner`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/7ce398e5-b972-4371-a98a-002dc111feab/aditya-turalapati.webp",
+    category: `Industry`,
+  },
+  {
+    name: `Parikshit Khanna`,
+    role: `Industry Practitioner`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/96354b77-a7c2-4d17-9f9c-8a3329d3aec7/parikshit-khanna.webp",
+    category: `Industry`,
+  },
+  {
+    name: `Karmanya Suri`,
+    role: `Industry Practitioner`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/d7b69d63-96b0-4a9b-a10f-278a949a59b2/karmanya-suri.webp",
+    category: `Industry`,
+  },
+  {
+    name: `Gaurav Arora`,
+    role: `Industry Practitioner`,
+    company: `Masters' Union`,
+    img: "/__l5e/assets-v1/6782968b-341e-4324-ba94-79113ea69d7c/gaurav-arora.webp",
+    category: `Industry`,
+  },
+  ...fullTimeFaculty
+    .slice(0, 12)
+    .map((e) => ({ name: e.name, role: e.role, company: e.credential, img: e.img, category: `Full-Time` })),
+  ...visitingFaculty.map((e) => ({ name: e.name, role: e.role, company: e.company, img: e.img, category: `Visiting` })),
+];
+export const facultyTabs: FacultyTab[] = [
+  {
+    key: `Industry`,
+    pct: `40%`,
+    title: `Industry Practitioners`,
+    body: `CEOs, founders and operators teaching what they're building today.`,
+  },
+  {
+    key: `Full-Time`,
+    pct: `30%`,
+    title: `Full-Time Faculty`,
+    body: `PhDs from India's and the world's top institutions. FT50 / A* research.`,
+  },
+  {
+    key: `Visiting`,
+    pct: `30%`,
+    title: `Visiting Faculty`,
+    body: `Professors from Harvard, Stanford, Wharton, Kellogg, Columbia, NYU, Cornell, Imperial.`,
+  },
+];

@@ -1,0 +1,282 @@
+/* Semantic classes for home/campus-radio. Filled in by the class rename. */
+@layer components {
+  /* Campus Radio section wrapper */
+  .radio-section {
+    @apply overflow-hidden border-y border-border bg-background;
+  }
+
+  /* Campus Radio centred content container */
+  .radio-section__inner {
+    @apply mx-auto max-w-[1440px] px-5 py-9 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-16 lg:py-20;
+  }
+
+  /* "View all episodes" link */
+  .radio-section__link {
+    @apply mt-6 inline-flex items-center gap-3 border-b border-foreground pb-2 text-[10px] font-bold uppercase text-foreground;
+  }
+
+  /* Arrow after "View all episodes", slides on hover */
+  .radio-section__link-arrow {
+    @apply transition-transform group-hover:translate-x-1;
+  }
+
+  /* Section heading (shared with the events section) */
+  .radio-heading {
+    @apply flex flex-col;
+  }
+
+  /* Heading spacing for compact stacked headings */
+  .radio-heading--tight {
+    @apply gap-3 sm:gap-4;
+  }
+
+  /* Heading spacing for default headings */
+  .radio-heading--roomy {
+    @apply gap-4 sm:gap-6 md:gap-8;
+  }
+
+  /* Heading stacks its intro and lede vertically on desktop */
+  .radio-heading--stacked {
+    @apply md:flex-col;
+  }
+
+  /* Heading places its intro and lede side by side on desktop */
+  .radio-heading--inline {
+    @apply md:flex-row md:items-end md:justify-between;
+  }
+
+  /* Heading intro column, wide variant */
+  .radio-heading__intro--wide {
+    @apply max-w-6xl;
+  }
+
+  /* Heading intro column, narrow variant */
+  .radio-heading__intro--narrow {
+    @apply max-w-2xl;
+  }
+
+  /* Eyebrow row holding the optional icon and eyebrow text */
+  .radio-heading__eyebrow-row {
+    @apply flex min-w-0 items-center gap-3;
+  }
+
+  /* Optional icon in the heading eyebrow */
+  .radio-heading__icon {
+    @apply size-4 text-black/70;
+  }
+
+  /* Heading eyebrow text */
+  .radio-heading__eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50 sm:text-[11px] sm:tracking-[0.28em];
+  }
+
+  /* Heading title, shared spacing and leading */
+  .radio-heading__title {
+    @apply mt-3 font-medium leading-[0.98] tracking-tight text-black sm:mt-5 sm:leading-[0.95];
+  }
+
+  /* Heading title size for compact stacked headings */
+  .radio-heading__title--compact {
+    @apply text-[clamp(1.8rem,4.5vw,3rem)] md:text-[clamp(2.2rem,4.5vw,3.5rem)];
+  }
+
+  /* Heading title size for default headings */
+  .radio-heading__title--regular {
+    @apply text-[clamp(2rem,5vw,3.5rem)] md:text-[clamp(2.5rem,5vw,4rem)];
+  }
+
+  /* Heading lede paragraph */
+  .radio-heading__lede {
+    @apply text-[14px] leading-relaxed text-black/60 sm:text-[15px];
+  }
+
+  /* Heading lede width, wide variant */
+  .radio-heading__lede--wide {
+    @apply max-w-xl;
+  }
+
+  /* Heading lede width, narrow variant */
+  .radio-heading__lede--narrow {
+    @apply max-w-sm;
+  }
+
+  /* Campus Radio episode card (poster, overlays and text) */
+  .radio-episode {
+    @apply relative h-full w-full overflow-hidden bg-background;
+  }
+
+  /* Episode poster image */
+  .radio-episode__poster {
+    @apply absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025];
+  }
+
+  /* Dark fade across the top of the episode card */
+  .radio-episode__shade-top {
+    @apply absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-black/60 via-black/20 to-transparent;
+  }
+
+  /* Dark fade across the bottom of the episode card */
+  .radio-episode__shade-bottom {
+    @apply absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/90 via-black/50 to-transparent;
+  }
+
+  /* "Campus Radio" label at the top left of the card */
+  .radio-episode__label {
+    @apply absolute left-4 top-4 text-[9px] font-bold uppercase text-white;
+  }
+
+  /* Pill behind the "Campus Radio" label */
+  .radio-episode__label-pill {
+    @apply rounded-full bg-black/40 px-2.5 py-1 text-white/90 backdrop-blur-sm;
+  }
+
+  /* Text block pinned to the bottom of the episode card */
+  .radio-episode__content {
+    @apply absolute bottom-0 left-0 right-0 flex flex-col gap-2 p-3.5 sm:p-4;
+  }
+
+  /* Round play badge on an episode card */
+  .radio-episode__play-badge {
+    @apply pointer-events-none grid size-9 shrink-0 place-items-center rounded-full border border-white/80 bg-white/20 text-white shadow-[0_2px_14px_rgba(0,0,0,0.45)] backdrop-blur-[3px] transition-colors duration-300 group-hover:border-white group-hover:bg-white/35;
+  }
+
+  /* Play badge size and placement on an episode card */
+  .radio-episode__play-badge--card {
+    @apply size-8 self-start sm:size-9;
+  }
+
+  /* Play triangle inside the play badge */
+  .radio-episode__play-icon {
+    @apply h-3 w-3 translate-x-px;
+  }
+
+  /* Company or role name on an episode card */
+  .radio-episode__headline {
+    @apply font-display text-[clamp(0.95rem,1.6vw,1.3rem)] font-black uppercase leading-[1.02] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)];
+  }
+
+  /* Row holding the speaker name on an episode card */
+  .radio-episode__name-row {
+    @apply flex min-w-0 items-center gap-1.5;
+  }
+
+  /* Speaker name on an episode card */
+  .radio-episode__name {
+    @apply max-w-full truncate text-[10px] font-bold uppercase tracking-[0.14em] text-[#B89146];
+  }
+
+  /* Speaker role on an episode card */
+  .radio-episode__role {
+    @apply truncate text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70;
+  }
+
+  /* Episode title on an episode card */
+  .radio-episode__title {
+    @apply line-clamp-2 text-[11.5px] italic leading-snug text-white/85;
+  }
+
+  /* Campus Radio carousel stage (holds the episode slides) */
+  .radio-player__stage {
+    @apply relative mt-6 h-[330px] sm:mt-8 sm:h-[420px] md:h-[460px] lg:mt-5 lg:h-[510px];
+  }
+
+  /* One episode slide in the carousel */
+  .radio-player__slide {
+    @apply absolute left-1/2 top-1/2 block aspect-[3/4] w-[64vw] max-w-[315px] overflow-hidden bg-card text-left shadow-[0_30px_60px_-28px_rgb(0_0_0/0.55)] transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(.22,1,.36,1)] sm:w-[275px] md:w-[295px] lg:w-[315px];
+  }
+
+  /* Player controls row (episode info and buttons) */
+  .radio-player__controls {
+    @apply mx-auto mt-2 grid max-w-[660px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border pt-4 sm:gap-6;
+  }
+
+  /* Episode info column under the carousel */
+  .radio-player__info {
+    @apply min-w-0 flex-1;
+  }
+
+  /* Speaker badge and designation row */
+  .radio-player__meta {
+    @apply flex min-w-0 items-center gap-2;
+  }
+
+  /* Speaker name badge under the carousel */
+  .radio-player__speaker {
+    @apply max-w-full truncate rounded-full bg-[#B89146] px-2.5 py-0.5 text-[9px] font-bold uppercase text-black sm:text-[10px];
+  }
+
+  /* Speaker designation under the carousel (desktop only) */
+  .radio-player__designation {
+    @apply hidden truncate text-[9px] font-semibold uppercase text-muted-foreground sm:block;
+  }
+
+  /* Current episode title under the carousel */
+  .radio-player__episode-title {
+    @apply mt-1 truncate font-serif text-sm italic text-foreground sm:text-base;
+  }
+
+  /* Previous and next buttons group */
+  .radio-player__buttons {
+    @apply flex shrink-0 items-center gap-2 sm:gap-3;
+  }
+
+  /* Previous and next round buttons */
+  .radio-player__nav-button {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border text-foreground transition hover:bg-foreground hover:text-background;
+  }
+
+  /* Episode counter between the buttons (desktop only) */
+  .radio-player__counter {
+    @apply hidden min-w-14 text-center font-mono text-[10px] text-muted-foreground sm:block;
+  }
+
+  /* Current episode number in the counter */
+  .radio-player__counter-current {
+    @apply text-base text-foreground;
+  }
+
+  /* Chevron icon in the previous and next buttons */
+  .radio-player__chevron {
+    @apply h-5 w-5;
+  }
+
+  /* Episode video dialog backdrop */
+  .radio-player__modal {
+    @apply fixed inset-0 z-[130] grid place-items-center bg-black/85 p-4 backdrop-blur-sm;
+  }
+
+  /* Episode video dialog panel */
+  .radio-player__modal-panel {
+    @apply relative w-full max-w-[980px] overflow-hidden rounded-2xl bg-black shadow-2xl;
+  }
+
+  /* Episode video dialog close button */
+  .radio-player__modal-close {
+    @apply absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30;
+  }
+
+  /* 16:9 frame for the episode video */
+  .radio-player__modal-frame {
+    @apply aspect-video w-full;
+  }
+
+  /* YouTube iframe filling the episode video frame */
+  .radio-player__modal-video {
+    @apply h-full w-full;
+  }
+
+  /* Episode details under the video */
+  .radio-player__modal-details {
+    @apply border-t border-white/10 px-5 py-4;
+  }
+
+  /* Speaker designation under the video */
+  .radio-player__modal-designation {
+    @apply text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B89146];
+  }
+
+  /* Speaker and episode title under the video */
+  .radio-player__modal-title {
+    @apply mt-1 text-[15px] text-white;
+  }
+}
