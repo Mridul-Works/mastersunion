@@ -1,0 +1,104 @@
+/* Homepage redesign: footer. Owned by T14. Every rule starts with .home-v2.home-page. */
+
+/* Link grid: 1px gaps on the frame colour draw the cell dividers */
+.home-v2.home-page .footer-main__grid {
+  gap: 1px;
+  background: var(--rd-frame-line);
+  border-block: 1px solid var(--rd-frame-line);
+}
+.home-v2.home-page .footer-main__grid > * {
+  background: var(--rd-black);
+  padding: 32px;
+}
+@media (width<=767px) {
+  .home-v2.home-page .footer-main__grid > * { padding: 24px 20px; }
+}
+
+/* Link column heading */
+.home-v2.home-page .footer-nav__heading {
+  font: 400 12px/1.2 var(--rd-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rd-grey-10);
+}
+
+/* Link column item */
+.home-v2.home-page .footer-nav__link {
+  font-size: 14px;
+  color: var(--rd-grey-18);
+}
+.home-v2.home-page .footer-nav__link:hover { color: var(--rd-white); }
+
+/* Social icon button: square, hairline, yellow fill on hover */
+.home-v2.home-page .footer-social__link {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  color: var(--rd-grey-18);
+}
+.home-v2.home-page .footer-social__link:hover {
+  background: var(--rd-yellow);
+  border-color: var(--rd-yellow);
+  color: var(--rd-black);
+}
+
+/* Legal bar */
+.home-v2.home-page .footer-legal {
+  min-height: 72px;
+  font-size: 13px;
+  color: var(--rd-grey-10);
+}
+
+/* Policy links dock */
+.home-v2.home-page .footer-legal__links {
+  background: var(--rd-ink);
+  border: 1px solid var(--rd-line-2);
+  border-radius: 14px;
+  padding: 6px;
+  gap: 6px;
+}
+.home-v2.home-page .footer-legal__link {
+  padding: 9px 16px;
+  border-radius: 9px;
+  font: 600 12px/1 var(--rd-sans);
+  color: var(--rd-grey-18);
+}
+.home-v2.home-page .footer-legal__link:hover {
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+}
+
+/* Prospectus button. Position and size come from inline styles and the drag handler: do not set left, top, inset, transform or touch-action on .prospectus-fab. */
+.home-v2.home-page .prospectus-fab__button {
+  border: 1px solid var(--rd-white);
+  border-radius: 0;
+  background: var(--rd-white);
+  color: var(--rd-black);
+  box-shadow: none;
+}
+.home-v2.home-page .prospectus-fab__button:focus-visible { outline: 2px solid var(--rd-yellow); outline-offset: 2px; }
+
+/* Icon sits in a yellow chip inside the white button */
+.home-v2.home-page .prospectus-fab__icon {
+  height: 28px;
+  padding: 8px;
+  box-sizing: content-box;
+  background: var(--rd-yellow);
+}
+
+/* Hide control: 24px square ghost */
+.home-v2.home-page .prospectus-fab__close {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: var(--rd-black);
+  color: var(--rd-grey-18);
+  box-shadow: none;
+}
+.home-v2.home-page .prospectus-fab__close:hover {
+  background: var(--rd-yellow);
+  border-color: var(--rd-yellow);
+  color: var(--rd-black);
+}

@@ -1,0 +1,80 @@
+/* Homepage redesign: events. Owned by T5. Every rule starts with .home-v2.home-page. */
+
+/* Cream canvas (Affinitty). Beats site.css, which paints .live-sessions with var(--card). */
+.home-v2.home-page .live-sessions {
+  background-color: var(--rd-cream);
+}
+
+.home-v2.home-page .live-sessions__media {
+  position: relative;
+}
+
+/* Selection frame around the event image: white mat, square corners */
+.home-v2.home-page .live-sessions__frame {
+  background: var(--rd-white);
+  padding: 12px;
+  border-radius: 0;
+}
+
+/* DM Mono labels */
+.home-v2.home-page :is(.live-sessions__meta, .live-sessions__host-label, .live-sessions__fact-label,
+    .live-sessions__counter, .live-sessions__toggle) {
+  font-family: var(--rd-mono);
+  color: #404040;
+}
+
+.home-v2.home-page .live-sessions__title {
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--rd-black);
+}
+
+.home-v2.home-page .live-sessions__host-name {
+  font-style: italic;
+  color: var(--rd-orange);
+}
+
+/* Ghost number: outline-free tint behind the copy, no gradient fill */
+.home-v2.home-page .live-sessions__ghost-number {
+  background: none;
+  color: rgb(9 9 9 / .06);
+}
+
+.home-v2.home-page .live-sessions__link {
+  color: var(--rd-black);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Cursor tag sits over the lower right of the image (hidden below 1024px by the primitive) */
+.home-v2.home-page .live-sessions__cursor {
+  right: 6%;
+  bottom: 10%;
+}
+
+/* Progress dots: colour only, the fill is scaled inline by the component */
+.home-v2.home-page .live-sessions__dot {
+  background: rgb(0 0 0 / .12);
+}
+
+.home-v2.home-page .live-sessions__dot-fill {
+  background: var(--rd-black);
+}
+
+/* Previous and next arrows: square bordered control, yellow on hover */
+.home-v2.home-page .live-sessions__arrows {
+  border: 1px solid rgb(0 0 0 / .2);
+  background: var(--rd-white);
+  border-radius: 0;
+}
+
+.home-v2.home-page .live-sessions__arrow-button {
+  border-radius: 0;
+  color: var(--rd-black);
+}
+
+.home-v2.home-page .live-sessions__arrow-button:hover {
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+}

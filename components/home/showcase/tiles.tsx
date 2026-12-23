@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { ArrowChip } from "@/components/home/redesign/Decor";
 import { PersonCard } from "@/components/site/shared";
 import { facultyTabs, homepageFaculty, type FacultyMember } from "@/data/home/faculty";
 import {
@@ -445,7 +445,7 @@ const filmTestimonials: FilmTestimonial[] = [
     role: `Founder's Office`,
     company: `Hike`,
     photo: vibhorAgarwalPhoto,
-    quote: `I shipped product from Day 1 at [Masters' Union University] — that's the only reason I could ship from Day 1 at Hike.`,
+    quote: `I shipped product from Day 1 at [Masters' Union University], that's the only reason I could ship from Day 1 at Hike.`,
   },
   {
     name: `Mehul Soni`,
@@ -679,7 +679,7 @@ const ventureStats: StoryStat[] = [
   {
     kind: `stat`,
     value: `40+`,
-    label: `Founder mentors — unicorn & YC operators`,
+    label: `Founder mentors: unicorn & YC operators`,
     note: `Mentor bench`,
     bg: brandGreen,
     fg: `#FFFFFF`,
@@ -775,12 +775,7 @@ export function LinkTile({ t, ratio }: { t: StoryCta; ratio: string }) {
         <span className="link-tile__cta">
           {t.cta}
         </span>
-        <span
-          className="link-tile__arrow"
-          style={{ borderColor: t.sub }}
-        >
-          <ArrowUpRight className="link-tile__arrow-icon" />
-        </span>
+        <ArrowChip direction="up-right" className="link-tile__arrow" />
       </div>
     </Link>
   );

@@ -1,0 +1,91 @@
+/* Homepage redesign: showcase-media. Owned by T11. Every rule starts with .home-v2.home-page. */
+
+/* Logo marquee: gap-px grid on a 1px hairline, cream tiles, grayscale logos.
+   The marquee has no animation in code today (static 4/8 column grid). */
+.home-v2.home-page .logo-marquee {
+  gap: 1px;
+  border: 1px solid var(--rd-frame-line);
+  border-radius: 0;
+  background: var(--rd-frame-line);
+}
+.home-v2.home-page .logo-marquee .logo-marquee__cell {
+  background-color: var(--rd-cream);
+  border-radius: 0;
+}
+.home-v2.home-page .logo-marquee .logo-marquee__cell:hover {
+  background-color: var(--rd-cream-grid);
+}
+.home-v2.home-page .logo-marquee .logo-marquee__logo {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.home-v2.home-page .logo-marquee .logo-marquee__cell:hover .logo-marquee__logo {
+  filter: none;
+  opacity: 1;
+}
+
+/* Shark Tank: headings light, venture logos on a gap-px grid of cream tiles */
+.home-v2.home-page .shark-tank .shark-tank__title {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.home-v2.home-page .shark-tank .shark-tank__logo-grid {
+  gap: 1px;
+  border: 1px solid var(--rd-frame-line);
+  border-radius: 0;
+  background: var(--rd-frame-line);
+}
+.home-v2.home-page .shark-tank .shark-logo-cell {
+  background-color: var(--rd-cream);
+  border-radius: 0;
+}
+.home-v2.home-page .shark-tank :is(.image-tile, .image-tile__crop) {
+  border-radius: 0;
+}
+.home-v2.home-page .shark-tank .shark-logo-cell img {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.home-v2.home-page .shark-tank .shark-logo-cell:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Career and ventures films (FilmCard has no own class, so match on the title accents) */
+.home-v2.home-page .film-card:has(.career-film__accent),
+.home-v2.home-page .film-card:has(.ventures-film__line) {
+  border: 1px solid var(--rd-line);
+  border-radius: 0;
+}
+.home-v2.home-page .film-card:has(.career-film__accent) .film-card__play,
+.home-v2.home-page .film-card:has(.ventures-film__line) .film-card__play {
+  border-radius: 0;
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+}
+
+/* Video modal: flat dark backdrop, square panel, square ghost close button */
+.home-v2.home-page .video-modal {
+  background: rgb(9 9 9 / 0.92);
+}
+.home-v2.home-page .video-modal__panel {
+  border: 1px solid var(--rd-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.home-v2.home-page .video-modal__close {
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-white);
+}
+.home-v2.home-page .video-modal__close:hover,
+.home-v2.home-page .video-modal__close:focus-visible {
+  background: var(--rd-yellow);
+  border-color: var(--rd-yellow);
+  color: var(--rd-black);
+}
+.home-v2.home-page .video-modal__close:focus-visible {
+  outline: 2px solid var(--rd-yellow);
+  outline-offset: 2px;
+}

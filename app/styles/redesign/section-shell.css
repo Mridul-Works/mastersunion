@@ -1,0 +1,72 @@
+/* Homepage redesign: section-shell. Owned by T6. Every rule starts with .home-v2.home-page. */
+
+/* Section heads: eyebrow, title and lede above a bordered rule */
+.home-v2.home-page .section-shell__head-row { padding: 72px 0 40px; border-bottom: 1px solid var(--rd-frame-line); }
+@media (width>=1024px) {
+  .home-v2.home-page .section-shell__head-row { display: flex; justify-content: space-between; align-items: flex-end; }
+}
+@media (width<=767px) {
+  .home-v2.home-page .section-shell__head-row { padding: 48px 0 24px; }
+}
+
+.home-v2.home-page .section-shell__eyebrow { margin: 0 0 16px; font: 400 12px/1.4 var(--rd-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rd-grey-10); }
+.home-v2.home-page .section-shell__eyebrow--dark,
+.home-v2.home-page .section-shell__eyebrow--light { color: var(--rd-grey-10); }
+
+.home-v2.home-page .section-shell__title { margin: 0; font-weight: 300; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.02em; line-height: 1.1; }
+.home-v2.home-page .section-shell__title--dark,
+.home-v2.home-page .section-shell__title--light { color: var(--rd-white); }
+.home-v2.home-page .section-shell__title-italic { font-style: italic; font-weight: 300; }
+
+.home-v2.home-page .section-shell__lede { margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: var(--rd-grey-10); }
+.home-v2.home-page .section-shell__lede--dark,
+.home-v2.home-page .section-shell__lede--light { color: var(--rd-grey-10); }
+
+.home-v2.home-page .section-shell__intro { display: flex; flex-direction: column; gap: 24px; }
+.home-v2.home-page .section-shell__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+@media (width>=1024px) {
+  .home-v2.home-page .section-shell__body-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+}
+
+/* Stats: gap-px grid on the frame line, cells on the black band */
+.home-v2.home-page .section-shell__stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--rd-frame-line); border-block: 1px solid var(--rd-frame-line);
+}
+.home-v2.home-page .section-shell__stat { display: flex; flex-direction: column; gap: 12px; margin: 0; background: var(--rd-black); padding: 44px 32px; }
+@media (width<=767px) {
+  .home-v2.home-page .section-shell__stats { grid-template-columns: repeat(2, 1fr); }
+  .home-v2.home-page .section-shell__stat { padding: 24px 20px; }
+}
+.home-v2.home-page .section-shell__stat-value { margin: 0; font: 400 clamp(36px, 4vw, 60px)/1 var(--rd-serif); }
+.home-v2.home-page .section-shell__stat:nth-child(4n+1) .section-shell__stat-value { color: var(--rd-blue); }
+.home-v2.home-page .section-shell__stat:nth-child(4n+2) .section-shell__stat-value { color: var(--rd-sage); }
+.home-v2.home-page .section-shell__stat:nth-child(4n+3) .section-shell__stat-value { color: var(--rd-yellow); }
+.home-v2.home-page .section-shell__stat:nth-child(4n+4) .section-shell__stat-value { color: var(--rd-orange); }
+.home-v2.home-page .section-shell__stat-label { margin: 0; font: 600 15px/1.4 var(--rd-sans); color: #fafafa; }
+
+/* Student-life breather: cream canvas, black type, rd-tag label, framed photo */
+.home-v2.home-page .campus-day { background-color: var(--rd-cream); }
+.home-v2.home-page .campus-day__header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.home-v2.home-page .campus-day__kicker { margin: 0; font: 400 12px/1.4 var(--rd-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rd-black); }
+.home-v2.home-page .campus-day__label {
+  display: inline-flex; align-items: center; height: 24px; margin: 0; padding: 0 10px;
+  border: 1px solid rgb(0 0 0 / .2); font: 400 11px/1 var(--rd-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rd-black);
+}
+.home-v2.home-page .campus-day__body { position: relative; }
+.home-v2.home-page .campus-day__title {
+  margin: 0; font-weight: 300; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--rd-black);
+}
+.home-v2.home-page .campus-day__title-accent { font-style: italic; font-weight: 300; }
+.home-v2.home-page .campus-day__intro { color: #404040; }
+.home-v2.home-page .campus-day__photo { background: var(--rd-white); padding: 12px; }
+
+.home-v2.home-page .campus-day__cta { border: 1px solid var(--rd-black); border-radius: 0; background: var(--rd-black); color: var(--rd-white); height: var(--rd-btn-h); }
+.home-v2.home-page .campus-day__cta:hover { background: var(--rd-ink); border-color: var(--rd-ink); }
+.home-v2.home-page .campus-day__cta-label { color: var(--rd-white); }
+.home-v2.home-page .campus-day__cta-circle { width: var(--rd-btn-h); height: var(--rd-btn-h); border-radius: 0; background: var(--rd-yellow); color: var(--rd-black); }
+.home-v2.home-page .campus-day__cta-arrow { color: var(--rd-black); }
+
+/* Decorative cursors on the breather (rd-cursor does the drawing) */
+.home-v2.home-page .campus-day__cursor--founder { left: -12px; top: 40%; }
+.home-v2.home-page .campus-day__cursor--customer { right: 4%; bottom: -16px; }

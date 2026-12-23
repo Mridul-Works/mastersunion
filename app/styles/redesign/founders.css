@@ -1,0 +1,78 @@
+/* Homepage redesign: founders. Owned by T10. Every rule starts with .home-v2.home-page. */
+
+/* Founders band (Razorpay fix-my-itch): dashed rules and giant type sit behind the quote */
+@media (width>=1024px) {
+  .home-v2.home-page #founders > .founder-quote__container {
+    min-height: 640px;
+  }
+}
+
+.home-v2.home-page .founder-quote__panel {
+  background: transparent;
+  border-radius: 0;
+}
+
+.home-v2.home-page .founder-quote__quote {
+  font-weight: 300;
+  font-size: clamp(28px, 3.4vw, 48px);
+  letter-spacing: -0.02em;
+}
+
+.home-v2.home-page .founder-quote__quote-accent {
+  font-style: italic;
+  color: var(--rd-yellow-soft);
+}
+
+.home-v2.home-page .founder-quote__photo-col {
+  rotate: 4deg;
+  border: 4px solid var(--rd-white);
+  max-width: 420px;
+  justify-self: center;
+}
+@media (width<=767px) {
+  .home-v2.home-page .founder-quote__photo-col {
+    rotate: 2deg;
+  }
+}
+
+.home-v2.home-page .founder-quote__shade {
+  display: none;
+}
+
+.home-v2.home-page .founder-quote__name {
+  font-weight: 600;
+}
+
+.home-v2.home-page .founder-quote__role {
+  font-family: var(--rd-mono);
+  color: var(--rd-grey-10);
+}
+
+/* Student ventures board */
+.home-v2.home-page .ventures-board__eyebrow {
+  font-family: var(--rd-mono);
+  letter-spacing: 0.08em;
+  color: var(--rd-grey-10);
+}
+
+.home-v2.home-page .ventures-board__title {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.home-v2.home-page .ventures-board__title-accent {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* The CTA is a rd-btn; its arrow is an ArrowChip that must stretch to the button height */
+.home-v2.home-page .ventures-board__cta-icon {
+  width: var(--rd-btn-h);
+  height: auto;
+  align-self: stretch;
+}
+
+/* Rows between the homepage blocks */
+.home-v2.home-page :is(.recruiter-wall__spacer, .ventures-board__spacer, .logo-marquee__spacer, .shark-tank__spacer) {
+  border-top: 1px solid var(--rd-frame-line);
+}

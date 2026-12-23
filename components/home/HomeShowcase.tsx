@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
+import { ArrowChip } from "@/components/home/redesign/Decor";
 import {
   FilmCard,
   PlacementStatsSection,
@@ -118,9 +119,10 @@ function VenturesBoard() {
         </div>
         <a
           href="/student-entrepreneurship"
-          className="ventures-board__cta"
+          className="ventures-board__cta rd-btn"
         >
-          See All Ventures <ArrowRight className="ventures-board__cta-icon" />
+          <span className="rd-btn__label">See All Ventures</span>
+          <ArrowChip className="ventures-board__cta-icon" />
         </a>
       </div>
       <div ref={gridRef} className="ventures-board__mobile-grid">
@@ -203,7 +205,7 @@ const studentVentures = [
     founder: "Arjun Goel",
     cohort: "UG TBM '28",
     season: "S5",
-    pitch: "Phygital commerce — connecting in-game discovery with real-world fashion.",
+    pitch: "Phygital commerce: connecting in-game discovery with real-world fashion.",
     logo: metaFashionLogo,
     cardImg: "https://images.mastersunion.link/uploads/15042026/v1/SharkTankCard.webp",
   },
@@ -221,7 +223,7 @@ const studentVentures = [
     founder: "Nikhil Gaur",
     cohort: "PGP TBM '24",
     season: "S4",
-    pitch: "India's first Sales School — training the next generation of GTM operators.",
+    pitch: "India's first Sales School, training the next generation of GTM operators.",
     logo: hiveSchoolLogo,
     cardImg: "https://images.mastersunion.link/uploads/15042026/v1/Frame1618873982.webp",
   },
@@ -365,7 +367,7 @@ function CareerFilmSection() {
             <span className="font-editorial-italic career-film__accent">top 1% placements</span>
           </>
         }
-        blurb="Recruiter access, live industry projects and year-round career coaching — the placement engine, explained in full."
+        blurb="Recruiter access, live industry projects and year-round career coaching: the placement engine, explained in full."
         action="WATCH THE PODCAST"
         imageUrl={podcastStillImage}
         imageAlt="Pratham Mittal with Abhishek Kaul, guest of the Masters' Union career podcast"
@@ -481,7 +483,13 @@ export function HomeShowcase() {
 
 function FoundersSection() {
   return (
-    <section id="founders" className="founder-quote">
+    <section id="founders" className="founder-quote rd-dash-band">
+      <div aria-hidden="true" className="rd-dash-band__decor">
+        <span className="rd-dash-band__rule rd-dash-band__rule--top" />
+        <span className="rd-dash-band__rule rd-dash-band__rule--bottom" />
+        <span className="rd-dash-band__vrule" />
+        <span className="rd-dash-band__type">Build Build Build Build</span>
+      </div>
       <div className="founder-quote__container">
         <div className="founder-quote__panel">
           <div className="founder-quote__grid">

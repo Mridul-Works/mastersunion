@@ -20,7 +20,7 @@ const episodes: CampusRadioEpisode[] = [
     name: `Bikram Singh Bedi`,
     designation: `Vice President & MD, Google Cloud India`,
     title: `What Google Is Really Worried About Beyond AI`,
-    description: `Google Cloud's India head on what actually keeps large tech companies awake — trust, data sovereignty and talent — and the skills students need past the AI hype cycle.`,
+    description: `Google Cloud's India head on what actually keeps large tech companies awake: trust, data sovereignty and talent, and the skills students need past the AI hype cycle.`,
     duration: `1h 02m`,
   },
   {
@@ -36,7 +36,7 @@ const episodes: CampusRadioEpisode[] = [
     name: `Amitabh Kant`,
     designation: `Ex-CEO, NITI Aayog`,
     title: `What's the Next Billion-Dollar Business Opportunity in India?`,
-    description: `India's former policy architect maps the sectors — energy, manufacturing, healthcare — where the next decade of billion-dollar companies will be built.`,
+    description: `India's former policy architect maps the sectors (energy, manufacturing, healthcare) where the next decade of billion-dollar companies will be built.`,
     duration: `1h 28m`,
   },
   {
@@ -84,7 +84,7 @@ const episodes: CampusRadioEpisode[] = [
     name: `Ranveer Allahbadia & team`,
     designation: `Founders, SuperYou`,
     title: `From ₹0 to ₹100 Crore in Six Months`,
-    description: `The marketing playbook behind one of India's fastest consumer launches — creator-led demand, supply chain sprints and retail entry.`,
+    description: `The marketing playbook behind one of India's fastest consumer launches: creator-led demand, supply chain sprints and retail entry.`,
     duration: `36m`,
   },
   {
@@ -100,7 +100,7 @@ const episodes: CampusRadioEpisode[] = [
     name: `Ronnie Screwvala`,
     designation: `Co-founder, upGrad · Founder, UTV Group`,
     title: `The DNA Behind Becoming a Successful Entrepreneur`,
-    description: `From building UTV to scaling upGrad — what separates operators who compound from founders who stall.`,
+    description: `From building UTV to scaling upGrad, what separates operators who compound from founders who stall.`,
     duration: `1h 10m`,
   },
   {
@@ -140,7 +140,7 @@ const episodes: CampusRadioEpisode[] = [
     name: `Sangeet Kumar`,
     designation: `Co-founder & CEO, Addverb Technologies`,
     title: `From 0 to a ₹600 Crore Robotics Company`,
-    description: `Deep-tech manufacturing from India — hardware margins, global clients and why robotics needed patient engineering, not blitzscaling.`,
+    description: `Deep-tech manufacturing from India: hardware margins, global clients and why robotics needed patient engineering, not blitzscaling.`,
     duration: `1h 01m`,
   },
   {
@@ -417,7 +417,7 @@ function EpisodeVideoModal({
             {episode.designation}
           </p>
           <h3 className="radio-player__modal-title">
-            {episode.name} — {episode.title}
+            {episode.name}: {episode.title}
           </h3>
         </div>
       </div>

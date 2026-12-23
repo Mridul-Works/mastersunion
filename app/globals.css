@@ -36,3 +36,20 @@
 @import "./styles/site.css";
 @import "./styles/components.css";
 
+/* Homepage redesign: unlayered, must stay last. Scoped to .home-v2.home-page. */
+@import "./styles/redesign/foundation.css";
+@import "./styles/redesign/hero.css";
+@import "./styles/redesign/ten-things.css";
+@import "./styles/redesign/stories.css";
+@import "./styles/redesign/programme-finder.css";
+@import "./styles/redesign/events.css";
+@import "./styles/redesign/section-shell.css";
+@import "./styles/redesign/core-media.css";
+@import "./styles/redesign/faculty.css";
+@import "./styles/redesign/tiles.css";
+@import "./styles/redesign/founders.css";
+@import "./styles/redesign/showcase-media.css";
+@import "./styles/redesign/radio.css";
+@import "./styles/redesign/student-life.css";
+@import "./styles/redesign/footer.css";
+

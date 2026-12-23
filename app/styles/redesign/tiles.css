@@ -1,0 +1,152 @@
+/* Homepage redesign: tiles. Owned by T9. Every rule starts with .home-v2.home-page. */
+
+/* Logo walls: cells separated by 1px hairlines, no radius, cream tiles with grayscale logos */
+.home-v2.home-page :is(.logo-wall__grid--sm, .logo-wall__grid--md, .logo-wall__grid--lg) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rd-frame-line);
+  border: 1px solid var(--rd-frame-line);
+}
+@media (width>=640px) {
+  .home-v2.home-page :is(.logo-wall__grid--sm, .logo-wall__grid--md, .logo-wall__grid--lg) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (width>=1024px) {
+  .home-v2.home-page :is(.logo-wall__grid--sm, .logo-wall__grid--md, .logo-wall__grid--lg) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.home-v2.home-page :is(.logo-wall__tile--sm, .logo-wall__tile--md, .logo-wall__tile--lg) {
+  height: 92px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+@media (width<=767px) {
+  .home-v2.home-page :is(.logo-wall__tile--sm, .logo-wall__tile--md, .logo-wall__tile--lg) { height: 72px; }
+}
+/* Overrides the dark-section light tile (site.css:2641) and its hover */
+.home-v2.home-page .home-logo-tile, .home-v2.home-page .home-logo-tile:hover {
+  background-color: var(--rd-cream);
+  border: 0;
+  box-shadow: none;
+}
+.home-v2.home-page .home-logo-tile .image-tile__img,
+.home-v2.home-page .home-logo-tile .image-tile__crop-img {
+  filter: grayscale(1);
+  transition: filter .2s, opacity .3s;
+}
+.home-v2.home-page .home-logo-tile:hover .image-tile__img,
+.home-v2.home-page .home-logo-tile:hover .image-tile__crop-img {
+  filter: none;
+}
+
+/* Logo filter chips: rd-tag look, active is yellow */
+.home-v2.home-page .logo-wall__filters { gap: 8px; }
+.home-v2.home-page .logo-wall__tab {
+  height: 24px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-grey-18);
+  font: 500 11px/1 var(--rd-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.home-v2.home-page .logo-wall__tab--idle:hover { border-color: var(--rd-grey); color: var(--rd-white); background: transparent; }
+.home-v2.home-page .logo-wall__tab--active { background: var(--rd-yellow); border-color: var(--rd-yellow); color: var(--rd-black); }
+.home-v2.home-page .logo-wall__tab-count { font: inherit; }
+.home-v2.home-page .logo-wall__tab-count--idle { color: var(--rd-grey-10); }
+.home-v2.home-page .logo-wall__tab-count--active { color: rgb(9 9 9 / .6); }
+
+/* Image tiles: square corners, inline geometry from measureImageBounds is left alone */
+.home-v2.home-page .image-tile__img,
+.home-v2.home-page .image-tile__crop,
+.home-v2.home-page .image-tile__crop-img {
+  border-radius: 0;
+}
+
+/* Story tile: bordered cell, brand colours come inline, stat in Fraunces */
+.home-v2.home-page .story-tile {
+  border: 1px solid var(--rd-frame-line);
+  border-radius: 0;
+}
+.home-v2.home-page .story-tile__value {
+  font-family: var(--rd-serif);
+  font-weight: 300;
+}
+.home-v2.home-page .story-tile__label {
+  font-weight: 600;
+}
+.home-v2.home-page .story-tile__delta {
+  border-radius: 0;
+}
+
+/* Link tile: the tile keeps its inline colours and border. Yellow hover sits on a ::before
+   layer because the inline background would win over a background rule on the tile itself. */
+.home-v2.home-page .link-tile {
+  border-radius: 0;
+}
+.home-v2.home-page .link-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: background-color .2s;
+  pointer-events: none;
+}
+.home-v2.home-page .link-tile > * {
+  position: relative;
+  z-index: 1;
+}
+.home-v2.home-page .link-tile:hover::before,
+.home-v2.home-page .link-tile:focus-visible::before {
+  background: var(--rd-yellow);
+}
+.home-v2.home-page .link-tile:hover :is(.link-tile__headline, .link-tile__cta),
+.home-v2.home-page .link-tile:focus-visible :is(.link-tile__headline, .link-tile__cta) {
+  color: var(--rd-black);
+}
+/* 40px square chip with a 1px line border (ArrowChip replaces the old inline-bordered arrow) */
+.home-v2.home-page .link-tile .link-tile__arrow {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+.home-v2.home-page .link-tile .link-tile__arrow .rd-btn__chip-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Venture tile: bordered photo cell, name weight 500, stage as an rd-tag */
+.home-v2.home-page .venture-tile {
+  border: 1px solid var(--rd-frame-line);
+  border-radius: 0;
+}
+.home-v2.home-page .venture-tile__company {
+  font-weight: 500;
+}
+.home-v2.home-page .venture-tile__stage {
+  display: none;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgb(255 255 255 / .45);
+  border-radius: 0;
+  background: rgb(9 9 9 / .55);
+  color: var(--rd-white);
+  font: 500 10px/1 var(--rd-mono);
+  letter-spacing: 0.06em;
+}
+@media (width>=640px) {
+  .home-v2.home-page .venture-tile__stage { display: inline-flex; }
+}

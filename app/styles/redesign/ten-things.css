@@ -1,0 +1,151 @@
+/* Homepage redesign: ten-things. Owned by T2. Every rule starts with .home-v2.home-page. */
+
+/* Chapter counter (top left): bordered mono readout. Motion lives on -current, so no transform here. */
+.home-v2.home-page .chapter-deck__counter {
+  font-family: var(--rd-mono);
+  font-size: 12px;
+  border: 1px solid var(--rd-line-2);
+  background: rgb(9 9 9 / .6);
+  padding: 6px 10px;
+}
+
+/* Previous and next chapter buttons: 44px square. Position is set by site.css (absolute !important), so it is not touched. */
+.home-v2.home-page .chapter-deck__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rd-btn-h);
+  height: var(--rd-btn-h);
+  padding: 0;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: rgb(9 9 9 / .6);
+  color: var(--rd-white);
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.home-v2.home-page .chapter-deck__nav:hover {
+  background: var(--rd-yellow);
+  border-color: var(--rd-yellow);
+  color: var(--rd-black);
+}
+.home-v2.home-page .chapter-deck__nav:focus-visible {
+  outline: 2px solid var(--rd-yellow);
+  outline-offset: 2px;
+}
+
+/* Progress dots: thin square bars */
+.home-v2.home-page .chapter-deck__dot-bar {
+  height: 3px;
+  border-radius: 0;
+}
+.home-v2.home-page .chapter-deck__dot-bar--active {
+  background-color: var(--rd-yellow);
+}
+.home-v2.home-page .chapter-deck__dot-bar--inactive {
+  background-color: rgb(255 255 255 / .25);
+}
+
+/* Intro copy panel becomes a bordered Airtribe-style cell on tablet and up */
+@media (width>=768px) {
+  .home-v2.home-page .chapter-slide__panel {
+    background: rgb(9 9 9 / .82);
+    border-left: 1px solid var(--rd-line);
+  }
+}
+
+/* Chapter eyebrow: "01 · Tag" in mono yellow */
+.home-v2.home-page .chapter-slide__eyebrow {
+  font-family: var(--rd-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--rd-yellow);
+}
+.home-v2.home-page .chapter-slide__eyebrow-separator {
+  color: var(--rd-grey);
+}
+
+/* Headlines: Inter light. The inline Fraunces fontFamily is removed in TenThingsDeck.tsx. */
+.home-v2.home-page .chapter-slide__headline {
+  font-family: var(--rd-sans);
+  font-weight: 300;
+  color: #fafafa;
+}
+
+.home-v2.home-page .chapter-slide__rule {
+  width: 100%;
+  background: var(--rd-line);
+}
+
+/* Stats: hairline-divided grid of black cells, colour cycle blue, sage, yellow, orange */
+.home-v2.home-page .chapter-slide__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1px;
+  background: var(--rd-line);
+  border: 1px solid var(--rd-line);
+}
+.home-v2.home-page .chapter-slide__stats > div {
+  background: var(--rd-black);
+  padding: 16px;
+}
+.home-v2.home-page .chapter-slide__stat-value {
+  font-family: var(--rd-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 40px);
+  color: #fafafa;
+}
+.home-v2.home-page .chapter-slide__stats > div:nth-child(4n+1) .chapter-slide__stat-value {
+  color: var(--rd-blue);
+}
+.home-v2.home-page .chapter-slide__stats > div:nth-child(4n+2) .chapter-slide__stat-value {
+  color: var(--rd-sage);
+}
+.home-v2.home-page .chapter-slide__stats > div:nth-child(4n+3) .chapter-slide__stat-value {
+  color: var(--rd-yellow);
+}
+.home-v2.home-page .chapter-slide__stats > div:nth-child(4n+4) .chapter-slide__stat-value {
+  color: var(--rd-orange);
+}
+.home-v2.home-page .chapter-slide__stat-caption {
+  font-family: var(--rd-mono);
+  color: var(--rd-grey-10);
+}
+
+/* Intro start button: white square with a yellow arrow chip */
+.home-v2.home-page .chapter-slide__cta {
+  height: var(--rd-btn-h);
+  background: var(--rd-white);
+  color: var(--rd-black);
+  padding: 0 0 0 18px;
+  gap: 18px;
+  font: 600 14px/1 var(--rd-sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.home-v2.home-page .chapter-slide__cta-underline {
+  display: none;
+}
+.home-v2.home-page .chapter-slide__cta-arrow {
+  align-self: stretch;
+  width: var(--rd-btn-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rd-yellow);
+  border-left: 1px solid var(--rd-black);
+}
+
+/* Chapter chips: rd-tag look */
+.home-v2.home-page .chapter-slide__chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-grey-18);
+  font: 500 11px/1 var(--rd-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

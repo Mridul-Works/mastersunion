@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SelectionHandles } from "@/components/home/redesign/Decor";
 import { tenThingsChapters, type TenThingsChapter } from "@/data/home/ten-things";
 
 const tenThingsCoverImg = "/__l5e/assets-v1/7d748fcf-9c01-49bb-b6a4-745ba0259e7f/ten-things-cover.jpg";
@@ -303,7 +304,6 @@ function IntroSlide({ chapter, direction, index, onStart }: IntroSlideProps) {
               <h3
                 className="chapter-slide__headline"
                 style={{
-                  fontFamily: "'Fraunces', Georgia, serif",
                   fontSize: "clamp(30px, 4.2vw, 58px)",
                   lineHeight: 1.04,
                   letterSpacing: "-0.01em",
@@ -355,7 +355,7 @@ function ChapterSlide({ chapter, direction, index }: ChapterSlideProps) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      <div className="chapter-slide__media">
+      <div className="chapter-slide__media rd-sel">
         <motion.div
           custom={direction}
           initial={{ clipPath: direction === 1 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }}
@@ -386,7 +386,7 @@ function ChapterSlide({ chapter, direction, index }: ChapterSlideProps) {
                   <img
                     key={src}
                     src={src}
-                    alt={`${chapter.tag} — Masters' Union`}
+                    alt={`${chapter.tag}, Masters' Union`}
                     loading="lazy"
                     decoding="async"
                     className={`chapter-slide__image ${chapter.tag === "Entrepreneurship" ? "chapter-slide__image--shifted" : "chapter-slide__image--centered"}`}
@@ -431,6 +431,11 @@ function ChapterSlide({ chapter, direction, index }: ChapterSlideProps) {
             }}
           />
         </motion.div>
+        <SelectionHandles
+          inset
+          label={chapter.tag}
+          dim={`${chapter.n} / ${String(tenThingsChapters.length).padStart(2, "0")}`}
+        />
       </div>
       <div className="chapter-slide__text">
         <div data-chapter-copy className="chapter-slide__chapter-copy">
@@ -445,7 +450,6 @@ function ChapterSlide({ chapter, direction, index }: ChapterSlideProps) {
             <h3
               className="chapter-slide__headline chapter-slide__headline--spaced"
               style={{
-                fontFamily: "'Fraunces', Georgia, serif",
                 fontSize: "clamp(28px, 4vw, 54px)",
                 lineHeight: 1.04,
                 letterSpacing: "-0.01em",
@@ -503,7 +507,7 @@ function FoodLabImage({ chapter }: { chapter: TenThingsChapter }) {
     <div className="chapter-slide__food-lab">
       <img
         src={chapter.images?.[0]}
-        alt={`${chapter.tag} — Masters' Union`}
+        alt={`${chapter.tag}, Masters' Union`}
         loading="lazy"
         decoding="async"
         className="chapter-slide__food-lab-image"

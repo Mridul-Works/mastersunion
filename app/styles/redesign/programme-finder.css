@@ -1,0 +1,145 @@
+/* Homepage redesign: programme-finder. Owned by T4. Every rule starts with .home-v2.home-page. */
+
+/* Section and frame */
+.home-v2.home-page .programme-finder { background: var(--rd-black); }
+.home-v2.home-page .programme-finder__inner { gap: 0; }
+@media (width>=1024px) {
+  .home-v2.home-page .programme-finder__intro {
+    border-right: 1px solid var(--rd-frame-line);
+    padding-right: 32px;
+  }
+  .home-v2.home-page .programme-finder__results { padding-left: 32px; }
+}
+@media (width<=1023px) {
+  .home-v2.home-page .programme-finder__results {
+    border-top: 1px solid var(--rd-frame-line);
+    padding-top: 24px;
+  }
+}
+
+/* Intro */
+.home-v2.home-page .programme-finder__kicker {
+  border-bottom: 0;
+  color: var(--rd-grey-10);
+  font: 400 12px/1.2 var(--rd-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home-v2.home-page .programme-finder__title {
+  font-weight: 300;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.home-v2.home-page .programme-finder__title-accent {
+  font-family: var(--rd-serif);
+  font-style: italic;
+  font-weight: 300;
+}
+.home-v2.home-page .programme-finder__lede {
+  color: var(--rd-grey-10);
+  font-size: 15px;
+}
+
+/* Category tabs */
+.home-v2.home-page .programme-finder__category {
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  padding: 10px 14px;
+  font: 600 12px/1.2 var(--rd-sans);
+  text-transform: none;
+}
+.home-v2.home-page .programme-finder__category--active {
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+  border-color: var(--rd-yellow);
+}
+.home-v2.home-page .programme-finder__category--idle:hover { border-color: var(--rd-grey); }
+.home-v2.home-page .programme-finder__category-index {
+  font-family: var(--rd-mono);
+  color: var(--rd-grey-10);
+}
+.home-v2.home-page .programme-finder__category--active .programme-finder__category-index { color: var(--rd-black); }
+
+/* Spotlight */
+.home-v2.home-page .programme-finder__spotlight { border: 0; }
+.home-v2.home-page .programme-finder__spotlight-title {
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+/* List panel */
+.home-v2.home-page .programme-finder__panel {
+  background: var(--rd-ink);
+  border: 1px solid var(--rd-line);
+}
+.home-v2.home-page .programme-finder__panel-title {
+  font-weight: 300;
+  text-transform: none;
+}
+.home-v2.home-page .programme-finder__count {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-grey-18);
+  font: 500 11px/1 var(--rd-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.home-v2.home-page .programme-finder__list { scrollbar-color: var(--rd-line-2) transparent; }
+
+/* Programme rows */
+.home-v2.home-page .programme-card__row { border-bottom: 1px solid var(--rd-line); }
+.home-v2.home-page .programme-card__divider { background: var(--rd-line); }
+.home-v2.home-page .programme-card__index { color: var(--rd-grey-10); }
+.home-v2.home-page .programme-card__name-link,
+.home-v2.home-page .programme-card__name-plain {
+  color: #fafafa;
+  font-weight: 500;
+  font-size: 16px;
+}
+.home-v2.home-page .programme-card__badge { border-radius: 0; }
+.home-v2.home-page .programme-card__badge--open {
+  background: var(--rd-green);
+  border-color: var(--rd-green);
+  color: var(--rd-white);
+}
+.home-v2.home-page .programme-card__badge--closed {
+  background: transparent;
+  border: 1px solid var(--rd-line-2);
+  color: var(--rd-grey-10);
+}
+.home-v2.home-page .programme-card__option {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-grey-18);
+  font: 500 11px/1 var(--rd-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.home-v2.home-page .programme-card__option:hover { border-color: var(--rd-yellow); }
+
+/* Empty state */
+.home-v2.home-page .programme-finder__empty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--rd-btn-h);
+  padding: 0 18px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-white);
+  font: 600 14px/1 var(--rd-sans);
+}
+.home-v2.home-page .programme-finder__empty-link:hover { border-color: var(--rd-grey); }

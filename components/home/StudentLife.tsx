@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CursorTag, SelectionHandles } from "@/components/home/redesign/Decor";
 
 const campusLifeImage = "/__l5e/assets-v1/964eea3f-254f-4143-bd09-1fec937963da/campus-life-gurugram.png";
 const accommodationImage = "/assets/widget-accommodation-a6UGtGOt.jpg";
@@ -46,7 +47,7 @@ const slides: StudentLifeSlide[] = [
     titleItalic: "campus never sleeps.",
     role: "On-campus residences · Centralised AC · Fully managed",
     description:
-      "MU hostels sit steps from the classrooms — so a 2AM whiteboard session or a pre-dawn founder call is just a walk down the corridor. Rooms come with a personal study nook, centralised AC, ample storage and a tech-savvy setup. Community hubs, social areas, multi-purpose rooms, spacious parking, modern infrastructure, and round-the-clock staff and security keep the day moving without friction.",
+      "MU hostels sit steps from the classrooms, so a 2AM whiteboard session or a pre-dawn founder call is just a walk down the corridor. Rooms come with a personal study nook, centralised AC, ample storage and a tech-savvy setup. Community hubs, social areas, multi-purpose rooms, spacious parking, modern infrastructure, and round-the-clock staff and security keep the day moving without friction.",
     tags: ["Centralised AC rooms", "Community hubs", "24/7 staff & security", "Managed housekeeping"],
     image: accommodationImage,
   },
@@ -59,7 +60,7 @@ const slides: StudentLifeSlide[] = [
     titleItalic: "and studio nights.",
     role: "20+ student-run clubs · Annual fests · Sports leagues · Content studio",
     description:
-      "The second campus runs on 20+ student-led clubs — Investment, Consulting, Product & Design, Marketing, Debate, Model UN, Sports, Music and more — each backed by a faculty mentor and shipping something every week. The calendar is stacked with the annual cultural fest, sports leagues, hackathons, pitch nights, and open-mic sessions in the content studio.",
+      "The second campus runs on 20+ student-led clubs: Investment, Consulting, Product & Design, Marketing, Debate, Model UN, Sports, Music and more, each backed by a faculty mentor and shipping something every week. The calendar is stacked with the annual cultural fest, sports leagues, hackathons, pitch nights, and open-mic sessions in the content studio.",
     tags: ["20+ Clubs", "Annual fest", "Sports leagues", "Hackathons & open mics"],
     image: clubsFestsImage,
   },
@@ -153,7 +154,7 @@ export function StudentLife() {
         <div className="campus-life__header">
           <div>
             <p className="campus-life__eyebrow">
-              — Student Life
+              Student Life
             </p>
             <h2
               className="campus-life__title"
@@ -205,6 +206,8 @@ export function StudentLife() {
         <AnimatePresence mode="popLayout" custom={direction}>
           <StudentLifeSlideView key={slide.id} slide={slide} direction={direction} index={index} />
         </AnimatePresence>
+
+        <CursorTag label="You" tone="orange" className="campus-life__cursor" />
 
         <div className="campus-life__dots">
           <div className="campus-life__dots-row">
@@ -269,7 +272,7 @@ function StudentLifeSlideView({
 }) {
   return (
     <motion.section
-      className="student-life-slide campus-life-slide__frame"
+      className="student-life-slide campus-life-slide__frame rd-sel"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -380,6 +383,7 @@ function StudentLifeSlideView({
           </SlideReveal>
         </div>
       </div>
+      <SelectionHandles inset label={slide.chapter} dim={slide.time} />
     </motion.section>
   );
 }

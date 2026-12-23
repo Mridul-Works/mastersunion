@@ -1,0 +1,164 @@
+/* Homepage redesign: student-life. Owned by T13. Every rule starts with .home-v2.home-page. */
+
+.home-v2.home-page .campus-life {
+  background: var(--rd-black);
+  color: var(--rd-white);
+}
+
+/* Head row */
+.home-v2.home-page .campus-life__header {
+  padding: 72px 0 40px;
+  border-bottom: 1px solid var(--rd-frame-line);
+}
+@media (width<=767px) {
+  .home-v2.home-page .campus-life__header {
+    padding: 48px 0 24px;
+  }
+}
+.home-v2.home-page .campus-life__eyebrow {
+  font: 400 12px/1.2 var(--rd-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rd-grey-10);
+}
+.home-v2.home-page .campus-life__title {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--rd-white);
+}
+.home-v2.home-page .campus-life__title-accent {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--rd-grey-18);
+}
+.home-v2.home-page .campus-life__intro-text {
+  color: var(--rd-grey-10);
+}
+
+/* Stage */
+.home-v2.home-page .campus-life__stage {
+  position: relative;
+}
+.home-v2.home-page .campus-life__cursor {
+  top: 12%;
+  right: 6%;
+}
+
+/* Slide counter chip */
+.home-v2.home-page .campus-life__counter {
+  padding: 4px 8px;
+  border: 1px solid var(--rd-line-2);
+  background: rgb(9 9 9 / .7);
+  font-family: var(--rd-mono);
+}
+
+/* Chapter label as a yellow tag */
+.home-v2.home-page .campus-life__chapter-name {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 6px 10px;
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+  font-family: var(--rd-mono);
+  font-weight: 500;
+}
+.home-v2.home-page .campus-life__chapter-time {
+  font-family: var(--rd-mono);
+  color: rgb(0 0 0 / .6);
+}
+
+/* Progress bars: square, yellow when active */
+.home-v2.home-page .campus-life__dot-bar {
+  height: 3px;
+  border-radius: 0;
+}
+.home-v2.home-page .campus-life__dot-bar--active {
+  background-color: var(--rd-yellow);
+}
+.home-v2.home-page .campus-life__dot-bar--inactive {
+  background-color: rgb(255 255 255 / .25);
+}
+
+/* Prev and next: 44px square ghost buttons */
+.home-v2.home-page .campus-life__nav {
+  width: var(--rd-btn-h);
+  height: var(--rd-btn-h);
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-white);
+}
+.home-v2.home-page .campus-life__nav:not(:disabled):hover {
+  background: var(--rd-yellow);
+  border-color: var(--rd-yellow);
+  color: var(--rd-black);
+}
+.home-v2.home-page .campus-life__nav:disabled {
+  opacity: .35;
+}
+.home-v2.home-page .campus-life__nav-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Slide frame: stays absolute (the rd-sel class would otherwise make it relative) */
+.home-v2.home-page .campus-life-slide__frame {
+  position: absolute;
+  inset: 0;
+}
+.home-v2.home-page .campus-life-slide__frame .rd-sel__decor--inset .rd-sel__label,
+.home-v2.home-page .campus-life-slide__frame .rd-sel__decor--inset .rd-sel__dim {
+  top: auto;
+  bottom: 8px;
+}
+
+/* Slide text */
+.home-v2.home-page .campus-life-slide__meta {
+  font-family: var(--rd-mono);
+  color: var(--rd-grey-10);
+}
+.home-v2.home-page .campus-life-slide__title {
+  font-weight: 300;
+}
+.home-v2.home-page .campus-life-slide__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  color: var(--rd-grey-18);
+  font-family: var(--rd-mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Slide CTA: white 44px button with a yellow arrow chip */
+.home-v2.home-page .campus-life-slide__cta {
+  align-items: center;
+  gap: 18px;
+  height: var(--rd-btn-h);
+  padding-left: 18px;
+  background: var(--rd-white);
+  color: var(--rd-black);
+  font: 600 13px/1 var(--rd-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home-v2.home-page .campus-life-slide__cta:hover {
+  background: var(--rd-grey-18);
+}
+.home-v2.home-page .campus-life-slide__cta-underline {
+  display: none;
+}
+.home-v2.home-page .campus-life-slide__cta-icon {
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 14px;
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+}

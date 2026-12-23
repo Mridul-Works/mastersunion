@@ -1,0 +1,131 @@
+/* Homepage redesign: radio. Owned by T12. Every rule starts with .home-v2.home-page. */
+
+/* Section padding (beats site.css #pedagogy padding at (1,2,1)) */
+.home-v2.home-page #pedagogy > section > .radio-section__inner { padding-block: 80px; }
+@media (width<=767px) {
+  .home-v2.home-page #pedagogy > section > .radio-section__inner { padding-block: 56px; }
+}
+
+/* Heading */
+.home-v2.home-page .radio-heading__eyebrow {
+  font: 500 11px/1.2 var(--rd-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rd-grey-10);
+}
+.home-v2.home-page .radio-heading__title {
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--foreground);
+}
+.home-v2.home-page .radio-heading__lede {
+  color: var(--rd-grey-10);
+}
+
+/* Carousel stage and controls */
+.home-v2.home-page .radio-player__stage { border: 1px solid var(--rd-line); }
+.home-v2.home-page .radio-player__controls { border-top: 1px solid var(--rd-line); }
+.home-v2.home-page .radio-player__nav-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-white);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.home-v2.home-page .radio-player__nav-button:hover:not(:disabled) {
+  background: var(--rd-yellow);
+  border-color: var(--rd-yellow);
+  color: var(--rd-black);
+}
+.home-v2.home-page .radio-player__nav-button:focus-visible { outline: 2px solid var(--rd-yellow); outline-offset: 2px; }
+.home-v2.home-page .radio-player__nav-button:disabled { opacity: .35; }
+.home-v2.home-page .radio-player__counter {
+  font-family: var(--rd-mono);
+  color: var(--rd-grey-10);
+}
+.home-v2.home-page .radio-player__counter-current { color: var(--rd-white); }
+
+/* Episode card */
+.home-v2.home-page .radio-episode { border-radius: 0; }
+.home-v2.home-page .radio-episode__label-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--rd-line);
+  border-radius: 0;
+  background: var(--rd-line);
+  color: var(--rd-grey-18);
+  font: 500 11px/1 var(--rd-mono);
+  letter-spacing: 0.06em;
+  backdrop-filter: none;
+}
+.home-v2.home-page .radio-episode__play-badge {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rd-yellow);
+  border-radius: 0;
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.home-v2.home-page .group:hover .radio-episode__play-badge {
+  border-color: var(--rd-white);
+  background: var(--rd-white);
+}
+.home-v2.home-page .radio-episode__name { font-weight: 500; }
+.home-v2.home-page .radio-episode__role {
+  font-family: var(--rd-mono);
+  color: var(--rd-grey-10);
+}
+
+/* "View all episodes" link as a square ghost button with a yellow arrow chip */
+.home-v2.home-page .radio-section__link {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 18px;
+  height: var(--rd-btn-h);
+  padding: 0 0 0 18px;
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-white);
+  font: 600 14px/1 var(--rd-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  transition: border-color .2s;
+}
+.home-v2.home-page .radio-section__link:hover { border-color: var(--rd-grey); }
+.home-v2.home-page .radio-section__link:focus-visible { outline: 2px solid var(--rd-yellow); outline-offset: 2px; }
+.home-v2.home-page .radio-section__link-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rd-btn-h);
+  background: var(--rd-yellow);
+  color: var(--rd-black);
+  border-left: 1px solid var(--rd-black);
+  font: 600 16px/1 var(--rd-sans);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-v2.home-page .group:hover .radio-section__link-arrow { translate: 2px 0; }
+  .home-v2.home-page .radio-section__link-arrow { transition: translate .2s; }
+}
+
+/* Video dialog close button */
+.home-v2.home-page .radio-player__modal-close {
+  border: 1px solid var(--rd-line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-white);
+}
+.home-v2.home-page .radio-player__modal-close:hover {
+  background: var(--rd-yellow);
+  border-color: var(--rd-yellow);
+  color: var(--rd-black);
+}
