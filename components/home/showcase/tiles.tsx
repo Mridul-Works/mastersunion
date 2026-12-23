@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
-import { ArrowChip } from "@/components/home/redesign/Decor";
 import { PersonCard } from "@/components/site/shared";
 import { facultyTabs, homepageFaculty, type FacultyMember } from "@/data/home/faculty";
 import {
@@ -445,7 +445,7 @@ const filmTestimonials: FilmTestimonial[] = [
     role: `Founder's Office`,
     company: `Hike`,
     photo: vibhorAgarwalPhoto,
-    quote: `I shipped product from Day 1 at [Masters' Union University], that's the only reason I could ship from Day 1 at Hike.`,
+    quote: `I shipped product from Day 1 at [Masters' Union University] — that's the only reason I could ship from Day 1 at Hike.`,
   },
   {
     name: `Mehul Soni`,
@@ -465,33 +465,78 @@ const filmTestimonials: FilmTestimonial[] = [
 
 const filmEdgeGradient = `linear-gradient(90deg, var(--film-cyan), var(--film-yellow) 52%, var(--film-orange))`;
 
-// Equal guide-grid cells: 2 cols on phone, 3 on tablet, 6 in one row on desktop.
-function FilmStripCell({ person, index }: { person: FilmTestimonial; index: number }) {
-  return (
-    <figure className="group/alum film-strip__cell">
-      <div className="film-strip__frame">
-        <img decoding="async" loading="lazy" src={person.photo} alt={person.name} className="film-strip__photo" />
-        <span aria-hidden={true} className="film-strip__index">
-          {String(index + 1).padStart(2, `0`)}
-        </span>
-        <span aria-hidden={true} className="film-strip__edge" style={{ background: filmEdgeGradient }} />
-      </div>
-      <figcaption className="film-strip__caption">
-        <p className="film-strip__name">{person.name}</p>
-        <p className="film-strip__role">{person.role}</p>
-        <p className="film-strip__company">{person.company}</p>
-      </figcaption>
-    </figure>
-  );
-}
-
 export function TestimonialFilmStrip() {
   const strip = filmTestimonials.length >= 6 ? filmTestimonials.slice(0, 6) : filmTestimonials.concat(filmTestimonials).slice(0, 6);
   return (
     <div className="film-strip">
-      <div className="film-strip__grid">
+      <div className="home-career-phone-rail film-strip__rail--mobile">
+        {strip.map((person) => (
+          <div key={person.name} className="home-career-person film-strip__card">
+            <PersonCard name={person.name} role={person.role} company={person.company} image={person.photo} />
+          </div>
+        ))}
+      </div>
+      <div className="film-strip__rail--tablet">
         {strip.map((person, index) => (
-          <FilmStripCell key={`${person.name}-${index}`} person={person} index={index} />
+          <figure key={`${person.name}-${index}`} className="group/alum film-strip__figure--tablet">
+            <div className="film-strip__frame--tablet">
+              <img
+                decoding="async"
+                loading="lazy"
+                src={person.photo}
+                alt={person.name}
+                className="film-strip__photo--tablet"
+              />
+              <span
+                aria-hidden={true}
+                className="film-strip__edge-bottom"
+                style={{ background: filmEdgeGradient }}
+              />
+            </div>
+            <figcaption className="film-strip__caption--tablet">
+              <p className="film-strip__name--tablet">{person.name}</p>
+              <p className="film-strip__role--tablet">{person.role}</p>
+              <p className="film-strip__company--tablet">{person.company}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="film-strip__grid--desktop">
+        {strip.map((person, index) => (
+          <figure key={`${person.name}-${index}-lg`} className="group/alum film-strip__figure--desktop">
+            <div className="film-strip__frame--desktop">
+              <img
+                decoding="async"
+                loading="lazy"
+                src={person.photo}
+                alt={person.name}
+                className="film-strip__photo--desktop"
+              />
+              <span
+                aria-hidden={true}
+                className="film-strip__edge-side"
+                style={{
+                  background: `linear-gradient(180deg, var(--film-cyan), var(--film-yellow) 52%, var(--film-orange))`,
+                }}
+              />
+              <span
+                aria-hidden={true}
+                className="film-strip__index"
+              >
+                {String(index + 1).padStart(2, `0`)}
+              </span>
+            </div>
+            <figcaption className="film-strip__caption--desktop">
+              <p className="film-strip__name--desktop">{person.name}</p>
+              <span
+                aria-hidden={true}
+                className="film-strip__edge-caption"
+                style={{ background: filmEdgeGradient }}
+              />
+              <p className="film-strip__role--desktop">{person.role}</p>
+              <p className="film-strip__company--desktop">{person.company}</p>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
@@ -679,7 +724,7 @@ const ventureStats: StoryStat[] = [
   {
     kind: `stat`,
     value: `40+`,
-    label: `Founder mentors: unicorn & YC operators`,
+    label: `Founder mentors — unicorn & YC operators`,
     note: `Mentor bench`,
     bg: brandGreen,
     fg: `#FFFFFF`,
@@ -775,7 +820,12 @@ export function LinkTile({ t, ratio }: { t: StoryCta; ratio: string }) {
         <span className="link-tile__cta">
           {t.cta}
         </span>
-        <ArrowChip direction="up-right" className="link-tile__arrow" />
+        <span
+          className="link-tile__arrow"
+          style={{ borderColor: t.sub }}
+        >
+          <ArrowUpRight className="link-tile__arrow-icon" />
+        </span>
       </div>
     </Link>
   );

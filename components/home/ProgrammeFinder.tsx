@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ArrowChip, SelectionHandles } from "@/components/home/redesign/Decor";
 import { ApplyWidgetDialog } from "@/components/site/ApplyWidgetDialog";
 import { ProgrammeDisclaimer } from "@/components/site/shared";
 import { schoolName, useCountry } from "@/components/site/SectionNav";
@@ -77,7 +76,7 @@ const programConfigs: Record<string, ProgrammeConfig> = {
   },
   executive: {
     headline: `Executive`,
-    subhead: `For working professionals levelling up, without pausing the paycheque.`,
+    subhead: `For working professionals levelling up — without pausing the paycheque.`,
     theme: `linear-gradient(135deg, #e6e8f0 0%, #d4dbe8 40%, #c8d5e8 70%, #b8c9e0 100%)`,
     image: workImage,
   },
@@ -190,7 +189,7 @@ function ProgrammeCard({
                   data-mu-track="apply_click"
                   onClick={() => {
                     setShowOptions(false);
-                    onApply({ id: pickProgramId(option, country), title: `${displayName}: ${option.name}` });
+                    onApply({ id: pickProgramId(option, country), title: `${displayName} — ${option.name}` });
                   }}
                   className="programme-card__option"
                 >
@@ -206,13 +205,13 @@ function ProgrammeCard({
             onClick={() =>
               onApply({
                 id: pickProgramId(waitlistOption, country),
-                title: `${displayName}: Waitlist`,
+                title: `${displayName} — Waitlist`,
               })
             }
-            className="programme-card__waitlist rd-btn rd-btn--ghost rd-btn--sm"
+            className="programme-card__waitlist"
           >
-            <span className="rd-btn__label">{`Join the Waitlist`}</span>
-            <ArrowChip />
+            {`Join the Waitlist`}
+            <ArrowUpRight className="programme-card__waitlist-icon" />
           </button>
         ) : programme.isActive ? (
           applyOptions.length > 0 ? (
@@ -225,19 +224,19 @@ function ProgrammeCard({
                   setShowOptions((open) => !open);
                 }
               }}
-              className="cta-gradient-pill programme-card__apply rd-btn rd-btn--sm"
+              className="cta-gradient-pill programme-card__apply"
             >
-              <span className="rd-btn__label">{`Apply`}</span>
-              <ArrowChip />
+              {`Apply`}
+              <ArrowUpRight className="programme-card__apply-icon" />
             </button>
           ) : href ? (
             <a
               href={href}
               aria-label={`Apply for ${displayName}`}
-              className="cta-gradient-pill programme-card__apply rd-btn rd-btn--sm"
+              className="cta-gradient-pill programme-card__apply"
             >
-              <span className="rd-btn__label">{`Apply`}</span>
-              <ArrowChip />
+              {`Apply`}
+              <ArrowUpRight className="programme-card__apply-icon" />
             </a>
           ) : null
         ) : href ? (
@@ -305,7 +304,7 @@ export function ProgrammeFinder() {
             </span>
           </h1>
           <p className="programme-finder__lede">
-            Every programme, its current round and its deadline, live from the admissions system.
+            Every programme, its current round and its deadline — live from the admissions system.
           </p>
           <div className="programme-finder__categories" role="group" aria-label="Programme categories">
             {groups.map((group, index) => {
@@ -327,7 +326,7 @@ export function ProgrammeFinder() {
         <div className="programme-finder__results">
           <div
             key={selected?.slug ?? `loading`}
-            className="group programme-finder__spotlight rd-sel"
+            className="group programme-finder__spotlight"
             style={{ background: config.theme }}
           >
             <img
@@ -358,7 +357,6 @@ export function ProgrammeFinder() {
                 )}
               </div>
             </div>
-            <SelectionHandles inset label={selected?.name ?? config.headline} />
           </div>
           <div className="programme-finder__panel">
             <div className="programme-finder__panel-head">

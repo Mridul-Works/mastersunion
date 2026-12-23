@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useInView } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ArrowChip, CursorTag, SelectionHandles } from "@/components/home/redesign/Decor";
 import { TrackedLink, WidgetFrame } from "@/components/site/shared";
 import { cn } from "@/lib/utils";
 import { useRail } from "@/lib/use-rail";
@@ -403,11 +402,11 @@ function StudentLifeCta() {
 
 export function StudentLifeBreather() {
   return (
-    <section className="student-life-breather home-section-rule campus-day rd-canvas">
+    <section className="student-life-breather home-section-rule campus-day">
       <div className="campus-day__inner">
         <div className="campus-day__header">
           <p className="campus-day__kicker">
-            Student Life
+            — Student Life
           </p>
           <p className="campus-day__label">A Tuesday on campus</p>
         </div>
@@ -423,7 +422,7 @@ export function StudentLifeBreather() {
               </span>
             </h2>
             <p className="campus-day__intro">
-              One Tuesday, hour by hour: Shopify orders before breakfast, a lecture from the people who ran Airtel and
+              One Tuesday, hour by hour — Shopify orders before breakfast, a lecture from the people who ran Airtel and
               Zomato, a content shoot in the corridor, and a hostel that runs like a startup.
             </p>
             <div className="campus-day__cta-wrap">
@@ -432,7 +431,7 @@ export function StudentLifeBreather() {
           </div>
           <Link
             href="/experience-mastersunion"
-            className="group campus-day__photo rd-sel"
+            className="group campus-day__photo"
           >
             <img
               src={studentLifeImage}
@@ -449,10 +448,7 @@ export function StudentLifeBreather() {
               <span aria-hidden className="bg-brand-gradient campus-day__photo-dot" />
               7:30am → 7:30pm
             </span>
-            <SelectionHandles inset label="A Tuesday on campus" dim="7:30am to 7:30pm" />
           </Link>
-          <CursorTag label="Founder" tone="green" className="campus-day__cursor campus-day__cursor--founder" />
-          <CursorTag label="Customer no. 1" tone="orange" className="campus-day__cursor campus-day__cursor--customer" />
         </div>
       </div>
     </section>
@@ -491,7 +487,7 @@ export function SectionShell({
     </>
   );
 
-  const ctaClass = `group section-shell__cta rd-btn ${dark ? "section-shell__cta--dark" : "section-shell__cta--light"}`;
+  const ctaClass = `group section-shell__cta ${dark ? "section-shell__cta--dark" : "section-shell__cta--light"}`;
   const ctaArrowClass = "section-shell__cta-arrow";
   const cta = section.cta;
   const download = section.download;
@@ -503,13 +499,13 @@ export function SectionShell({
         {cta &&
           (cta.to.startsWith("http") ? (
             <a href={cta.to} target="_blank" rel="noreferrer" className={ctaClass}>
-              <span className="rd-btn__label">{cta.label}</span>
-              <ArrowChip direction="up-right" className={ctaArrowClass} />
+              {cta.label}
+              <ArrowUpRight className={ctaArrowClass} />
             </a>
           ) : (
             <Link href={cta.to} className={ctaClass}>
-              <span className="rd-btn__label">{cta.label}</span>
-              <ArrowChip direction="up-right" className={ctaArrowClass} />
+              {cta.label}
+              <ArrowUpRight className={ctaArrowClass} />
             </Link>
           ))}
         {download &&

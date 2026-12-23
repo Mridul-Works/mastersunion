@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ArrowChip } from "@/components/home/redesign/Decor";
 import { useRail } from "@/lib/use-rail";
 import { campusStories } from "@/data/campus-stories";
 import { ProgrammeFinder } from "@/components/home/ProgrammeFinder";
@@ -37,7 +36,7 @@ export function HomeSections() {
             </div>
             <div className="campus-stories__aside">
               <p className="campus-stories__intro">
-                Notes from campus: our people, experiments, milestones, and the ideas taking shape here.
+                Notes from campus—our people, experiments, milestones, and the ideas taking shape here.
               </p>
               {campusStories.length > 1 ? (
                 <div className="campus-stories__nav">
@@ -48,7 +47,7 @@ export function HomeSections() {
                     aria-label="Previous campus stories"
                     disabled={!canScrollPrev}
                     onClick={() => scrollBy(-1)}
-                    className="campus-stories__nav-button rd-btn rd-btn--icon"
+                    className="campus-stories__nav-button"
                   >
                     <ChevronLeft className="campus-stories__nav-icon" />
                   </Button>
@@ -59,7 +58,7 @@ export function HomeSections() {
                     aria-label="Next campus stories"
                     disabled={!canScrollNext}
                     onClick={() => scrollBy(1)}
-                    className="campus-stories__nav-button rd-btn rd-btn--icon"
+                    className="campus-stories__nav-button"
                   >
                     <ChevronRight className="campus-stories__nav-icon" />
                   </Button>
@@ -102,10 +101,10 @@ export function HomeSections() {
                   <p className="campus-stories__card-summary">{story.summary}</p>
                   <Link
                     href={story.path}
-                    className="campus-stories__card-link rd-btn rd-btn--ghost rd-btn--sm"
+                    className="campus-stories__card-link"
                   >
-                    <span className="rd-btn__label">Read from campus</span>
-                    <ArrowChip direction="up-right" />
+                    Read from campus
+                    <ArrowUpRight className="campus-stories__card-arrow" />
                   </Link>
                 </article>
               ))}
@@ -114,10 +113,9 @@ export function HomeSections() {
           <div className="campus-stories__footer">
             <Link
               href="/news-and-media"
-              className="campus-stories__browse-link rd-btn"
+              className="campus-stories__browse-link"
             >
-              <span className="rd-btn__label">Browse campus stories</span>
-              <ArrowChip />
+              Browse campus stories
             </Link>
           </div>
         </div>

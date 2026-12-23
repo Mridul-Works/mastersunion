@@ -312,50 +312,99 @@
     @apply border-black/15 text-black hover:border-black disabled:hover:border-black/15;
   }
 
-  /* Testimonial film strip: hairline guide grid of equal cells (2 cols phone, 3 tablet, 6 desktop) */
+  /* Testimonial film strip: swipe rail on mobile, row on tablet, grid on desktop */
   .film-strip {
     @apply py-4 sm:py-6;
   }
 
-  .film-strip__grid {
-    @apply grid grid-cols-2 gap-px border-y border-foreground/10 bg-foreground/10 md:grid-cols-3 lg:grid-cols-6;
+  .film-strip__rail--mobile {
+    @apply flex w-full min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden overscroll-x-contain;
   }
 
-  .film-strip__cell {
-    @apply m-0 flex flex-col bg-background;
+  .film-strip__card {
+    @apply w-[46vw] max-w-[220px] shrink-0 snap-start sm:w-[30vw];
   }
 
-  .film-strip__frame {
-    @apply relative aspect-[3/4] w-full overflow-hidden bg-muted;
+  .film-strip__rail--tablet {
+    @apply hidden md:flex lg:hidden snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain;
   }
 
-  .film-strip__photo {
+  .film-strip__figure--tablet {
+    @apply w-[150px] flex-shrink-0 snap-start;
+  }
+
+  .film-strip__figure--desktop {
+    @apply flex flex-col;
+  }
+
+  .film-strip__frame--tablet {
+    @apply relative aspect-[3/4] overflow-hidden bg-muted;
+  }
+
+  .film-strip__frame--desktop {
+    @apply relative aspect-[3/4] w-full overflow-hidden bg-neutral-200;
+  }
+
+  .film-strip__photo--tablet {
+    @apply absolute inset-0 h-full w-full object-cover object-top grayscale contrast-[1.05] transition-[filter,transform] duration-500 ease-out group-hover/alum:grayscale-0 group-hover/alum:scale-[1.03];
+  }
+
+  .film-strip__photo--desktop {
     @apply absolute inset-0 h-full w-full object-cover object-top grayscale contrast-[1.05] transition-[filter,transform] duration-500 ease-out group-hover/alum:grayscale-0 group-hover/alum:scale-[1.04];
+  }
+
+  /* Film strip: gradient edge lines that grow on hover */
+  .film-strip__edge-bottom {
+    @apply absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/alum:scale-x-100;
+  }
+
+  .film-strip__edge-side {
+    @apply absolute inset-y-0 left-0 w-[2px] origin-top scale-y-0 transition-transform duration-500 ease-out group-hover/alum:scale-y-100;
+  }
+
+  .film-strip__edge-caption {
+    @apply mt-2 h-px w-full origin-left scale-x-[0.22] transition-transform duration-500 ease-out group-hover/alum:scale-x-100;
   }
 
   .film-strip__index {
     @apply absolute right-2 top-2 font-mono text-[9px] font-semibold tracking-[0.18em] text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.6)];
   }
 
-  /* Gradient edge line that grows on hover */
-  .film-strip__edge {
-    @apply absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/alum:scale-x-100;
+  .film-strip__grid--desktop {
+    @apply hidden lg:grid grid-cols-6 gap-x-3 gap-y-8;
   }
 
-  .film-strip__caption {
-    @apply flex flex-1 flex-col px-3 pb-4 pt-3;
+  /* Film strip captions */
+  .film-strip__caption--tablet {
+    @apply mt-2;
   }
 
-  .film-strip__name {
-    @apply truncate text-[13px] font-semibold leading-tight text-foreground;
+  .film-strip__caption--desktop {
+    @apply mt-3 flex flex-1 flex-col pr-1;
   }
 
-  .film-strip__role {
-    @apply mt-2 truncate text-[10px] uppercase leading-snug tracking-[0.14em] text-foreground/60;
+  .film-strip__name--tablet {
+    @apply truncate text-[11px] font-semibold leading-tight text-foreground;
   }
 
-  .film-strip__company {
-    @apply mt-0.5 truncate text-[10px] uppercase leading-snug tracking-[0.14em] text-foreground/40;
+  .film-strip__name--desktop {
+    @apply text-[13px] font-semibold leading-tight text-black;
+  }
+
+  .film-strip__role--tablet {
+    @apply mt-1 truncate text-[9px] uppercase tracking-wider text-foreground/55;
+  }
+
+  .film-strip__role--desktop {
+    @apply mt-2 text-[10px] uppercase leading-snug tracking-[0.14em] text-black/60;
+  }
+
+  .film-strip__company--tablet {
+    @apply mt-0.5 truncate text-[9px] uppercase tracking-wider text-foreground/40;
+  }
+
+  .film-strip__company--desktop {
+    @apply mt-0.5 text-[10px] uppercase leading-snug tracking-[0.14em] text-black/40;
   }
 
   /* Story tile: stat and CTA tiles in the campus board */

@@ -3,10 +3,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowChip, CursorTag, SelectionHandles } from "@/components/home/redesign/Decor";
 import { fetchEvents } from "@/lib/server-fns";
 import {
   ConnectRegistrationDialog,
@@ -145,7 +144,7 @@ export function EventsSection() {
 
   return (
     <div className="live-sessions__column">
-      <section className="live-sessions rd-canvas">
+      <section className="live-sessions">
         <div className="live-sessions__intro">
           <SectionHeading
             eyebrow="Admissions Connect"
@@ -195,7 +194,7 @@ export function EventsSection() {
               transition={{ duration: 0.45, ease: "easeOut" }}
             >
               <div className="live-sessions__media">
-                <div className="live-sessions__frame rd-sel">
+                <div className="live-sessions__frame">
                   {eventImage ? (
                     <img
                       key={eventImage}
@@ -219,9 +218,7 @@ export function EventsSection() {
                   ) : (
                     <ImagePlaceholder label={active.title} aspect="1/1" className="live-sessions__placeholder" />
                   )}
-                  <SelectionHandles inset label="Live session" />
                 </div>
-                <CursorTag label="Register" tone="orange" className="live-sessions__cursor" />
               </div>
               <div className="live-sessions__copy">
                 <motion.div
@@ -296,10 +293,9 @@ export function EventsSection() {
                     <button
                       type="button"
                       onClick={() => setSelected(active)}
-                      className="live-sessions__register rd-btn rd-btn--dark rd-btn--sm"
+                      className="cta-gradient-pill live-sessions__register"
                     >
-                      <span className="rd-btn__label">Register now</span>
-                      <ArrowChip />
+                      Register now <ArrowUpRight className="live-sessions__icon" />
                     </button>
                     <Link
                       href="/events"
