@@ -44,7 +44,7 @@ export default function SiteHeader() {
 
   useEffect(() => {
     const top = topRef.current!, hdr = hdrRef.current!;
-    let last = window.scrollY, down = 0, up = 0, condensed = false, dark = false, raf = 0;
+    let last = window.scrollY, down = 0, up = 0, condensed = false, dark = false, hidden = false, raf = 0;
     const ann = () => (top.querySelector(".announce") as HTMLElement | null)?.offsetHeight ?? 0;
     const setAnn = () => top.style.setProperty("--ann-h", `${ann()}px`);
     setAnn();
@@ -74,6 +74,14 @@ export default function SiteHeader() {
         return r.top <= probe && r.bottom >= probe;
       });
       if (v !== dark) { dark = v; hdr.classList.toggle("is-dark", dark); }
+      // slide the whole bar up while #ten-things fills the screen, back down once it is left
+      const tt = document.getElementById("ten-things")?.getBoundingClientRect();
+      const h = !!tt && tt.top <= 1 && tt.bottom > 1;
+      if (h !== hidden) {
+        hidden = h;
+        top.classList.toggle("is-hidden", hidden);
+        if (hidden) setMenuOpen(false);
+      }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const onResize = () => { setAnn(); onScroll(); };

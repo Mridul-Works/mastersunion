@@ -65,6 +65,10 @@
 .site-top { --hdr-top: clamp(8px, calc(12 * var(--u)), 12px); position: fixed; inset: 0 0 auto; z-index: 100; pointer-events: none; transition: transform var(--dur-slow) var(--ease-out); }
 .site-top > * { pointer-events: auto; }
 .site-top.is-scrolled { transform: translateY(calc(-1 * var(--ann-h, 0px))); }
+/* hidden while #ten-things is at the top: a slow slide up and out, the same slide back down when it is left */
+.site-top.is-hidden { transform: translateY(calc(-100% - 8px)); transition-duration: 1.1s; transition-timing-function: cubic-bezier(.65, 0, .35, 1); }
+.site-top.is-hidden > * { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .site-top, .site-top.is-hidden { transition-duration: .2s; } }
 .announce { position: relative; display: flex; justify-content: center; align-items: center; gap: var(--space-s); min-height: clamp(30px, calc(36 * var(--u)), 36px); padding: var(--space-3xs) calc(var(--gutter) + 36px) var(--space-3xs) var(--gutter); background: var(--c-forest); color: #fffc; font-size: var(--fs-xs); line-height: 1.4; text-align: center; transition: opacity var(--dur-base) var(--ease-out); }
 .announce__text { margin: 0; }
 .site-top.is-scrolled .announce { opacity: 0; pointer-events: none; }
