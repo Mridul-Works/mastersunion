@@ -240,6 +240,7 @@ export default function TenThings() {
       ref={rootRef}
       id="ten-things"
       className="ten-things"
+      data-header-tone="dark"
       aria-roledescription="carousel"
       aria-labelledby="ten-things-heading"
     >

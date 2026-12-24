@@ -66,22 +66,26 @@ export default function SiteHeader() {
         if (down >= 24) want = true; else if (up >= 24) want = false;
       }
       if (want !== condensed) { condensed = want; hdr.classList.toggle("is-condensed", condensed); }
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const onTone = (e: Event) => {
-      const v = (e as CustomEvent<{ dark: boolean }>).detail.dark;
+      // dark look while the pill's middle sits over a section marked data-header-tone="dark"
+      const pill = hdr.querySelector("[data-pill]")!.getBoundingClientRect();
+      const probe = pill.top + pill.height / 2;
+      const v = Array.from(document.querySelectorAll('[data-header-tone="dark"]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= probe && r.bottom >= probe;
+      });
       if (v !== dark) { dark = v; hdr.classList.toggle("is-dark", dark); }
     };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const onResize = () => { setAnn(); onScroll(); };
     hdr.classList.add("no-anim");
     tick();
     requestAnimationFrame(() => requestAnimationFrame(() => hdr.classList.remove("no-anim")));
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", setAnn);
-    window.addEventListener("mu:header-tone", onTone);
+    window.addEventListener("resize", onResize);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", setAnn);
-      window.removeEventListener("mu:header-tone", onTone);
+      window.removeEventListener("resize", onResize);
     };
   }, [annOpen]);
 

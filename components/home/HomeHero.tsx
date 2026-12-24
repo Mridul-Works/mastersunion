@@ -18,7 +18,7 @@ function DownloadIcon() {
 
 export default function HomeHero() {
   return (
-    <div className="home-hero-boundary">
+    <div className="home-hero-boundary" data-header-tone="dark">
       <section id="hero" className="home-hero">
         <div className="home-hero__media">
           {/* Art-directed photo: the phone layout (<=768px) gets its own portrait crop. */}
