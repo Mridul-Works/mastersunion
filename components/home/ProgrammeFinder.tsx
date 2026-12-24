@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ApplyWidgetDialog } from "@/components/site/ApplyWidgetDialog";
 import { ProgrammeDisclaimer } from "@/components/site/shared";
 import { schoolName, useCountry } from "@/components/site/SectionNav";
 import { fetchGlobalPrograms, pickProgramId } from "@/lib/server-fns";
+import { trackCta, whatsappLink } from "@/lib/leads";
+import { usePersona } from "@/lib/persona";
 import { EventsSection } from "@/components/home/EventsSection";
 import { ProgramChatDialog } from "@/components/home/ProgramChatDialog";
 
@@ -76,7 +77,7 @@ const programConfigs: Record<string, ProgrammeConfig> = {
   },
   executive: {
     headline: `Executive`,
-    subhead: `For working professionals levelling up — without pausing the paycheque.`,
+    subhead: `For working professionals levelling up, without pausing the paycheque.`,
     theme: `linear-gradient(135deg, #e6e8f0 0%, #d4dbe8 40%, #c8d5e8 70%, #b8c9e0 100%)`,
     image: workImage,
   },
@@ -189,7 +190,7 @@ function ProgrammeCard({
                   data-mu-track="apply_click"
                   onClick={() => {
                     setShowOptions(false);
-                    onApply({ id: pickProgramId(option, country), title: `${displayName} — ${option.name}` });
+                    onApply({ id: pickProgramId(option, country), title: `${displayName}: ${option.name}` });
                   }}
                   className="programme-card__option"
                 >
@@ -205,7 +206,7 @@ function ProgrammeCard({
             onClick={() =>
               onApply({
                 id: pickProgramId(waitlistOption, country),
-                title: `${displayName} — Waitlist`,
+                title: `${displayName}: Waitlist`,
               })
             }
             className="programme-card__waitlist"
@@ -256,17 +257,21 @@ function ProgrammeCard({
   );
 }
 
-export function ProgrammeFinder() {
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+export function ProgrammeFinder({ initialCategory }: { initialCategory?: string }) {
+  // The visitor's own click wins. Until they click, the category suggested by initialCategory
+  // (the stage they picked in the hero) is used, so it can arrive after mount.
+  const [clickedSlug, setClickedSlug] = useState<string | null>(null);
   const [chatProgram, setChatProgram] = useState<string | null>(null);
   const [applyTarget, setApplyTarget] = useState<ApplyTarget | null>(null);
   const country = useCountry();
+  const { stage } = usePersona();
   const { data, isLoading } = useQuery<ProgrammeGroup[]>({
     queryKey: [`global-programs`],
     queryFn: () => fetchGlobalPrograms(),
     staleTime: 300000,
   });
   const groups = data ?? [];
+  const selectedSlug = clickedSlug ?? initialCategory ?? null;
   const selected: ProgrammeGroup | undefined = groups.find((group) => group.slug === selectedSlug) ?? groups[0];
   const config = (selected && programConfigs[selected.slug]) ?? defaultProgrammeConfig;
   const listRef = useRef<HTMLUListElement>(null);
@@ -288,10 +293,10 @@ export function ProgrammeFinder() {
     <section id="programs" className="home-section-rule programme-finder">
       <div className="programme-finder__inner">
         <div className="programme-finder__intro">
-          <h2 className="programme-finder__kicker">
+          <p className="programme-finder__kicker">
             Programme Finder
-          </h2>
-          <h1
+          </p>
+          <h2
             className="programme-finder__title"
             style={{ fontFamily: `'Inter', system-ui, sans-serif` }}
           >
@@ -302,9 +307,9 @@ export function ProgrammeFinder() {
             <span className="programme-finder__title-accent" style={{ fontFamily: `'Fraunces', Georgia, serif` }}>
               Path.
             </span>
-          </h1>
+          </h2>
           <p className="programme-finder__lede">
-            Every programme, its current round and its deadline — live from the admissions system.
+            Every programme, its current round and its deadline, live from the admissions system.
           </p>
           <div className="programme-finder__categories" role="group" aria-label="Programme categories">
             {groups.map((group, index) => {
@@ -312,7 +317,7 @@ export function ProgrammeFinder() {
               return (
                 <button
                   key={group.slug}
-                  onClick={() => setSelectedSlug(group.slug)}
+                  onClick={() => setClickedSlug(group.slug)}
                   aria-pressed={isActive}
                   className={`programme-finder__category ${isActive ? `programme-finder__category--active` : `programme-finder__category--idle`}`}
                 >
@@ -391,7 +396,10 @@ export function ProgrammeFinder() {
                     programme={programme}
                     index={index}
                     country={country}
-                    onApply={setApplyTarget}
+                    onApply={(target) => {
+                      trackCta("apply-open", { programme: target.title });
+                      setApplyTarget(target);
+                    }}
                   />
                 ))}
               </ul>
@@ -400,12 +408,15 @@ export function ProgrammeFinder() {
                 <p className="programme-finder__empty-text">
                   {"Live programme details aren't available right now."}
                 </p>
-                <Link
-                  href="/events"
+                <a
+                  href={whatsappLink("admissions", stage)}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => trackCta("finder-empty-whatsapp")}
                   className="cta-gradient-pill programme-finder__empty-link"
                 >
                   Talk to admissions <ArrowRight className="programme-finder__empty-icon" />
-                </Link>
+                </a>
               </div>
             )}
             {showScrollHint && (

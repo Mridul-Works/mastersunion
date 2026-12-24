@@ -36,3 +36,14 @@
 @import "./styles/site.css";
 @import "./styles/components.css";
 
+
+/* Homepage story chapters (docs/plans/2026-12-23-homepage-story.md). Unlayered and last,
+   so they win over the legacy sheets above. foundation.css holds the shared tokens. */
+@import "./styles/story/foundation.css";
+@import "./styles/story/stage-picker.css";
+@import "./styles/story/thesis.css";
+@import "./styles/story/tuesday.css";
+@import "./styles/story/who-teaches.css";
+@import "./styles/story/path-fork.css";
+@import "./styles/story/beyond-campus.css";
+@import "./styles/story/your-turn.css";

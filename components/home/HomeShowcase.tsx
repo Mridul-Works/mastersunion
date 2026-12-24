@@ -54,7 +54,7 @@ function logoAltFromUrl(url: string) {
   return fileName.replace(/\.png$/i, "");
 }
 
-function VenturesBoard() {
+export function VenturesBoard() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -236,7 +236,7 @@ const studentVentures = [
   },
 ];
 
-function SharkTankSection() {
+export function SharkTankSection() {
   return (
     <div
       className="home-shark-wall shark-tank"
@@ -353,7 +353,7 @@ function Modal({ onClose, children, label }: { onClose: () => void; children: Re
   );
 }
 
-function CareerFilmSection() {
+export function CareerFilmSection() {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -387,7 +387,7 @@ function CareerFilmSection() {
   );
 }
 
-function EntrepreneurshipFilmSection() {
+export function EntrepreneurshipFilmSection() {
   const [open, setOpen] = useState(false);
   return (
     <>

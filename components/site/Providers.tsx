@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type Lenis from "lenis";
 
 import { SiteChrome } from "@/components/site/SiteChrome";
+import { loadGsap } from "@/lib/motion";
+import { PersonaProvider } from "@/lib/persona";
 
 type LenisWindow = Window & { __lenis?: Lenis | null };
 
@@ -13,7 +15,8 @@ function SmoothScroll({ children }: { children: ReactNode }) {
     if (typeof window === "undefined" || window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches)
       return;
     let lenis: Lenis | null = null;
-    let frame = 0;
+    let tick: ((time: number) => void) | null = null;
+    let removeTick: (() => void) | null = null;
     let cancelled = false;
     (async () => {
       const { default: LenisCtor } = await import("lenis");
@@ -31,15 +34,23 @@ function SmoothScroll({ children }: { children: ReactNode }) {
       (window as LenisWindow).__lenis = lenis;
       lenis.on("scroll", () => window.dispatchEvent(new Event("nav:scroll")));
       window.dispatchEvent(new CustomEvent("lenis:ready", { detail: lenis }));
-      const raf = (time: number) => {
-        lenis?.raf(time);
-        frame = requestAnimationFrame(raf);
+      // GSAP's ticker drives Lenis, and every Lenis scroll updates ScrollTrigger, so pinned
+      // and scrubbed story chapters move in the same frame as the smooth scroll.
+      const { gsap, ScrollTrigger } = await loadGsap();
+      // The cleanup below has already destroyed Lenis if we were cancelled meanwhile.
+      if (cancelled) return;
+      lenis.on("scroll", ScrollTrigger.update);
+      tick = (time: number) => lenis?.raf(time * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      removeTick = () => {
+        if (tick) gsap.ticker.remove(tick);
       };
-      frame = requestAnimationFrame(raf);
+      ScrollTrigger.refresh();
     })();
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
+      removeTick?.();
       try {
         lenis?.destroy?.();
       } catch {}
@@ -55,11 +66,13 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <SmoothScroll>
-        {children}
-        {/* SiteChrome reads the pathname; the boundary keeps dynamic routes from suspending the whole layout. */}
-        <Suspense fallback={null}>
-          <SiteChrome />
-        </Suspense>
+        <PersonaProvider>
+          {children}
+          {/* SiteChrome reads the pathname; the boundary keeps dynamic routes from suspending the whole layout. */}
+          <Suspense fallback={null}>
+            <SiteChrome />
+          </Suspense>
+        </PersonaProvider>
       </SmoothScroll>
     </QueryClientProvider>
   );

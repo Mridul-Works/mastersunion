@@ -1,0 +1,119 @@
+/* Homepage story: who-teaches (chapter 04). Dark chapter, Galano sans with Fraunces accents. */
+
+.who-teaches__facts {
+  margin-bottom: clamp(56px, 7vw, 104px);
+}
+
+.who-teaches__subhead {
+  margin: 0;
+  font-family: var(--story-sans);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--story-white);
+}
+
+/* Teaching mix: one bar split by share, segments scrubbed in from the left. */
+
+.who-teaches__mix {
+  display: grid;
+  gap: 20px;
+  margin-bottom: clamp(72px, 9vw, 128px);
+}
+
+.who-teaches__mix-caption {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--story-grey);
+}
+
+.who-teaches__mix-bar {
+  display: flex;
+  height: clamp(44px, 5vw, 64px);
+  overflow: hidden;
+  border: 1px solid var(--story-line);
+  border-radius: 60px;
+  background: var(--story-raised);
+}
+
+.who-teaches__mix-seg {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.who-teaches__mix-seg + .who-teaches__mix-seg {
+  border-left: 1px solid var(--story-black);
+}
+
+.who-teaches__mix-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  opacity: 0.6;
+}
+
+.who-teaches__mix-seg--blue .who-teaches__mix-fill {
+  background: var(--story-blue);
+}
+.who-teaches__mix-seg--yellow .who-teaches__mix-fill {
+  background: var(--story-yellow);
+}
+.who-teaches__mix-seg--orange .who-teaches__mix-fill {
+  background: var(--story-orange);
+}
+
+.who-teaches__mix-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.who-teaches__mix-item {
+  position: relative;
+  padding-left: 20px;
+}
+
+.who-teaches__mix-item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.who-teaches__mix-item--blue::before {
+  background: var(--story-blue);
+}
+.who-teaches__mix-item--yellow::before {
+  background: var(--story-yellow);
+}
+.who-teaches__mix-item--orange::before {
+  background: var(--story-orange);
+}
+
+.who-teaches__faculty {
+  margin-bottom: clamp(88px, 10vw, 144px);
+}
+
+.who-teaches__hear {
+  display: grid;
+  gap: 48px;
+}
+
+.who-teaches__radio,
+.who-teaches__rail {
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  .who-teaches__mix-legend {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

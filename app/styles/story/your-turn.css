@@ -1,0 +1,98 @@
+/* Homepage story: your-turn (chapter 07). The finder keeps its own look; this adds the action row. */
+
+.your-turn__eyebrow {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.your-turn__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--story-line);
+}
+
+.your-turn__card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--story-line);
+}
+
+.your-turn__kicker {
+  margin: 0;
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--story-white);
+}
+
+.your-turn__copy {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--story-grey-2);
+}
+
+.your-turn__action {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.your-turn__action {
+  white-space: normal;
+}
+
+.your-turn__card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: auto;
+}
+
+/* 2 x 2 from tablets to 1279px, 4 in a row from 1280px, so buttons never cross the rules.
+   Every card keeps its own bottom rule, whatever the column count. */
+@media (min-width: 640px) {
+  .your-turn__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .your-turn__card {
+    padding: 32px 28px 36px;
+  }
+
+  .your-turn__card:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .your-turn__card:nth-child(even) {
+    border-left: 1px solid var(--story-line);
+  }
+}
+
+@media (min-width: 1280px) {
+  .your-turn__actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .your-turn__card:nth-child(odd) {
+    padding-left: 28px;
+  }
+
+  .your-turn__card:first-child {
+    padding-left: 0;
+  }
+
+  .your-turn__card:last-child {
+    padding-right: 0;
+  }
+
+  .your-turn__card + .your-turn__card {
+    border-left: 1px solid var(--story-line);
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackCta } from "@/lib/leads";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -36,6 +37,7 @@ export interface SectionNavLink {
 export interface SectionNavProps {
   items: SectionNavItem[];
   applyHref?: string;
+  applyLabel?: string;
   extraLinks?: SectionNavLink[];
   darkTheme?: boolean;
   showApply?: boolean;
@@ -307,6 +309,7 @@ const at = `(?:\\s*-?\\s*(?:apply now|application))?`,
 export function SectionNav({
   items,
   applyHref = "#apply",
+  applyLabel = "Apply Now",
   extraLinks = [],
   darkTheme,
   showApply = true,
@@ -415,6 +418,7 @@ export function SectionNav({
             <a
               href={applyHref}
               onClick={(event) => {
+                trackCta("nav-primary", { label: applyLabel });
                 if (widgetId) {
                   event.preventDefault();
                   setApplyOpen(true);
@@ -427,7 +431,7 @@ export function SectionNav({
               }}
               className="cta-gradient-pill home-nav-apply group section-nav__apply"
             >
-              Apply Now
+              {applyLabel}
               <span className="home-nav-apply-arrow" aria-hidden="true">
                 ↗
               </span>

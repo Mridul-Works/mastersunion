@@ -1,0 +1,370 @@
+/* Homepage story: chapter 03, a typical Tuesday (ATuesday.tsx). */
+
+.tuesday {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+
+/* ---------- desktop: sticky stage beside the hours ---------- */
+
+@media (min-width: 1024px) {
+  .tuesday {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 5vw, 96px);
+  }
+
+  .tuesday__pill {
+    display: none;
+  }
+
+  .tuesday__stage {
+    position: sticky;
+    top: 88px;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 20px;
+    /* 88px top clears the top bar; 88px bottom clears the fixed bottom section nav. */
+    height: calc(100svh - 176px);
+    min-height: 480px;
+  }
+
+  .tuesday__hours {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .tuesday__hour {
+    min-height: 78svh;
+    justify-content: center;
+  }
+
+  .tuesday__hour-image {
+    display: none;
+  }
+}
+
+.tuesday__frames {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--story-line);
+  background: var(--story-raised);
+}
+
+.tuesday__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    clip-path 0.9s var(--story-ease),
+    transform 1.4s var(--story-ease);
+}
+
+.tuesday__frame--shown {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+.tuesday__frame--hidden {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.08);
+}
+
+.tuesday__frame-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(9 9 9 / 0) 45%, rgb(9 9 9 / 0.82) 100%);
+}
+
+.tuesday__clock {
+  position: absolute;
+  left: clamp(20px, 2.4vw, 36px);
+  bottom: clamp(20px, 2.4vw, 36px);
+  z-index: 21;
+  display: grid;
+  gap: 4px;
+  color: var(--story-white);
+}
+
+.tuesday__clock-day {
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--story-body);
+}
+
+.tuesday__clock-time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--story-sans);
+  font-size: clamp(64px, 7vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tuesday__clock-meridiem {
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 0.32em;
+  letter-spacing: 0;
+  background: var(--story-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tuesday__clock-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--story-grey-2);
+}
+
+.tuesday__timeline {
+  display: grid;
+  gap: 10px;
+}
+
+.tuesday__timeline-track {
+  position: relative;
+  height: 2px;
+  background: var(--story-line);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.tuesday__timeline-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--story-gradient);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.tuesday__ticks {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tuesday__tick {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--story-grey);
+  transition: color 0.3s ease;
+}
+
+.tuesday__tick--active {
+  color: var(--story-white);
+}
+
+/* ---------- hours ---------- */
+
+.tuesday__hours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tuesday__hour {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-block: 40px;
+  border-top: 1px solid var(--story-line);
+  opacity: 0.38;
+  transition: opacity 0.5s ease;
+}
+
+.tuesday__hour:first-child {
+  border-top: 0;
+}
+
+.tuesday__hour--active {
+  opacity: 1;
+}
+
+.tuesday__time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--story-grey-2);
+}
+
+.tuesday__time time {
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--story-yellow);
+}
+
+.tuesday__for-you {
+  padding: 2px 12px 4px;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-color: var(--story-yellow);
+  color: var(--story-yellow);
+}
+
+.tuesday__title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--story-sans);
+  font-weight: 400;
+  font-size: clamp(32px, 3.6vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--story-white);
+}
+
+.tuesday__title .story-accent {
+  color: var(--story-body);
+}
+
+.tuesday__body {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--story-grey-2);
+}
+
+.tuesday__facts {
+  max-width: 560px;
+}
+
+.tuesday__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--story-white);
+  text-decoration: underline;
+  text-decoration-color: var(--story-line-strong);
+  text-underline-offset: 5px;
+}
+
+.tuesday__link:hover {
+  text-decoration-color: var(--story-yellow);
+}
+
+.tuesday__link-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.tuesday__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(32px, 4vw, 64px);
+  padding-top: 32px;
+  border-top: 1px solid var(--story-line);
+}
+
+.tuesday__end-copy {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--story-white);
+}
+
+/* ---------- below desktop: stacked cards under a sticky clock pill ---------- */
+
+@media (max-width: 1023.98px) {
+  /* Block flow, not grid: a sticky grid item could only stick inside its own row. */
+  .tuesday {
+    display: block;
+  }
+
+  .tuesday__stage {
+    display: none;
+  }
+
+  .tuesday__pill {
+    position: sticky;
+    top: 92px;
+    z-index: 30;
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--story-line-strong);
+    border-radius: 60px;
+    background: rgb(9 9 9 / 0.78);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-family: var(--story-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--story-body);
+  }
+
+  .tuesday__pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--story-gradient);
+  }
+
+  .tuesday__pill-time {
+    font-family: var(--story-sans);
+    font-style: normal;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--story-white);
+  }
+
+  .tuesday__hour {
+    opacity: 1;
+    padding-block: 32px;
+  }
+
+  .tuesday__hour-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--story-line);
+  }
+
+  .tuesday__body {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuesday__frame,
+  .tuesday__hour,
+  .tuesday__tick {
+    transition: none;
+  }
+}

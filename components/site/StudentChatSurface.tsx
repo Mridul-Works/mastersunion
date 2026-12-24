@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MessageCircle, SendHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { trackCta, whatsappLink } from "@/lib/leads";
+import { usePersona } from "@/lib/persona";
 import {
   type ChatMessage,
   type ChatStudent,
@@ -231,6 +233,7 @@ export function StudentChatSurface() {
   const isHidden = pathname.startsWith("/student-chat") || pathname.startsWith("/chatdashboard") || pathname.startsWith("/admin/");
   const [open, setOpen] = useState(false);
   const nudges = useChatNudges();
+  const { stage } = usePersona();
   const [chatUnavailable, setChatUnavailable] = useState(false);
   const [store, setStore] = useState<ChatStore | null>(null);
   const [visitorNameDraft, setVisitorNameDraft] = useState("");
@@ -445,7 +448,7 @@ export function StudentChatSurface() {
             </Button>
           </div>
           <p className="student-chat__invite-intro">
-            Hi there! These are real students, not AI — pick someone to ask about classes, projects, placements or life
+            Hi there! These are real students, not AI. Pick someone to ask about classes, projects, placements or life
             at Masters’ Union.
           </p>
           <ul className="student-chat__invite-list" data-lenis-prevent>
@@ -494,7 +497,7 @@ export function StudentChatSurface() {
           <p className="student-chat__invite-prompt">
             {`Hi there! `}
             {nudgeStudent.name}
-            {` just came online — a real student, not AI — happy to talk about classes, projects, placements or anything about life at Masters’ Union. Ask away.`}
+            {` just came online. A real student, not AI, happy to talk about classes, projects, placements or anything about life at Masters’ Union. Ask away.`}
           </p>
           <Button
             className="chat-invitation-button student-chat__invite-action"
@@ -544,7 +547,7 @@ export function StudentChatSurface() {
               </p>
               <p className="student-chat__header-subtitle">
                 {activeThread
-                  ? `${activeThread.student.programme} · ${threadOnline ? `Live now` : `Away — they'll see your message later`}`
+                  ? `${activeThread.student.programme} · ${threadOnline ? `Live now` : `Away. They'll see your message later`}`
                   : `${nudges.length} student${nudges.length === 1 ? `` : `s`} live now`}
               </p>
             </div>
@@ -597,7 +600,18 @@ export function StudentChatSurface() {
             ) : (
               <div className="student-chat__list" data-lenis-prevent>
                 {chatUnavailable ? (
-                  <p className="student-chat__list-error">{`Couldn't reach the chat. Try again shortly.`}</p>
+                  <div className="student-chat__list-error-wrap">
+                    <p className="student-chat__list-error">{`Couldn't reach the chat. Try again shortly.`}</p>
+                    <a
+                    href={whatsappLink("chat-offline", stage)}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackCta("chat-error-whatsapp")}
+                    className="student-chat__empty-cta"
+                  >
+                    Message admissions on WhatsApp
+                  </a>
+                  </div>
                 ) : null}
                 {threads.length > 0 ? (
                   <>
@@ -634,12 +648,21 @@ export function StudentChatSurface() {
                   </>
                 ) : null}
                 <p className="student-chat__disclaimer">
-                  Real students, not AI — every reply comes from a person.
+                  Real students, not AI. Every reply comes from a person.
                 </p>
                 {nudges.filter((student) => !store.threads[student.id]).length === 0 && threads.length === 0 ? (
                   <div className="student-chat__empty">
                     <p className="student-chat__empty-title">No students are live right now.</p>
-                    <p className="student-chat__empty-hint">Check back soon — this list updates automatically.</p>
+                    <p className="student-chat__empty-hint">Check back soon. This list updates automatically.</p>
+                    <a
+                      href={whatsappLink("chat-offline", stage)}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackCta("chat-offline-whatsapp")}
+                      className="student-chat__empty-cta"
+                    >
+                      Message admissions on WhatsApp
+                    </a>
                   </div>
                 ) : (
                   <ul className="student-chat__start-list">
@@ -681,7 +704,7 @@ export function StudentChatSurface() {
             >
               <p className="student-chat__name-title">Ask a current student anything.</p>
               <p className="student-chat__form-hint">
-                Classes, projects, campus life — answered by real students, not AI.
+                Classes, projects, campus life: answered by real students, not AI.
               </p>
               <input
                 autoFocus
@@ -691,7 +714,20 @@ export function StudentChatSurface() {
                 placeholder="Your first name"
                 className="student-chat__name-input"
               />
-              {chatUnavailable ? <p className="student-chat__form-error">{`Couldn't reach the chat. Try again shortly.`}</p> : null}
+              {chatUnavailable ? (
+                <div>
+                  <p className="student-chat__form-error">{`Couldn't reach the chat. Try again shortly.`}</p>
+                  <a
+                    href={whatsappLink("chat-offline", stage)}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackCta("chat-error-whatsapp")}
+                    className="student-chat__empty-cta"
+                  >
+                    Message admissions on WhatsApp
+                  </a>
+                </div>
+              ) : null}
               <Button
                 disabled={!visitorNameDraft.trim() || starting}
                 className="chat-gradient-button student-chat__continue-button"

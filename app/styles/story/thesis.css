@@ -1,0 +1,108 @@
+/* Homepage story: chapter 02, the founder's thesis (FounderThesis.tsx). */
+
+.thesis {
+  padding-block: 0;
+}
+
+.thesis__stage {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(72px, 10vh, 140px);
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgb(57 182 216 / 0.08), transparent 70%),
+    radial-gradient(50% 45% at 10% 90%, rgb(227 131 48 / 0.07), transparent 70%),
+    var(--story-black);
+}
+
+.thesis__inner {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  width: 100%;
+}
+
+.thesis__quote {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--story-sans);
+  font-weight: 400;
+  font-size: clamp(40px, min(7.4vw, 11vh), 132px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--story-white);
+}
+
+.thesis__mark {
+  margin-right: 0.04em;
+  font-family: var(--story-serif);
+  font-style: italic;
+  color: var(--story-yellow);
+}
+
+.thesis__word {
+  --word-progress: 1;
+  display: inline;
+  opacity: calc(0.14 + 0.86 * var(--word-progress));
+  filter: blur(calc((1 - var(--word-progress)) * 6px));
+}
+
+.thesis__word--accent {
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-weight: 350;
+  background: var(--story-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.thesis__attribution {
+  --word-progress: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: var(--word-progress);
+  transform: translateY(calc((1 - var(--word-progress)) * 12px));
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.thesis__photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border: 1px solid var(--story-line-strong);
+}
+
+.thesis__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--story-white);
+}
+
+.thesis__role {
+  margin: 2px 0 0;
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--story-grey-2);
+}
+
+@media (max-width: 1023.98px) {
+  .thesis__stage {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thesis__word,
+  .thesis__attribution {
+    --word-progress: 1 !important;
+    filter: none;
+    transition: none;
+  }
+}

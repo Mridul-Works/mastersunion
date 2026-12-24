@@ -203,6 +203,7 @@ export function WidgetFrame({
   className,
   text = false,
   dark = false,
+  onOpen,
 }: {
   widgetId: string;
   title?: string;
@@ -210,6 +211,8 @@ export function WidgetFrame({
   className?: string;
   text?: boolean;
   dark?: boolean;
+  /** Called when the widget dialog opens (lead tracking). */
+  onOpen?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -217,7 +220,10 @@ export function WidgetFrame({
       <Button
         type="button"
         variant="outline"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          onOpen?.();
+          setOpen(true);
+        }}
         className={cn(
           "programme-download-button",
           text && "programme-download-button--text",

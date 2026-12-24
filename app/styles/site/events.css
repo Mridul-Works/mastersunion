@@ -250,6 +250,14 @@
     @apply col-span-full text-[12px] text-destructive;
   }
 
+  .event-form__rescue {
+    @apply col-span-full text-[13px] text-white/80;
+  }
+
+  .event-form__rescue-link {
+    @apply font-medium text-white underline decoration-white/50 underline-offset-4 hover:decoration-white;
+  }
+
   .event-form__submit-row {
     @apply col-span-full pt-1;
   }

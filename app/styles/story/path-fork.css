@@ -1,0 +1,328 @@
+/*
+ * Homepage story: "Where it leads" fork (chapter 05). Two big pill tabs that stick under the
+ * nav, one panel per path, and the Founder's Fellowship card that closes both.
+ * Shared type, facts, pills and CSS vars come from foundation.css.
+ */
+
+.path-fork {
+  display: grid;
+}
+
+/* ---------- sticky tab set ---------- */
+
+.path-fork__tabs {
+  position: sticky;
+  top: 72px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 0 20px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+  background: linear-gradient(to bottom, var(--story-black) 78%, rgba(9, 9, 9, 0));
+}
+
+.path-fork__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 26px) clamp(20px, 2.6vw, 34px);
+  border: 1px solid var(--story-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--story-white);
+  font-family: var(--story-sans);
+  font-size: clamp(18px, 2.4vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.path-fork__tab:hover {
+  border-color: var(--story-white);
+}
+
+.path-fork__tab:focus-visible {
+  outline: 2px solid var(--story-yellow);
+  outline-offset: 3px;
+}
+
+.path-fork__tab-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.path-fork__tab-text {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.path-fork__tab-hint {
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--story-grey-2);
+}
+
+.path-fork__tab--active {
+  background: var(--story-white);
+  border-color: var(--story-white);
+  color: var(--story-black);
+}
+
+.path-fork__tab--active .path-fork__tab-dot {
+  border-color: transparent;
+  background: var(--story-gradient);
+}
+
+.path-fork__tab--active .path-fork__tab-hint {
+  color: #525252;
+}
+
+/* Thin line along the foot of the tab set: how far through the active path the reader is. */
+.path-fork__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--story-line);
+  overflow: hidden;
+}
+
+.path-fork__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--story-gradient);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ---------- panels ---------- */
+
+/* Crossfade on switch: the panel comes back from display:none, so the animation replays. */
+.path-fork__panel:not([hidden]) {
+  animation: path-fork-enter 0.4s ease-out both;
+}
+
+@keyframes path-fork-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.path-fork__block {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.path-fork__block + .path-fork__block,
+.path-fork__block + .path-fork__links {
+  margin-top: clamp(64px, 8vw, 120px);
+}
+
+.path-fork__kicker {
+  margin: 0;
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--story-grey-2);
+}
+
+.path-fork__headline {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--story-sans);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--story-white);
+  text-wrap: balance;
+}
+
+.path-fork__subhead {
+  margin: 0;
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-weight: 350;
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.2;
+  color: var(--story-white);
+}
+
+.path-fork__body {
+  margin: 0;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--story-grey-2);
+}
+
+.path-fork__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+/* ---------- "what they built" and salaries ---------- */
+
+.path-fork__salary {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(72px, 9vw, 130px);
+}
+
+.path-fork__salary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--story-line);
+}
+
+.path-fork__salary-row > .story-fact {
+  flex: 1 1 180px;
+}
+
+.path-fork__salary-arrow {
+  display: inline-flex;
+  flex: none;
+  color: var(--story-grey-2);
+}
+
+.path-fork__salary-arrow svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- Founder's Fellowship: the payoff card ---------- */
+
+.path-fork__fellowship {
+  position: relative;
+  margin-top: clamp(96px, 11vw, 180px);
+  padding: clamp(32px, 5vw, 80px);
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(227, 131, 48, 0.16), transparent 60%) padding-box,
+    radial-gradient(90% 80% at 0% 100%, rgba(57, 182, 216, 0.12), transparent 60%) padding-box,
+    linear-gradient(var(--story-black) 0 0) padding-box,
+    var(--story-gradient) border-box;
+}
+
+.path-fork__fellowship-grid {
+  display: grid;
+  gap: 40px;
+}
+
+.path-fork__fellowship-copy {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+
+.path-fork__fellowship-copy .path-fork__headline {
+  max-width: 18ch;
+}
+
+.path-fork__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .path-fork__fellowship-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 80px;
+  }
+}
+
+/* ---------- mobile: compact equal halves, no pinning ---------- */
+
+@media (max-width: 767.98px) {
+  .path-fork__tabs {
+    gap: 8px;
+    padding: 10px 0 14px;
+  }
+
+  .path-fork__tab {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 14px;
+    font-size: 16px;
+  }
+
+  .path-fork__tab-hint {
+    display: none;
+  }
+
+  .path-fork__salary-arrow {
+    transform: rotate(90deg);
+  }
+
+  .path-fork__fellowship {
+    margin-top: 72px;
+    padding: 28px 22px;
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-fork__panel:not([hidden]) {
+    animation: none;
+  }
+
+  .path-fork__tab {
+    transition: none;
+  }
+}
+
+/* ---------- lead capture inside the paths ---------- */
+
+.path-fork__report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-block: clamp(24px, 3vw, 40px);
+  padding: 20px 24px;
+  border: 1px solid var(--story-line);
+  border-radius: 12px;
+  background: var(--story-raised);
+}
+
+.path-fork__report-copy {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--story-white);
+}
+
+.path-fork__whatsapp {
+  margin-top: 16px;
+}

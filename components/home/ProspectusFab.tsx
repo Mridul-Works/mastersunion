@@ -15,7 +15,7 @@ type DragState = {
   moved: boolean;
 };
 
-export function ProspectusFab({ onOpen }: { onOpen: () => void }) {
+export function ProspectusFab({ onOpen, suppressed = false }: { onOpen: () => void; suppressed?: boolean }) {
   const [hidden, setHidden] = useState(false);
   const [position, setPosition] = useState<Position | null>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -42,7 +42,13 @@ export function ProspectusFab({ onOpen }: { onOpen: () => void }) {
   if (hidden || !position) return null;
 
   return (
-    <div ref={fabRef} className="group prospectus-fab" style={{ left: position.x, top: position.y }}>
+    <div
+      ref={fabRef}
+      className="group prospectus-fab"
+      // Suppressed (chapter 07 in view) hides it without unmounting, so dismissal and drag position survive.
+      style={{ left: position.x, top: position.y, visibility: suppressed ? "hidden" : undefined }}
+      aria-hidden={suppressed || undefined}
+    >
       <div
         role="button"
         tabIndex={0}

@@ -44,6 +44,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { cn } from "@/lib/utils";
+import { trackCta, whatsappLink } from "@/lib/leads";
+import { usePersona } from "@/lib/persona";
 import { searchCities as searchCitiesFn, submitEventRegistration } from "@/lib/server-fns";
 
 export type EventItem = {
@@ -532,6 +534,7 @@ export function EventRegistrationForm({
   const eventList = sessions ?? fallbackEvents;
   const selectedEvent = eventList.find((event) => event.id === sessionId) ?? eventList[0];
   const isUndergrad = isUndergraduateCategory(selectedEvent?.category);
+  const { stage } = usePersona();
 
   const form = useForm<RegistrationValues>({
     resolver: zodResolver(registrationFormSchema),
@@ -553,6 +556,7 @@ export function EventRegistrationForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const onSubmit = async (values: RegistrationValues) => {
+    trackCta("event-register-submit", { event_title: selectedEvent?.title });
     setSubmitError(null);
     if (!selectedEvent) {
       setSubmitError("Please choose an event to register for.");
@@ -586,6 +590,7 @@ export function EventRegistrationForm({
         device: width < 768 ? "mobile" : width < 1024 ? "tablet" : "desktop",
       });
       if (result.ok) {
+        trackCta("event-register-success", { event_title: selectedEvent?.title });
         setDone(true);
       } else {
         setSubmitError(result.error ?? "Registration failed. Please try again.");
@@ -775,9 +780,22 @@ export function EventRegistrationForm({
             />
 
             {submitError && (
-              <p role="alert" className="event-form__submit-error">
-                {submitError}
-              </p>
+              <>
+                <p role="alert" className="event-form__submit-error">
+                  {submitError}
+                </p>
+                <p className="event-form__rescue">
+                  <a
+                    href={whatsappLink("events", stage, selectedEvent ? `Session: ${selectedEvent.title}` : undefined)}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackCta("event-register-whatsapp", { event_title: selectedEvent?.title })}
+                    className="event-form__rescue-link"
+                  >
+                    {"Or register on WhatsApp and we'll sign you up."}
+                  </a>
+                </p>
+              </>
             )}
 
             <div className="event-form__submit-row">

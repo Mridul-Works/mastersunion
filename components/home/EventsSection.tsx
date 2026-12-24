@@ -15,6 +15,7 @@ import {
 } from "@/components/site/events";
 import { ImagePlaceholder } from "@/components/site/shared";
 import { SectionHeading } from "@/components/home/CampusRadio";
+import { trackCta } from "@/lib/leads";
 
 type SessionEvent = {
   id: string;
@@ -144,7 +145,7 @@ export function EventsSection() {
 
   return (
     <div className="live-sessions__column">
-      <section className="live-sessions">
+      <section id="live-sessions" className="live-sessions">
         <div className="live-sessions__intro">
           <SectionHeading
             eyebrow="Admissions Connect"
@@ -292,13 +293,17 @@ export function EventsSection() {
                   <div className="live-sessions__actions">
                     <button
                       type="button"
-                      onClick={() => setSelected(active)}
+                      onClick={() => {
+                        trackCta("event-register-open", { event_title: active.title });
+                        setSelected(active);
+                      }}
                       className="cta-gradient-pill live-sessions__register"
                     >
                       Register now <ArrowUpRight className="live-sessions__icon" />
                     </button>
                     <Link
                       href="/events"
+                      onClick={() => trackCta("events-view-all")}
                       className="live-sessions__link"
                     >
                       View all sessions <ArrowRight className="live-sessions__icon" />

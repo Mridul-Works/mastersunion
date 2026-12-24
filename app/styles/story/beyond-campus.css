@@ -1,0 +1,135 @@
+/* Homepage story: beyond-campus (chapter 06). Dark chapter, Galano sans with Fraunces accents. */
+
+.beyond__stack {
+  display: grid;
+  gap: clamp(88px, 10vw, 150px);
+}
+
+.beyond__subhead {
+  margin: 0;
+  font-family: var(--story-sans);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--story-white);
+}
+
+/* Immersion: route image on the left, copy and facts on the right. */
+
+.beyond__immersion {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .beyond__immersion {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 80px;
+  }
+}
+
+.beyond__figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border: 1px solid var(--story-line);
+  border-radius: 4px;
+  background: var(--story-raised);
+}
+
+.beyond__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beyond__route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.beyond__route-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 6px rgba(9, 9, 9, 0.6));
+}
+
+.beyond__copy {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+
+.beyond__body {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--story-grey-2);
+}
+
+.beyond__facts {
+  margin-top: 8px;
+}
+
+/* Partners and news keep their own spacing from the blocks above. */
+
+.beyond__partners,
+.beyond__news {
+  display: grid;
+  gap: 40px;
+}
+
+/* The dispatch rail is light-themed (campus-stories__*); these overrides keep its controls
+   and browse link readable on the dark chapter. */
+
+.beyond__dispatch {
+  display: grid;
+  gap: 24px;
+}
+
+.beyond__rail-controls {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.beyond .campus-stories__nav-button {
+  border-color: var(--story-line-strong);
+  background: transparent;
+  color: var(--story-white);
+}
+
+.beyond .campus-stories__nav-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.beyond .campus-stories__nav-icon {
+  color: var(--story-white);
+}
+
+.beyond .campus-stories__browse-link {
+  color: var(--story-white);
+  border-color: var(--story-white);
+}
+
+.beyond .campus-stories__browse-link:hover {
+  color: var(--story-grey-2);
+  border-color: var(--story-grey-2);
+}
+
+.beyond .campus-stories__footer {
+  margin-top: 0;
+}
+
+@media (max-width: 767.98px) {
+  .beyond__figure {
+    aspect-ratio: 4 / 3;
+  }
+}

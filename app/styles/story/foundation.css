@@ -1,0 +1,456 @@
+/*
+ * Homepage story: shared design foundation. Brand values from docs/brand.md
+ * (staging.mastersunion.org): #090909 page, #262626 hairlines, Galano Grotesque with
+ * Fraunces italic accents, pill buttons with the sliding arrow, the signature gradient.
+ * Unlayered and imported after site.css, so these rules win over the legacy sheets.
+ */
+
+@font-face {
+  font-family: "Galano Grotesque";
+  src: url("https://files.mastersunion.link/resources/fonts/GalanoGrotesqueRegular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Galano Grotesque";
+  src: url("https://files.mastersunion.link/resources/fonts/GalanoGrotesqueMedium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Galano Grotesque";
+  src: url("https://files.mastersunion.link/resources/fonts/GalanoGrotesqueSemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --story-black: #090909;
+  --story-raised: #171717;
+  --story-line: #262626;
+  --story-line-strong: #404040;
+  --story-grey: #737373;
+  --story-grey-2: #a3a3a3;
+  --story-body: #d4d4d4;
+  --story-white: #ffffff;
+  --story-cream: #fefcf5;
+  --story-yellow: #fad133;
+  --story-orange: #e38330;
+  --story-blue: #39b6d8;
+  --story-gradient: linear-gradient(90deg, #39b6d8 6.41%, #f7d344 51.47%, #e38330 96.52%);
+  --story-gradient-text: linear-gradient(102deg, #39b6d8 0%, #f7d344 50%, #e38330 100%);
+  --story-sans: "Galano Grotesque", "Inter", system-ui, sans-serif;
+  --story-serif: "Fraunces", Georgia, serif;
+  --story-ease: cubic-bezier(0.7, 0, 0.2, 1);
+  --story-gutter: clamp(16px, 4vw, 56px);
+  --story-max: 1440px;
+}
+
+/* ---------- chapter shell ---------- */
+
+.story-chapter {
+  position: relative;
+  background: var(--story-black);
+  color: var(--story-white);
+  font-family: var(--story-sans);
+  border-top: 1px solid var(--story-line);
+  padding-block: clamp(72px, 9vw, 140px);
+}
+
+.story-chapter__inner {
+  max-width: var(--story-max);
+  margin-inline: auto;
+  padding-inline: var(--story-gutter);
+}
+
+.story-chapter__head {
+  display: grid;
+  gap: 28px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+@media (min-width: 1024px) {
+  .story-chapter__head--split {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 64px;
+  }
+}
+
+.story-chapter__head-main {
+  display: grid;
+  gap: 20px;
+}
+
+.story-chapter__aside {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+@media (min-width: 1024px) {
+  .story-chapter__aside {
+    justify-items: end;
+    text-align: right;
+  }
+}
+
+.story-eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--story-grey-2);
+}
+
+.story-eyebrow__n {
+  font-family: var(--story-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  background: var(--story-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.story-eyebrow__slash {
+  color: var(--story-line-strong);
+  font-style: normal;
+}
+
+.story-chapter__title {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--story-sans);
+  font-weight: 400;
+  font-size: clamp(40px, 6.2vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--story-white);
+  text-wrap: balance;
+}
+
+.story-accent {
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-weight: 350;
+  letter-spacing: -0.01em;
+}
+
+.story-accent--gradient {
+  background: var(--story-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.story-chapter__lede {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--story-grey-2);
+}
+
+/* ---------- facts ---------- */
+
+.story-fact {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.story-fact__value {
+  font-family: var(--story-sans);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--story-white);
+}
+
+.story-fact--sm .story-fact__value {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.story-fact--md .story-fact__value {
+  font-size: clamp(36px, 3.6vw, 56px);
+}
+.story-fact--lg .story-fact__value {
+  font-size: clamp(56px, 7vw, 112px);
+}
+
+.story-fact__label {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--story-grey-2);
+  max-width: 26ch;
+}
+
+.story-fact__source {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--story-grey);
+}
+
+.story-fact__source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-fact__source a:hover {
+  color: var(--story-white);
+}
+
+/* A row of facts separated by hairlines. */
+.story-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-top: 1px solid var(--story-line);
+}
+
+.story-facts > .story-fact {
+  padding: 24px 24px 24px 0;
+}
+
+.story-facts > .story-fact + .story-fact {
+  padding-left: 24px;
+  border-left: 1px solid var(--story-line);
+}
+
+@media (max-width: 767.98px) {
+  .story-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .story-facts > .story-fact {
+    padding: 20px 12px 20px 0;
+  }
+  .story-facts > .story-fact + .story-fact {
+    padding-left: 12px;
+  }
+  .story-facts > .story-fact:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---------- tags ---------- */
+
+.story-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 16px 6px;
+  border: 1px solid var(--story-line-strong);
+  border-radius: 60px;
+  background: var(--story-black);
+  font-family: var(--story-serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--story-white);
+}
+
+/* ---------- pill buttons ---------- */
+
+.story-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: 54px;
+  font-family: var(--story-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.story-btn--sm {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.story-btn--primary {
+  background: var(--story-white);
+  color: var(--story-black);
+  border-color: #d4d4d4;
+}
+.story-btn--primary:hover {
+  background: var(--story-cream);
+}
+
+.story-btn--outline {
+  background: transparent;
+  color: var(--story-white);
+  border-color: var(--story-line-strong);
+}
+.story-btn--outline:hover {
+  border-color: var(--story-white);
+}
+
+.story-btn--gradient {
+  color: var(--story-white);
+  background:
+    linear-gradient(var(--story-black) 0 0) padding-box,
+    linear-gradient(119deg, #39b6d8 -2.47%, #f7d344 47.29%, #e38330 112.78%) border-box;
+}
+.story-btn--gradient:hover {
+  background:
+    linear-gradient(var(--story-raised) 0 0) padding-box,
+    linear-gradient(119deg, #39b6d8 -2.47%, #f7d344 47.29%, #e38330 112.78%) border-box;
+}
+
+.story-btn--link {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--story-white);
+}
+
+.story-btn:focus-visible {
+  outline: 2px solid var(--story-yellow);
+  outline-offset: 3px;
+}
+
+.story-btn__arrow {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  flex: none;
+}
+
+.story-btn--sm .story-btn__arrow {
+  width: 18px;
+  height: 18px;
+}
+
+.story-btn__arrow > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s ease;
+}
+
+.story-btn__arrow-clone {
+  transform: translate(-100%, 100%);
+}
+
+.story-btn:hover .story-btn__arrow-main {
+  transform: translate(100%, -100%);
+}
+.story-btn:hover .story-btn__arrow-clone {
+  transform: translate(0, 0);
+}
+
+/* ---------- utilities ---------- */
+
+.story-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-btn__arrow > svg {
+    transition: none;
+  }
+}
+
+/* ---------- end-of-chapter CTA (ChapterCta.tsx) ---------- */
+
+.story-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 32px;
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--story-raised) 0 0) padding-box,
+    linear-gradient(119deg, rgb(57 182 216 / 0.55), rgb(247 211 68 / 0.55), rgb(227 131 48 / 0.55)) border-box;
+}
+
+@media (min-width: 1024px) {
+  .story-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.story-cta__line {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--story-white);
+}
+
+.story-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.story-cta__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  font-size: 14px;
+  color: var(--story-grey-2);
+  text-decoration: underline;
+  text-decoration-color: var(--story-line-strong);
+  text-underline-offset: 4px;
+}
+
+.story-cta__whatsapp:hover {
+  color: var(--story-white);
+  text-decoration-color: #25d366;
+}
+
+.story-cta__whatsapp-icon {
+  width: 16px;
+  height: 16px;
+  color: #25d366;
+}
+
+@media (max-width: 767.98px) {
+  .story-cta__actions > .story-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Small phones: a long persona label ("Family business programmes") must wrap inside its
+   card instead of pushing the pill out of it. */
+@media (max-width: 767.98px) {
+  .story-btn {
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+}

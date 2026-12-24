@@ -274,6 +274,10 @@
     @apply mt-2 text-sm text-muted-foreground;
   }
 
+  .student-chat__empty-cta {
+    @apply mt-4 inline-flex items-center justify-center rounded-full border border-primary px-4 py-2 text-xs font-medium text-primary no-underline hover:bg-primary hover:text-primary-foreground;
+  }
+
   .student-chat__start-list {
     @apply space-y-2;
   }

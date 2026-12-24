@@ -1,31 +1,27 @@
 "use client";
 
+import { trackCta } from "@/lib/leads";
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowDown, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SectionNav } from "@/components/site/SectionNav";
 import { UnionTopBar } from "@/components/site/UnionTopBar";
-import { TenThingsDeck } from "@/components/home/TenThingsDeck";
-import { HomeSections } from "@/components/home/HomeSections";
 import { ProspectusFab } from "@/components/home/ProspectusFab";
+import { StoryChapters } from "@/components/home/story/StoryChapters";
+import { StagePicker } from "@/components/home/story/StagePicker";
+import { HeroCta } from "@/components/home/story/HeroCta";
+import { prospectusPdfUrl } from "@/components/home/story/YourTurn";
+import { primaryCta, storyChapters } from "@/data/home/story";
 
 const muLogoDarkImg = "/__l5e/assets-v1/06a0b1e4-f51c-47f5-a699-b9acc4792bcb/mu-logo-dark.png";
 const campusFilmMp4 = "/__l5e/assets-v1/2e7eb638-b8f8-479d-bb0b-26f34d67eccc/campus-mobile.mp4";
 const campusFilmWebm = "/__l5e/assets-v1/9f6f2485-9a32-4451-a244-e9f45c3f12e7/campus.webm";
 const heroBuildingImg = "/assets/hero-building-light-Kw_lNmpq.webp";
-const prospectusPdfUrl = "/__l5e/assets-v1/7252263f-1f0c-4e41-845e-16e21e1e6dce/mu-prospectus-2026-final.pdf";
 
-const navItems = [
+const navItems: { id: string; label: string; href?: string }[] = [
   { label: "About", id: "about", href: "/about-us" },
-  { label: "News", id: "news" },
-  { label: "Programmes", id: "programs" },
-  { label: "Faculty", id: "faculty" },
-  { label: "Careers", id: "career" },
-  { label: "Ventures", id: "entrepreneurship" },
-  { label: "Partners", id: "partnerships" },
-  { label: "Campus Radio", id: "pedagogy" },
-  { label: "Student Life", id: "student-life" },
+  ...storyChapters.map((chapter) => ({ id: chapter.id, label: chapter.navLabel })),
 ];
 
 export function HomePage() {
@@ -36,6 +32,18 @@ export function HomePage() {
   const [prospectusOpen, setProspectusOpen] = useState(false);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const heroSentinelRef = useRef<HTMLDivElement | null>(null);
+  // The floating prospectus button steps aside while chapter 07 (your-turn) is on screen.
+  const [yourTurnInView, setYourTurnInView] = useState(false);
+
+  useEffect(() => {
+    const target = document.getElementById("your-turn");
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => setYourTurnInView(entry.isIntersecting), {
+      threshold: 0.15,
+    });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const sentinel = heroSentinelRef.current;
@@ -60,9 +68,10 @@ export function HomePage() {
       <div className={`landing-nav ${heroVideoOn ? "landing-nav--hidden" : "landing-nav--visible"}`}>
         <SectionNav
           items={navItems.map((item) => ({ id: item.id, label: item.label, href: item.href }))}
-          applyHref="/applications_center"
+          applyHref={primaryCta.href}
+          applyLabel={primaryCta.label}
           darkTheme
-          showApply={false}
+          showApply
           showOnMobile
           siteMenu
         />
@@ -127,8 +136,11 @@ export function HomePage() {
                     <span className="home-hero-title-end landing-hero__title-end">Doing.</span>
                   </h1>
                   <p className="home-hero-subline landing-hero__subline">
-                    You will have built a business, run a 5Cr fund and intern with top startups of the country before
-                    you graduate
+                    You will have built a business, run a ₹5 Cr fund and interned with top startups before you graduate.
+                  </p>
+                  <p className="landing-hero__open-loop">
+                    And if your startup fails? Keep scrolling.
+                    <ArrowDown className="landing-hero__open-loop-arrow" aria-hidden />
                   </p>
                   <Button
                     variant="ghost"
@@ -203,6 +215,8 @@ export function HomePage() {
                       The film couldn’t load. Please try again.
                     </p>
                   )}
+                  <StagePicker />
+                  <HeroCta />
                 </div>
               </div>
               <div className="home-hero-footer landing-hero__footer">
@@ -239,14 +253,15 @@ export function HomePage() {
           )}
         </section>
         <div ref={heroSentinelRef} className="landing__sheet">
-          <TenThingsDeck />
-          <HomeSections />
+          <StoryChapters />
         </div>
       </div>
       {!heroVideoOn && !prospectusOpen && (
         <ProspectusFab
+          suppressed={yourTurnInView}
           onOpen={() => {
             // TODO(port): ProspectusFlipbook reader not ported; opens the PDF in a new tab instead.
+            trackCta("prospectus-fab");
             window.open(prospectusPdfUrl, "_blank", "noopener");
             setProspectusOpen(false);
           }}
