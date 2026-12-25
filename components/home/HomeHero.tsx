@@ -21,6 +21,9 @@ export default function HomeHero() {
     <div className="home-hero-boundary" data-header-tone="dark">
       <section id="hero" className="home-hero">
         <div className="home-hero__media">
+          {/* The photo's sky is cut away in CSS (clip-path on the image) and this
+              brand gradient shows in its place. */}
+          <div className="home-hero__sky" />
           {/* Art-directed photo: the phone layout (<=768px) gets its own portrait crop. */}
           <picture className="home-hero__picture">
             <source media="(max-width: 768px)" srcSet={HERO_MOBILE} width={780} height={1440} />
@@ -33,6 +36,7 @@ export default function HomeHero() {
               alt=""
             />
           </picture>
+          <div className="home-hero__shade" />
         </div>
         <div className="home-hero__container">
           <div className="home-hero__overlay">

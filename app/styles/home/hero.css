@@ -5,6 +5,21 @@
 /* ─── Hero ─── */
 
 .home-hero {
+  /* Height of the photo area; the phone layout below changes it. */
+  --hero-h: 100vh;
+  /* Masters' Union brand gradient (Design System 2026, Brand/Primarily):
+     Ocean, Growth, Energy, Spark. */
+  --hero-ocean: #6fc6de;
+  --hero-growth: #b1c97d;
+  --hero-energy: #edc651;
+  --hero-spark: #de7935;
+  /* Width the photo is drawn at (same sum as .home-hero__image, in vw so it can
+     be used in a gradient position), and from it the point behind the middle of
+     the building, where the radial gradient is centred: 64% across and 40% down
+     the photo, which is centred on the hero's bottom edge. */
+  --hero-img-w: max(100vw, calc(var(--hero-h) * 2880 / 1240));
+  --hero-glow-x: calc(50% + 0.14 * var(--hero-img-w));
+  --hero-glow-y: calc(100% - 0.6 * var(--hero-img-w) * 1240 / 2880);
   position: relative;
   z-index: 9;
   height: 100vh;
@@ -19,14 +34,54 @@
   line-height: 0;
 }
 
+/* The brand gradient that replaces the photo's sky: radial, with the building
+   at its centre. Warm (Spark, Energy) behind the building, like light rising
+   from it, through Growth to Ocean in the far corners. */
+.home-hero__sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle farthest-corner at var(--hero-glow-x) var(--hero-glow-y),
+    var(--hero-spark) 0%,
+    var(--hero-energy) 30%,
+    var(--hero-growth) 62%,
+    var(--hero-ocean) 100%
+  );
+}
+
 .home-hero__picture {
   display: contents;
 }
 
+/* The building, cut out of its photo. The image keeps its own proportions
+   (never object-fit, which would crop it by a different amount on every
+   screen), so the clip shape below always lines up with the building's edges.
+   It is as tall as the hero, or as wide as the hero on very wide screens, and
+   sits centred on the bottom edge.
+   Clip points, in % of the 2880x1240 photo, trace the building: bottom left,
+   top of the left wall, the roof's near corner, where the roof leaves the
+   photo on the right, bottom right. They sit a few pixels inside the real
+   edges so no sliver of the old sky shows. */
 .home-hero__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100%, calc(var(--hero-h) * 2880 / 1240));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2880 / 1240;
+  translate: -50% 0;
+  clip-path: polygon(27.6% 100%, 28.22% 39.5%, 73.21% 13.07%, 100% 65.83%, 100% 100%);
+}
+
+/* Darkens the foot for the headline and the top for the header's white text. */
+.home-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(9 9 9 / 0.8) 0%, rgb(9 9 9 / 0.4) 28%, rgb(9 9 9 / 0) 56%),
+    linear-gradient(to bottom, rgb(9 9 9 / 0.4) 0%, rgb(9 9 9 / 0) 26%);
+  pointer-events: none;
 }
 
 .home-hero__container {
@@ -107,11 +162,35 @@
   .home-hero__container {
     padding: 0 16px;
   }
+
+  /* Same breakpoint as the <source> in HomeHero.tsx: the portrait photo
+     (780x1440) loads here, so it needs its own proportions and clip shape.
+     It hangs from the top edge. Clip points: left edge at the roof line, the
+     roof's near corner, where the roof leaves the photo on the right, then the
+     two bottom corners (the trees at the foot stay in). */
+  .home-hero__image {
+    top: 0;
+    bottom: auto;
+    width: max(100%, calc(var(--hero-h) * 780 / 1440));
+    aspect-ratio: 780 / 1440;
+    clip-path: polygon(0% 35.9%, 63.72% 27.08%, 100% 42.92%, 100% 100%, 0% 100%);
+  }
+
+  /* The portrait photo hangs from the top edge, so the point behind the middle
+     of the building is measured from there: 55% across and 45% down the photo. */
+  .home-hero {
+    --hero-img-w: max(100vw, calc(var(--hero-h) * 780 / 1440));
+    --hero-glow-x: calc(50% + 0.05 * var(--hero-img-w));
+    --hero-glow-y: calc(0.45 * var(--hero-img-w) * 1440 / 780);
+  }
 }
 
 @media (max-width: 767px) {
   /* The source page zooms html to 85% and the hero to 95% on phones. */
   .home-hero {
+    --hero-h: calc(100vh / 0.81);
+    /* vw is not scaled by the zoom below, so divide it the same way */
+    --hero-img-w: max(calc(100vw / 0.81), calc(var(--hero-h) * 780 / 1440));
     zoom: 0.81;
     height: auto;
     min-height: calc(100vh / 0.81);
@@ -120,10 +199,6 @@
 
   .home-hero__media {
     height: calc(100vh / 0.81);
-  }
-
-  .home-hero__image {
-    object-position: top;
   }
 
   .home-hero__overlay {
