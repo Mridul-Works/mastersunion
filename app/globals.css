@@ -22,6 +22,22 @@
 }
 
 @font-face {
+  font-family: "Galano Grotesque SemiBold";
+  src: url("/assets/fonts/galano-grotesque-semibold.v1.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Galano Grotesque Bold";
+  src: url("/assets/fonts/galano-grotesque-bold.v1.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Fraunces";
   src: url("/assets/fonts/fraunces-latin-normal.v38.woff2") format("woff2");
   font-weight: 100 900;
@@ -47,6 +63,8 @@
   --mu-black5: #262626;
   --font-galano: "Galano Grotesque", Arial, Helvetica, sans-serif;
   --font-galano-medium: "Galano Grotesque Medium", "Galano Grotesque", Arial, Helvetica, sans-serif;
+  --font-galano-semibold: "Galano Grotesque SemiBold", "Galano Grotesque", Arial, Helvetica, sans-serif;
+  --font-galano-bold: "Galano Grotesque Bold", "Galano Grotesque", Arial, Helvetica, sans-serif;
   --font-fraunces: "Fraunces", Georgia, serif;
 }
 

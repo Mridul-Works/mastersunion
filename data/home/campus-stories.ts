@@ -59,3 +59,12 @@ export const CAMPUS_STORIES: CampusStory[] = [
     href: `${MU}/campus-stories/hrox-delhi-mumbai`,
   },
 ];
+
+// The two stat chips beside the section heading. Both figures come from the
+// stories above (the PGP TBM placement story and the student ventures story).
+export type CampusHighlight = { value: string; label: [string, string]; tone: "ocean" | "spark" };
+
+export const CAMPUS_HIGHLIGHTS: CampusHighlight[] = [
+  { value: "₹33.24 L", label: ["Average CTC", "PGP TBM 2026"], tone: "ocean" },
+  { value: "₹100 Cr+", label: ["Capital raised by", "student ventures"], tone: "spark" },
+];

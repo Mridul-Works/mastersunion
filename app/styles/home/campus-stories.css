@@ -1,115 +1,134 @@
-/* "The Dispatch" campus stories (components/home/CampusStories*.tsx).
-   Values are the live mastersunion.org #news Tailwind classes, written out,
-   plus the live sheet's rules that reach this section from outside it.
-   The live site sets html { font-size: 15px }, so every rem-based utility
-   (spacing, text-xs, the title clamps) is written here in px at 15px a rem;
-   this keeps the section exact without changing the root size for the page. */
+/* "The Dispatch" campus stories (components/home/CampusStories.tsx and
+   CampusStoriesRail.tsx). The header, sheet, details strip and colour bar follow
+   the Masters' Union admissions graphics: soft grey sheet with faint waves, bold
+   headline over an italic serif line, coloured stat chips, white details strip,
+   ocean / energy / spark bar. The cards are the sideways rail from
+   mastersunion.org #news. */
 
 .campus-stories {
-  --stories-ink: #000;
-  --ink: oklch(16% 0.01 80);
-  --film-cyan: oklch(75% 0.15 215);
-  --film-yellow: oklch(88% 0.18 95);
-  --film-orange: oklch(65% 0.22 45);
+  --stories-ink: #0b0d10;
+  --stories-soft: #4a4f55;
+  --stories-sheet-top: #f5f6f8;
+  --stories-sheet-foot: #e8eaed;
+  --stories-ocean: #6fc6de;
+  --stories-energy: #edc651;
+  --stories-spark: #de7935;
+  --stories-gutter: 20px;
+  /* pastel wash on a hovered card, from the live site */
   --pastel-start: oklch(99% 0.014 220 / 0.6);
   --pastel-mid: oklch(98.5% 0.02 210 / 0.6);
   --pastel-end: oklch(97% 0.05 65 / 0.6);
-  background: #fff;
+  scroll-margin-top: 80px;
   color: var(--stories-ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  /* live body */
+  font-family: var(--font-galano);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-.campus-stories :is(button, a) {
-  touch-action: manipulation;
-}
+/* ─── Sheet: grey paper with faint ribbons ─── */
 
-/* Thin film-colour rule across the top of the section */
-.home-section-rule {
+.campus-stories__sheet {
   position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--stories-sheet-top), var(--stories-sheet-foot));
 }
 
-.home-section-rule::before {
-  content: "";
+.campus-stories__waves {
   position: absolute;
-  top: 0;
-  left: 6%;
-  right: 6%;
-  z-index: 1;
-  height: 0.5px;
-  background: linear-gradient(to right, transparent, var(--film-cyan) 12%, var(--film-yellow) 50%, var(--film-orange) 88%, transparent);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 110;
+  stroke-linecap: round;
+  opacity: 0.55;
   pointer-events: none;
 }
 
-/* mx-auto max-w-[1440px] px-5 md:px-10; live ".home-page .home-section-rule > .mx-auto"
-   sets padding-block 5rem (4.5rem at <=767px) over py-7 / sm:py-9 / md:py-16. */
 .campus-stories__inner {
+  position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 75px 18.75px;
+  padding: 64px var(--stories-gutter) 56px;
 }
 
-/* ─── Header ─── */
-
-.campus-stories__header {
-  display: flex;
-  flex-direction: column;
-  gap: 11.25px;
-  margin-bottom: 18.75px;
-}
+/* ─── Headline and chips ─── */
 
 .campus-stories__eyebrow {
-  margin-bottom: 7.5px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  margin-bottom: 14px;
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgb(0 0 0 / 0.5);
+  color: var(--stories-soft);
 }
 
 .campus-stories__title {
-  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
-  font-size: clamp(23.25px, 7vw, 48.75px);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  color: #000;
+  font: 700 clamp(30px, 8.4vw, 68px) / 1.08 var(--font-galano-bold);
+  letter-spacing: -0.015em;
 }
 
+/* Second line: italic serif, a touch larger, as on the graphics. */
 .campus-stories__title-accent {
+  display: block;
   font-family: var(--font-fraunces);
+  font-size: 1.12em;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-.campus-stories__aside {
+.campus-stories__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.campus-stories__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 10px 14px;
+  border-radius: 8px;
+}
+
+.campus-stories__chip--ocean {
+  background: color-mix(in srgb, var(--stories-ocean) 82%, #fff);
+}
+
+.campus-stories__chip--spark {
+  background: color-mix(in srgb, var(--stories-spark) 62%, #ffd9a8);
+}
+
+.campus-stories__chip-value {
+  font: 600 clamp(24px, 5vw, 34px) / 1 var(--font-fraunces);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.campus-stories__chip-label {
+  font: 500 12px/1.25 var(--font-galano-medium);
+}
+
+/* ─── Headline row: header block and the prev / next buttons ─── */
+
+.campus-stories__top {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 15px;
-}
-
-.campus-stories__intro {
-  max-width: 28ch;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.375;
-  color: rgb(0 0 0 / 0.6);
+  gap: 24px;
 }
 
 .campus-stories__nav {
   display: flex;
-  gap: 7.5px;
+  flex-shrink: 0;
+  gap: 8px;
 }
 
-/* Prev/next arrows. The markup is a square outline button, but the live sheet
-   restyles every button whose aria-label starts with "Previous"/"Next" into a
-   dark circle with a CSS chevron (".home-page :is(button[aria-label^=Previous],
-   button[aria-label^=Next])"). That also covers the mobile deck's own
-   "Previous card"/"Next card" buttons. On the home page the hover rule loses to
-   the .home-page rule, so the circle does not change on hover. */
+/* Dark round arrows with a CSS chevron, as on mastersunion.org, which restyles
+   every button whose aria-label starts with "Previous" or "Next" this way.
+   That also covers the phone deck's own "Previous card" / "Next card" buttons. */
 .campus-stories :is(button[aria-label^="Previous"], button[aria-label^="Next"]) {
   position: relative;
   isolation: isolate;
@@ -117,9 +136,9 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 41.25px;
-  min-width: 41.25px;
-  height: 41.25px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid oklch(20% 0 0 / 0.18);
   border-radius: 9999px;
@@ -141,8 +160,8 @@
   top: 50%;
   left: 50%;
   z-index: 1;
-  width: 9.3px;
-  height: 9.3px;
+  width: 10px;
+  height: 10px;
   border-right: 2.25px solid;
   border-bottom: 2.25px solid;
   border-radius: 1px;
@@ -171,21 +190,23 @@
   pointer-events: none;
 }
 
-/* ─── Rail ─── */
+/* ─── Cards: the earlier sideways rail (as on mastersunion.org #news) ─── */
 
 .campus-stories__rail-wrap {
   position: relative;
+  margin-top: 36px;
 }
 
 .campus-stories__rail {
   display: flex;
-  gap: 15px;
-  margin: 0 -18.75px;
-  padding: 0 18.75px;
+  gap: 16px;
+  margin: 0 calc(-1 * var(--stories-gutter));
+  padding: 0 var(--stories-gutter);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -ms-overflow-style: none;
   scrollbar-width: none;
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 .campus-stories__rail::-webkit-scrollbar {
@@ -196,24 +217,19 @@
   flex-shrink: 0;
   width: 86vw;
   max-width: 430px;
-  padding: 18.75px;
+  padding: 20px;
   scroll-snap-align: start;
   transition: color 0.3s, background 0.3s, transform 0.3s, box-shadow 0.3s;
-}
-
-.campus-stories__card:hover {
-  background: linear-gradient(135deg, var(--pastel-start) 0%, var(--pastel-mid) 40%, var(--pastel-end) 100%);
-  color: var(--ink);
 }
 
 .campus-stories__meta {
   display: flex;
   align-items: center;
-  gap: 7.5px;
+  gap: 8px;
 }
 
 .campus-stories__tag {
-  padding: 3.75px 7.5px;
+  padding: 4px 8px;
   background: #000;
   color: #fff;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -233,7 +249,7 @@
 
 .campus-stories__media {
   position: relative;
-  margin-top: 11.25px;
+  margin-top: 12px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: rgb(0 0 0 / 0.05);
@@ -246,9 +262,8 @@
 }
 
 .campus-stories__card-title {
-  margin-top: 15px;
-  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
-  font-size: 15px;
+  margin-top: 16px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.025em;
@@ -257,7 +272,7 @@
 
 .campus-stories__summary {
   max-width: 52ch;
-  margin-top: 11.25px;
+  margin-top: 12px;
   font-size: 12px;
   line-height: 1.625;
   color: rgb(0 0 0 / 0.6);
@@ -266,8 +281,8 @@
 .campus-stories__link {
   display: inline-flex;
   align-items: center;
-  gap: 7.5px;
-  margin-top: 15px;
+  gap: 8px;
+  margin-top: 16px;
   color: #000;
   font-size: 11px;
   font-weight: 600;
@@ -279,49 +294,18 @@
   transition: color 0.15s, text-decoration-color 0.15s;
 }
 
-.campus-stories__link:hover {
-  text-decoration-color: #000;
+.campus-stories__link:focus-visible {
+  outline: 2px solid var(--stories-ink);
+  outline-offset: 3px;
 }
 
 .campus-stories__link-icon {
-  width: 11.25px;
-  height: 11.25px;
+  width: 12px;
+  height: 12px;
   transition: transform 0.15s;
 }
 
-.campus-stories__card:hover .campus-stories__link-icon {
-  transform: translate(1.875px, -1.875px);
-}
-
-/* ─── Footer link ─── */
-
-.campus-stories__footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 18.75px;
-}
-
-.campus-stories__browse {
-  padding-bottom: 3.75px;
-  border-bottom: 2px solid #000;
-  color: #000;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 11.25px;
-  line-height: 1.333;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  transition: border-color 0.15s, color 0.15s;
-}
-
-.campus-stories__browse:hover {
-  border-color: rgb(0 0 0 / 0.5);
-  color: rgb(0 0 0 / 0.6);
-}
-
-/* ─── Breakpoints (Tailwind sm 640, md 768) ─── */
-
-/* Live bumps every 7px to 9.5px text to 10.5px on phones. */
+/* The live site bumps its smallest text to 10.5px on phones. */
 @media (max-width: 639px) {
   .campus-stories__tag,
   .campus-stories__date {
@@ -329,43 +313,134 @@
   }
 }
 
-@media (max-width: 767px) {
-  .campus-stories__inner {
-    padding-block: 67.5px;
+/* ─── Details strip and colour bar ─── */
+
+.campus-stories__strip {
+  background: #fff;
+}
+
+.campus-stories__strip-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px var(--stories-gutter);
+}
+
+.campus-stories__strip-title {
+  font: 600 clamp(16px, 4.2vw, 22px) / 1.25 var(--font-galano-semibold);
+}
+
+.campus-stories__facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--stories-soft);
+}
+
+.campus-stories__fact {
+  display: flex;
+  gap: 6px;
+  padding-right: 16px;
+  margin-right: 16px;
+  border-right: 1px solid #c9cdd2;
+}
+
+.campus-stories__fact:last-child {
+  padding-right: 0;
+  margin-right: 0;
+  border-right: 0;
+}
+
+.campus-stories__fact dd {
+  font-family: var(--font-galano-semibold);
+  font-weight: 600;
+  color: var(--stories-ink);
+}
+
+.campus-stories__browse {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid var(--stories-ink);
+  border-radius: 54px;
+  background: var(--stories-ink);
+  color: #fff;
+  font: 500 16px/1.5 var(--font-galano-medium);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.campus-stories__browse svg {
+  transition: transform 0.25s ease;
+}
+
+.campus-stories__browse:focus-visible {
+  outline: 2px solid var(--stories-ink);
+  outline-offset: 3px;
+}
+
+/* Three equal blocks: ocean, energy, spark. */
+.campus-stories__bar {
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--stories-ocean) 0 33.333%,
+    var(--stories-energy) 33.333% 66.666%,
+    var(--stories-spark) 66.666% 100%
+  );
+}
+
+
+/* ─── Hover (pointer devices) ─── */
+
+@media (hover: hover) {
+  /* Pastel wash on the card, as on the live site. */
+  .campus-stories__card:hover {
+    background: linear-gradient(135deg, var(--pastel-start) 0%, var(--pastel-mid) 40%, var(--pastel-end) 100%);
+  }
+
+  .campus-stories__link:hover {
+    text-decoration-color: #000;
+  }
+
+  .campus-stories__card:hover .campus-stories__link-icon {
+    transform: translate(2px, -2px);
+  }
+
+  .campus-stories__browse:hover {
+    background: transparent;
+    color: var(--stories-ink);
+  }
+
+  .campus-stories__browse:hover svg {
+    transform: translateX(4px);
   }
 }
 
+/* ─── Larger screens ─── */
+
 @media (min-width: 640px) {
-  .campus-stories__header {
-    gap: 15px;
-    margin-bottom: 30px;
+  .campus-stories {
+    --stories-gutter: 32px;
   }
 
-  .campus-stories__title {
-    font-size: clamp(26.25px, 4vw, 48.75px);
+  .campus-stories__inner {
+    padding-block: 80px 64px;
   }
 
-  .campus-stories__footer {
-    margin-top: 26.25px;
+  .campus-stories__rail-wrap {
+    margin-top: 44px;
   }
 }
 
 @media (min-width: 768px) {
-  .campus-stories__inner {
-    padding-inline: 37.5px;
-  }
-
-  .campus-stories__header {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .campus-stories__aside {
-    flex-direction: column;
-    align-items: flex-end;
-  }
-
+  /* Two cards in view; the rail stays inside the page gutters. */
   .campus-stories__rail {
     margin: 0;
     padding: 0;
@@ -377,9 +452,44 @@
   }
 }
 
+@media (min-width: 900px) {
+  .campus-stories__strip-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding-block: 28px;
+  }
+
+  .campus-stories__browse {
+    align-self: center;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .campus-stories {
+    --stories-gutter: 48px;
+  }
+
+  .campus-stories__inner {
+    padding-block: 104px 80px;
+  }
+
+  .campus-stories__title {
+    font-size: clamp(52px, 5vw, 72px);
+  }
+
+  .campus-stories__rail-wrap {
+    margin-top: 56px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .campus-stories__card,
-  .campus-stories__link-icon {
+  .campus-stories__link-icon,
+  .campus-stories__browse,
+  .campus-stories__browse svg {
     transition: none;
   }
 }
