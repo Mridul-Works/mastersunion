@@ -1,0 +1,385 @@
+/* "The Dispatch" campus stories (components/home/CampusStories*.tsx).
+   Values are the live mastersunion.org #news Tailwind classes, written out,
+   plus the live sheet's rules that reach this section from outside it.
+   The live site sets html { font-size: 15px }, so every rem-based utility
+   (spacing, text-xs, the title clamps) is written here in px at 15px a rem;
+   this keeps the section exact without changing the root size for the page. */
+
+.campus-stories {
+  --stories-ink: #000;
+  --ink: oklch(16% 0.01 80);
+  --film-cyan: oklch(75% 0.15 215);
+  --film-yellow: oklch(88% 0.18 95);
+  --film-orange: oklch(65% 0.22 45);
+  --pastel-start: oklch(99% 0.014 220 / 0.6);
+  --pastel-mid: oklch(98.5% 0.02 210 / 0.6);
+  --pastel-end: oklch(97% 0.05 65 / 0.6);
+  background: #fff;
+  color: var(--stories-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  /* live body */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.campus-stories :is(button, a) {
+  touch-action: manipulation;
+}
+
+/* Thin film-colour rule across the top of the section */
+.home-section-rule {
+  position: relative;
+}
+
+.home-section-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  z-index: 1;
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, var(--film-cyan) 12%, var(--film-yellow) 50%, var(--film-orange) 88%, transparent);
+  pointer-events: none;
+}
+
+/* mx-auto max-w-[1440px] px-5 md:px-10; live ".home-page .home-section-rule > .mx-auto"
+   sets padding-block 5rem (4.5rem at <=767px) over py-7 / sm:py-9 / md:py-16. */
+.campus-stories__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 75px 18.75px;
+}
+
+/* ─── Header ─── */
+
+.campus-stories__header {
+  display: flex;
+  flex-direction: column;
+  gap: 11.25px;
+  margin-bottom: 18.75px;
+}
+
+.campus-stories__eyebrow {
+  margin-bottom: 7.5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(0 0 0 / 0.5);
+}
+
+.campus-stories__title {
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(23.25px, 7vw, 48.75px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #000;
+}
+
+.campus-stories__title-accent {
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.campus-stories__aside {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.campus-stories__intro {
+  max-width: 28ch;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.375;
+  color: rgb(0 0 0 / 0.6);
+}
+
+.campus-stories__nav {
+  display: flex;
+  gap: 7.5px;
+}
+
+/* Prev/next arrows. The markup is a square outline button, but the live sheet
+   restyles every button whose aria-label starts with "Previous"/"Next" into a
+   dark circle with a CSS chevron (".home-page :is(button[aria-label^=Previous],
+   button[aria-label^=Next])"). That also covers the mobile deck's own
+   "Previous card"/"Next card" buttons. On the home page the hover rule loses to
+   the .home-page rule, so the circle does not change on hover. */
+.campus-stories :is(button[aria-label^="Previous"], button[aria-label^="Next"]) {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 41.25px;
+  min-width: 41.25px;
+  height: 41.25px;
+  padding: 0;
+  border: 1px solid oklch(20% 0 0 / 0.18);
+  border-radius: 9999px;
+  background: oklch(12% 0 0);
+  color: oklch(99% 0 0);
+  box-shadow: 0 4px 14px oklch(0% 0 0 / 0.12);
+  opacity: 1;
+  cursor: pointer;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.campus-stories :is(button[aria-label^="Previous"], button[aria-label^="Next"]) > * {
+  opacity: 0;
+}
+
+.campus-stories :is(button[aria-label^="Previous"], button[aria-label^="Next"])::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 9.3px;
+  height: 9.3px;
+  border-right: 2.25px solid;
+  border-bottom: 2.25px solid;
+  border-radius: 1px;
+}
+
+.campus-stories button[aria-label^="Previous"]::after {
+  transform: translate(-36%, -50%) rotate(135deg);
+}
+
+.campus-stories button[aria-label^="Next"]::after {
+  transform: translate(-64%, -50%) rotate(-45deg);
+}
+
+.campus-stories :is(button[aria-label^="Previous"], button[aria-label^="Next"]):focus-visible {
+  outline: 2px solid var(--stories-ink);
+  outline-offset: 2px;
+}
+
+.campus-stories :is(button[aria-label^="Previous"], button[aria-label^="Next"]):disabled {
+  background: oklch(24% 0 0);
+  color: oklch(50% 0 0);
+  opacity: 1;
+  outline: 1px solid oklch(52% 0.005 285 / 0.45);
+  outline-offset: -1px;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ─── Rail ─── */
+
+.campus-stories__rail-wrap {
+  position: relative;
+}
+
+.campus-stories__rail {
+  display: flex;
+  gap: 15px;
+  margin: 0 -18.75px;
+  padding: 0 18.75px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.campus-stories__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.campus-stories__card {
+  flex-shrink: 0;
+  width: 86vw;
+  max-width: 430px;
+  padding: 18.75px;
+  scroll-snap-align: start;
+  transition: color 0.3s, background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.campus-stories__card:hover {
+  background: linear-gradient(135deg, var(--pastel-start) 0%, var(--pastel-mid) 40%, var(--pastel-end) 100%);
+  color: var(--ink);
+}
+
+.campus-stories__meta {
+  display: flex;
+  align-items: center;
+  gap: 7.5px;
+}
+
+.campus-stories__tag {
+  padding: 3.75px 7.5px;
+  background: #000;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.campus-stories__date {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(0 0 0 / 0.5);
+}
+
+.campus-stories__media {
+  position: relative;
+  margin-top: 11.25px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.05);
+}
+
+.campus-stories__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campus-stories__card-title {
+  margin-top: 15px;
+  font-family: "Inter", var(--font-inter), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #000;
+}
+
+.campus-stories__summary {
+  max-width: 52ch;
+  margin-top: 11.25px;
+  font-size: 12px;
+  line-height: 1.625;
+  color: rgb(0 0 0 / 0.6);
+}
+
+.campus-stories__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7.5px;
+  margin-top: 15px;
+  color: #000;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.2);
+  text-underline-offset: 4px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.campus-stories__link:hover {
+  text-decoration-color: #000;
+}
+
+.campus-stories__link-icon {
+  width: 11.25px;
+  height: 11.25px;
+  transition: transform 0.15s;
+}
+
+.campus-stories__card:hover .campus-stories__link-icon {
+  transform: translate(1.875px, -1.875px);
+}
+
+/* ─── Footer link ─── */
+
+.campus-stories__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 18.75px;
+}
+
+.campus-stories__browse {
+  padding-bottom: 3.75px;
+  border-bottom: 2px solid #000;
+  color: #000;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11.25px;
+  line-height: 1.333;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.campus-stories__browse:hover {
+  border-color: rgb(0 0 0 / 0.5);
+  color: rgb(0 0 0 / 0.6);
+}
+
+/* ─── Breakpoints (Tailwind sm 640, md 768) ─── */
+
+/* Live bumps every 7px to 9.5px text to 10.5px on phones. */
+@media (max-width: 639px) {
+  .campus-stories__tag,
+  .campus-stories__date {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 767px) {
+  .campus-stories__inner {
+    padding-block: 67.5px;
+  }
+}
+
+@media (min-width: 640px) {
+  .campus-stories__header {
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .campus-stories__title {
+    font-size: clamp(26.25px, 4vw, 48.75px);
+  }
+
+  .campus-stories__footer {
+    margin-top: 26.25px;
+  }
+}
+
+@media (min-width: 768px) {
+  .campus-stories__inner {
+    padding-inline: 37.5px;
+  }
+
+  .campus-stories__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .campus-stories__aside {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .campus-stories__rail {
+    margin: 0;
+    padding: 0;
+  }
+
+  .campus-stories__card {
+    width: calc(50% - 8px);
+    max-width: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-stories__card,
+  .campus-stories__link-icon {
+    transition: none;
+  }
+}
