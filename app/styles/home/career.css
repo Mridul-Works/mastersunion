@@ -1,0 +1,589 @@
+/* "Career outcomes" (components/home/Career.tsx and CareerFilm.tsx). Content
+   from mastersunion.org #career; look after the Masters' Union admissions
+   graphics: white sheet, bold headline over an italic serif line, ocean /
+   energy / spark stat chips with a serif figure, tall rounded dark photo
+   cards, a strip of logos divided by thin rules. */
+
+.career {
+  --career-ink: #0b0d10;
+  --career-soft: #4a4f55;
+  --career-rule: #dfe2e6;
+  --career-ocean: #6fc6de;
+  --career-energy: #edc651;
+  --career-spark: #de7935;
+  --career-gutter: 20px;
+  scroll-margin-top: 80px;
+  background: #fff;
+  color: var(--career-ink);
+  font-family: var(--font-galano);
+  -webkit-font-smoothing: antialiased;
+}
+
+.career__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px var(--career-gutter) 48px;
+}
+
+/* ─── Heading row ─── */
+
+.career__head {
+  display: grid;
+  gap: 20px;
+}
+
+.career__eyebrow {
+  margin-bottom: 14px;
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--career-soft);
+}
+
+.career__title {
+  font: 700 clamp(30px, 8vw, 60px) / 1.08 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+}
+
+.career__title-accent {
+  display: block;
+  font-family: var(--font-fraunces);
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.career__lede {
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--career-soft);
+}
+
+/* Dark pill, as the other sections' main buttons. */
+.career__report {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: 1px solid var(--career-ink);
+  border-radius: 54px;
+  background: var(--career-ink);
+  color: #fff;
+  font: 500 15px/1.4 var(--font-galano-medium);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.career__report svg {
+  transition: transform 0.25s ease;
+}
+
+.career__report-format {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--career-energy);
+  color: var(--career-ink);
+  font: 600 10px/1.4 var(--font-galano-semibold);
+  letter-spacing: 0.08em;
+}
+
+.career__report:focus-visible,
+.career__source-link:focus-visible {
+  outline: 2px solid var(--career-ink);
+  outline-offset: 3px;
+}
+
+/* ─── Placement figures: coloured chips ─── */
+
+.career__stats {
+  margin-top: 40px;
+}
+
+.career__stats-title {
+  font: 500 clamp(22px, 5vw, 30px) / 1.2 var(--font-fraunces);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.career__stats-cohort {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--career-soft);
+}
+
+.career__chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.career__chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 112px;
+  padding: 14px 16px 16px;
+  border-radius: 12px;
+}
+
+.career__chip--ocean {
+  background: color-mix(in srgb, var(--career-ocean) 82%, #fff);
+}
+
+.career__chip--energy {
+  background: color-mix(in srgb, var(--career-energy) 86%, #fff);
+}
+
+.career__chip--spark {
+  background: color-mix(in srgb, var(--career-spark) 62%, #ffd9a8);
+}
+
+.career__chip-label {
+  font: 500 13px/1.3 var(--font-galano-medium);
+}
+
+.career__chip-value {
+  font: 600 clamp(26px, 7vw, 40px) / 1 var(--font-fraunces);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* LPA / Cr: small, on its own line, so the figure always fits the chip. */
+.career__chip-unit {
+  display: block;
+  margin-top: 4px;
+  font: 500 13px/1.2 var(--font-galano-medium);
+  letter-spacing: 0;
+}
+
+.career__source {
+  max-width: 80ch;
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--career-soft);
+}
+
+.career__source-link {
+  color: var(--career-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--career-ink) 30%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* ─── Podcast card ─── */
+
+.career-film {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 40px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--career-ink);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.career-film:focus-visible {
+  outline: 2px solid var(--career-ink);
+  outline-offset: 3px;
+}
+
+.career-film__still {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.career-film__shade {
+  display: none;
+}
+
+.career-film__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 20px 26px;
+}
+
+.career-film__eyebrow {
+  font: 600 11px/1.3 var(--font-galano-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--career-energy);
+}
+
+.career-film__title {
+  margin-top: 14px;
+  font: 700 clamp(24px, 6vw, 38px) / 1.12 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.career-film__title-accent {
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.career-film__blurb {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.76);
+}
+
+.career-film__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.career-film__play {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--career-ink);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+/* Video dialog (landscape film). */
+.career-film__dialog {
+  /* Tailwind's reset removes the dialog's centring margin. */
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  border-radius: 20px;
+  background: #000;
+}
+
+.career-film__dialog::backdrop {
+  background: rgb(11 13 16 / 0.8);
+}
+
+.career-film__player {
+  display: block;
+  width: min(calc(100vw - 40px), 1100px, calc((100vh - 120px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 20px;
+  background: #000;
+}
+
+.career-film__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--career-ink);
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+
+.career-film__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ─── Alumni: tall dark photo cards, a sideways row on phones ─── */
+
+.career__alumni {
+  display: flex;
+  gap: 12px;
+  margin: 34px calc(-1 * var(--career-gutter)) 0;
+  padding: 6px var(--career-gutter) 4px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--career-gutter);
+  scrollbar-width: none;
+}
+
+.career__alumni::-webkit-scrollbar {
+  display: none;
+}
+
+.career__alum {
+  flex: 0 0 min(46vw, 200px);
+  scroll-snap-align: start;
+}
+
+.career__alum-frame {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--career-ink);
+}
+
+.career__alum-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s ease;
+}
+
+.career__alum-name {
+  margin-top: 12px;
+  font: 500 18px/1.2 var(--font-fraunces);
+  letter-spacing: -0.01em;
+}
+
+.career__alum-role {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--career-soft);
+}
+
+.career__alum-company {
+  margin-top: 2px;
+  font: 600 13px/1.35 var(--font-galano-semibold);
+}
+
+/* ─── Recruiter logos: grey strip, cells divided by thin rules ─── */
+
+.career__strip {
+  background: linear-gradient(180deg, #f5f6f8, #e8eaed);
+}
+
+.career__strip-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px var(--career-gutter) 40px;
+}
+
+.career__strip-title {
+  font: 600 clamp(16px, 4.2vw, 22px) / 1.25 var(--font-galano-semibold);
+}
+
+.career__logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--career-rule);
+  border-radius: 12px;
+  background: var(--career-rule);
+  list-style: none;
+}
+
+.career__logo {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  padding: 8px 12px;
+  background: #fff;
+}
+
+/* 28 logos in 3 columns leave one in the last row: let it span the row. */
+@media (max-width: 639.98px) {
+  .career__logo:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+.career__logo img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ─── Hover (pointer devices) ─── */
+
+@media (hover: hover) {
+  .career__report:hover {
+    background: transparent;
+    color: var(--career-ink);
+  }
+
+  .career__report:hover svg {
+    transform: translateX(4px);
+  }
+
+  .career__source-link:hover {
+    text-decoration-color: var(--career-ink);
+  }
+
+  .career-film:hover .career-film__play {
+    background: var(--career-energy);
+    transform: scale(1.08);
+  }
+
+  .career__alum:hover .career__alum-photo {
+    transform: scale(1.04);
+  }
+}
+
+/* ─── Larger screens ─── */
+
+@media (min-width: 640px) {
+  .career {
+    --career-gutter: 32px;
+  }
+
+  .career__inner {
+    padding-block: 72px 56px;
+  }
+
+  .career__chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .career__logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  /* Still on the right, text over a left-to-right shade. */
+  .career-film {
+    display: grid;
+    min-height: 380px;
+  }
+
+  .career-film__still,
+  .career-film__shade,
+  .career-film__text {
+    grid-area: 1 / 1;
+  }
+
+  /* The still keeps to the right 60% of the card, clear of the text. */
+  .career-film__still {
+    align-self: end;
+    justify-self: end;
+    width: 60%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+
+  .career-film__shade {
+    display: block;
+    background: linear-gradient(90deg, var(--career-ink) 40%, transparent 62%);
+  }
+
+  .career-film__text {
+    position: relative;
+    justify-content: center;
+    max-width: min(620px, 56%);
+    padding: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .career {
+    --career-gutter: 48px;
+  }
+
+  .career__inner {
+    padding-block: 104px 72px;
+  }
+
+  .career__head {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 48px;
+  }
+
+  .career__stats {
+    margin-top: 64px;
+  }
+
+  .career__stats-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .career__stats-cohort {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .career__chips {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .career__chip {
+    min-height: 148px;
+    padding: 16px 18px 18px;
+  }
+
+  .career__chip-value {
+    font-size: clamp(26px, 2.5vw, 38px);
+  }
+
+  .career-film {
+    margin-top: 56px;
+    min-height: 440px;
+  }
+
+  .career-film__text {
+    padding: 56px;
+  }
+
+  /* All six alumni in one row. */
+  .career__alumni {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    margin: 56px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .career__strip-inner {
+    padding-block: 48px 56px;
+  }
+
+  .career__logos {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .career__logo {
+    height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career__report,
+  .career__report svg,
+  .career-film__play,
+  .career__alum-photo {
+    transition: none;
+  }
+}
