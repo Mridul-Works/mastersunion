@@ -18,16 +18,6 @@ export type Door = {
 
 export const DOORS_DEADLINE = { iso: "2027-01-01", label: "1 January 2027" };
 
-export const DOORS_STRIP: DoorPhoto[] = [
-  { src: "/assets/doors/strip-speaker.webp", alt: "A speaker in a white blazer addresses students with a microphone in front of a green living wall", focus: "50% 35%" },
-  { src: "/assets/doors/strip-panel.webp", alt: "Guests seated on stage chairs during a panel session at the Masters' Union campus", focus: "62% 50%" },
-  { src: "/assets/doors/strip-japan.webp", alt: "A Masters' Union cohort poses in front of a “Welcome to Japan” mural on an international immersion", focus: "50% 55%" },
-  { src: "/assets/doors/strip-festival.webp", alt: "Three students in festive Indian wear celebrate with dandiya sticks at a campus festival", focus: "55% 40%" },
-  { src: "/assets/doors/strip-stage.webp", alt: "Dancers perform on a lit stage at the Unmute campus event", focus: "45% 50%" },
-  { src: "/assets/doors/strip-showroom.webp", alt: "Students in red immersion T-shirts listen to a guide at a product showroom", focus: "45% 50%" },
-  { src: "/assets/doors/strip-lounge.webp", alt: "Four students work on laptops together on a yellow sofa in a campus lounge", focus: "55% 50%" },
-];
-
 export const DOORS: Door[] = [
   {
     id: "undergraduate",

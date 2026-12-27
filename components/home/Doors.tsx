@@ -13,7 +13,7 @@ import type { CSSProperties, KeyboardEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { DOORS, DOORS_DEADLINE, DOORS_STRIP } from "@/data/home/doors";
+import { DOORS, DOORS_DEADLINE } from "@/data/home/doors";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -307,15 +307,6 @@ export default function Doors() {
 
       if (!reducedMotion()) {
         // Scroll reveals.
-        gsap.from(q(".doors-strip__item"), {
-          autoAlpha: 0,
-          y: 24,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.06,
-          clearProps: "all",
-          scrollTrigger: { trigger: q(".doors-strip")[0], start: "top 88%", once: true },
-        });
         gsap.from([q(".doors__title")[0], q(".doors__sub")[0]], {
           autoAlpha: 0,
           y: 24,
@@ -359,35 +350,6 @@ export default function Doors() {
           });
         }
 
-        // Desktop with a mouse: the photo strip drifts sideways as the page
-        // scrolls, until the visitor scrolls or drags it themselves.
-        const strip = q(".doors-strip")[0] as HTMLElement | undefined;
-        if (strip) {
-          gsap.matchMedia().add("(min-width: 1024px) and (hover: hover) and (pointer: fine)", () => {
-            let taken = false;
-            const take = () => (taken = true);
-            const onWheel = (event: WheelEvent) => {
-              if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) take();
-            };
-            strip.addEventListener("wheel", onWheel, { passive: true });
-            strip.addEventListener("pointerdown", take);
-            strip.addEventListener("keydown", take);
-            const trigger = ScrollTrigger.create({
-              trigger: strip,
-              start: "top bottom",
-              end: "bottom top",
-              onUpdate: (self) => {
-                if (!taken) strip.scrollLeft = self.progress * (strip.scrollWidth - strip.clientWidth);
-              },
-            });
-            return () => {
-              trigger.kill();
-              strip.removeEventListener("wheel", onWheel);
-              strip.removeEventListener("pointerdown", take);
-              strip.removeEventListener("keydown", take);
-            };
-          });
-        }
       }
 
       return () => cleanups.forEach((fn) => fn());
@@ -427,16 +389,6 @@ export default function Doors() {
 
   return (
     <section ref={rootRef} id="doors" className="doors" aria-labelledby="doors-title">
-
-      {/* A scrollable region, so it takes keyboard focus. */}
-      <ul role="list" className="doors-strip" aria-label="Life at Masters' Union" tabIndex={0}>
-        {DOORS_STRIP.map((photo) => (
-          <li key={photo.src} className="doors-strip__item">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="doors-strip__img" src={photo.src} alt={photo.alt} style={focusStyle(photo.focus)} loading="lazy" decoding="async" />
-          </li>
-        ))}
-      </ul>
 
       <div className="doors__inner">
         <header className="doors__head">
