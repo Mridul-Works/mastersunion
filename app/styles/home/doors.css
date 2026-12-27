@@ -1260,3 +1260,42 @@
   color: #fff;
   box-shadow: 0 6px 18px -6px #0006;
 }
+
+/* ---- One-screen section (desktop) ----
+   The whole section, heading included, fits one screen when its top edge is
+   at the top of the window. Top padding clears the fixed site header; the
+   stage takes what is left after the heading, the tabs and the gaps (17rem in
+   all). Change --doors-fit if the header or heading sizes change. */
+@media (min-width: 1024px) {
+  .doors {
+    --doors-fit: calc(100svh - 17rem);
+    padding-block: 5.5rem 1.5rem;
+  }
+
+  .doors__head {
+    gap: var(--space-2xs);
+    margin-top: 0;
+  }
+
+  .doors__title {
+    font-size: clamp(1.75rem, calc(44 * var(--u)), 2.5rem);
+  }
+
+  .doors__sub {
+    font-size: 1.0625rem;
+  }
+
+  .doors__bar {
+    margin-top: 1.25rem;
+  }
+
+  .doors-panel {
+    --stage-h: clamp(18rem, var(--doors-fit), 44rem);
+  }
+
+  @supports (container-type: inline-size) {
+    .doors-panel {
+      --stage-h: clamp(18rem, min(46cqw, var(--doors-fit)), 44rem);
+    }
+  }
+}
