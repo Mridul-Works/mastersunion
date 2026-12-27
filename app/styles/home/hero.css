@@ -7,10 +7,18 @@
 .home-hero {
   /* Height of the photo area; the phone layout below changes it. */
   --hero-h: 100vh;
-  /* Pastel wash, the same three stops as .campus-stories__card:hover. */
-  --hero-pastel-start: oklch(99% 0.014 220 / 0.6);
-  --hero-pastel-mid: oklch(98.5% 0.02 210 / 0.6);
-  --hero-pastel-end: oklch(97% 0.05 65 / 0.6);
+  /* Pastel wash: the hues of .campus-stories__card:hover (pale blue to warm
+     peach), a step darker and a little richer than on the cards. */
+  --hero-pastel-start: oklch(90% 0.035 220 / 0.85);
+  --hero-pastel-mid: oklch(88% 0.045 210 / 0.85);
+  --hero-pastel-end: oklch(86% 0.085 65 / 0.85);
+  /* Width the photo is drawn at (same sum as .home-hero__image, in vw so it can
+     be used in a gradient position), and from it the point behind the middle of
+     the building, where the radial gradient is centred: 64% across and 40% down
+     the photo, which is centred on the hero's bottom edge. */
+  --hero-img-w: max(100vw, calc(var(--hero-h) * 2880 / 1240));
+  --hero-glow-x: calc(50% + 0.14 * var(--hero-img-w));
+  --hero-glow-y: calc(100% - 0.6 * var(--hero-img-w) * 1240 / 2880);
   position: relative;
   z-index: 9;
   height: 100vh;
@@ -26,14 +34,20 @@
 }
 
 /* The sky behind the building: the pastel wash the campus story cards show on
-   hover (pale blue through to warm peach, 135deg), laid over the same soft
-   grey as that section's sheet so it reads the same here. */
+   hover, a step darker, as a radial gradient with the building at its centre:
+   warm peach behind the building, through blue, to pale blue in the far
+   corners. It sits over a grey a step darker than that section's sheet. */
 .home-hero__sky {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(135deg, var(--hero-pastel-start) 0%, var(--hero-pastel-mid) 40%, var(--hero-pastel-end) 100%),
-    linear-gradient(180deg, #f5f6f8, #e8eaed);
+    radial-gradient(
+      circle farthest-corner at var(--hero-glow-x) var(--hero-glow-y),
+      var(--hero-pastel-end) 0%,
+      var(--hero-pastel-mid) 46%,
+      var(--hero-pastel-start) 100%
+    ),
+    linear-gradient(180deg, #e2e5e9, #d2d6db);
 }
 
 .home-hero__picture {
@@ -160,12 +174,22 @@
     aspect-ratio: 780 / 1440;
     clip-path: polygon(0% 35.9%, 63.72% 27.08%, 100% 42.92%, 100% 100%, 0% 100%);
   }
+
+  /* The portrait photo hangs from the top edge, so the point behind the middle
+     of the building is measured from there: 55% across and 45% down the photo. */
+  .home-hero {
+    --hero-img-w: max(100vw, calc(var(--hero-h) * 780 / 1440));
+    --hero-glow-x: calc(50% + 0.05 * var(--hero-img-w));
+    --hero-glow-y: calc(0.45 * var(--hero-img-w) * 1440 / 780);
+  }
 }
 
 @media (max-width: 767px) {
   /* The source page zooms html to 85% and the hero to 95% on phones. */
   .home-hero {
     --hero-h: calc(100vh / 0.81);
+    /* vw is not scaled by the zoom below, so divide it the same way */
+    --hero-img-w: max(calc(100vw / 0.81), calc(var(--hero-h) * 780 / 1440));
     zoom: 0.81;
     height: auto;
     min-height: calc(100vh / 0.81);
