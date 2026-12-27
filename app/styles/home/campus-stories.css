@@ -1,54 +1,21 @@
 /* "The Dispatch" campus stories (components/home/CampusStories.tsx and
-   CampusStoriesRail.tsx). The header, sheet, details strip and colour bar follow
-   the Masters' Union admissions graphics: soft grey sheet with faint waves, bold
-   headline over an italic serif line, coloured stat chips, white details strip,
-   ocean / energy / spark bar. The cards are the sideways rail from
-   mastersunion.org #news. */
+   CampusStoriesRail.tsx), holding the same content as mastersunion.org #news:
+   eyebrow, two-line headline, a short line beside the prev / next buttons, the
+   sideways rail of story cards and a "Browse campus stories" link. */
 
 .campus-stories {
   --stories-ink: #0b0d10;
   --stories-soft: #4a4f55;
-  --stories-sheet-top: #f5f6f8;
-  --stories-sheet-foot: #e8eaed;
-  --stories-ocean: #6fc6de;
-  --stories-energy: #edc651;
-  --stories-spark: #de7935;
   --stories-gutter: 20px;
   /* pastel wash on a hovered card, from the live site */
   --pastel-start: oklch(99% 0.014 220 / 0.6);
   --pastel-mid: oklch(98.5% 0.02 210 / 0.6);
   --pastel-end: oklch(97% 0.05 65 / 0.6);
   scroll-margin-top: 80px;
+  background: #fff;
   color: var(--stories-ink);
   font-family: var(--font-galano);
   -webkit-font-smoothing: antialiased;
-}
-
-/* ─── Sheet: grey paper with faint ribbons ─── */
-
-.campus-stories__sheet {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--stories-sheet-top), var(--stories-sheet-foot));
-}
-
-.campus-stories__waves {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #fff;
-  stroke-linecap: round;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-/* Ribbon width follows the screen, not the drawing's scale: the drawing is
-   sliced to fill the sheet, so on a phone a fixed width came out far too fat. */
-.campus-stories__waves path {
-  vector-effect: non-scaling-stroke;
-  stroke-width: clamp(44px, 7.6vw, 110px);
 }
 
 .campus-stories__inner {
@@ -58,7 +25,7 @@
   padding: 64px var(--stories-gutter) 56px;
 }
 
-/* ─── Headline and chips ─── */
+/* ─── Headline ─── */
 
 .campus-stories__eyebrow {
   margin-bottom: 14px;
@@ -73,7 +40,7 @@
   letter-spacing: -0.015em;
 }
 
-/* Second line: italic serif, a touch larger, as on the graphics. */
+/* Second line: italic serif, a touch larger. */
 .campus-stories__title-accent {
   display: block;
   font-family: var(--font-fraunces);
@@ -84,46 +51,26 @@
   letter-spacing: -0.02em;
 }
 
-.campus-stories__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.campus-stories__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 18px 10px 14px;
-  border-radius: 8px;
-}
-
-.campus-stories__chip--ocean {
-  background: color-mix(in srgb, var(--stories-ocean) 82%, #fff);
-}
-
-.campus-stories__chip--spark {
-  background: color-mix(in srgb, var(--stories-spark) 62%, #ffd9a8);
-}
-
-.campus-stories__chip-value {
-  font: 600 clamp(24px, 5vw, 34px) / 1 var(--font-fraunces);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.campus-stories__chip-label {
-  font: 500 12px/1.25 var(--font-galano-medium);
-}
-
 /* ─── Headline row: header block and the prev / next buttons ─── */
 
 .campus-stories__top {
   display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The short line and the buttons: side by side on phones, stacked to the right from 768px. */
+.campus-stories__aside {
+  display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
+}
+
+.campus-stories__lede {
+  max-width: 28ch;
+  font: 500 13px/1.375 var(--font-galano-medium);
+  color: var(--stories-soft);
 }
 
 .campus-stories__nav {
@@ -319,89 +266,35 @@
   }
 }
 
-/* ─── Details strip and colour bar ─── */
+/* ─── Browse link under the rail ─── */
 
-.campus-stories__strip {
-  background: #fff;
-}
-
-.campus-stories__strip-inner {
+.campus-stories__more {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 24px var(--stories-gutter);
-}
-
-.campus-stories__strip-title {
-  font: 600 clamp(16px, 4.2vw, 22px) / 1.25 var(--font-galano-semibold);
-}
-
-.campus-stories__facts {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 10px;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--stories-soft);
-}
-
-.campus-stories__fact {
-  display: flex;
-  gap: 6px;
-  padding-right: 16px;
-  margin-right: 16px;
-  border-right: 1px solid #c9cdd2;
-}
-
-.campus-stories__fact:last-child {
-  padding-right: 0;
-  margin-right: 0;
-  border-right: 0;
-}
-
-.campus-stories__fact dd {
-  font-family: var(--font-galano-semibold);
-  font-weight: 600;
-  color: var(--stories-ink);
+  justify-content: center;
+  margin-top: 28px;
 }
 
 .campus-stories__browse {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 10px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border: 1px solid var(--stories-ink);
-  border-radius: 54px;
-  background: var(--stories-ink);
-  color: #fff;
-  font: 500 16px/1.5 var(--font-galano-medium);
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.campus-stories__browse svg {
-  transition: transform 0.25s ease;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--stories-ink);
+  font: 600 12px/1.4 var(--font-galano-semibold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--stories-ink);
+  transition: border-color 0.25s ease, color 0.25s ease;
 }
 
 .campus-stories__browse:focus-visible {
   outline: 2px solid var(--stories-ink);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-/* Three equal blocks: ocean, energy, spark. */
+/* ─── Colour bar under the section: ocean, energy, spark ─── */
+
 .campus-stories__bar {
   height: 8px;
-  background: linear-gradient(
-    90deg,
-    var(--stories-ocean) 0 33.333%,
-    var(--stories-energy) 33.333% 66.666%,
-    var(--stories-spark) 66.666% 100%
-  );
+  background: linear-gradient(90deg, #6fc6de 0 33.333%, #edc651 33.333% 66.666%, #de7935 66.666% 100%);
 }
-
 
 /* ─── Hover (pointer devices) ─── */
 
@@ -420,12 +313,8 @@
   }
 
   .campus-stories__browse:hover {
-    background: transparent;
-    color: var(--stories-ink);
-  }
-
-  .campus-stories__browse:hover svg {
-    transform: translateX(4px);
+    border-color: color-mix(in srgb, var(--stories-ink) 50%, transparent);
+    color: var(--stories-soft);
   }
 }
 
@@ -446,6 +335,18 @@
 }
 
 @media (min-width: 768px) {
+  .campus-stories__top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .campus-stories__aside {
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
   /* Two cards in view; the rail stays inside the page gutters. */
   .campus-stories__rail {
     margin: 0;
@@ -455,21 +356,6 @@
   .campus-stories__card {
     width: calc(50% - 8px);
     max-width: 560px;
-  }
-}
-
-@media (min-width: 900px) {
-  .campus-stories__strip-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    padding-block: 28px;
-  }
-
-  .campus-stories__browse {
-    align-self: center;
-    flex-shrink: 0;
   }
 }
 
@@ -494,8 +380,7 @@
 @media (prefers-reduced-motion: reduce) {
   .campus-stories__card,
   .campus-stories__link-icon,
-  .campus-stories__browse,
-  .campus-stories__browse svg {
+  .campus-stories__browse {
     transition: none;
   }
 }
