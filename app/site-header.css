@@ -156,3 +156,16 @@
 }
 @keyframes mnav-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }
+
+/* ---------- Merging with the home hero (light pastel sky) ---------- */
+/* At the top of the page the header used to sit on a white band that faded out
+   below it. Over the hero's sky that band showed as a pale strip, so it is off
+   while the header is in its light style; the logo and links sit straight on
+   the sky. The dark style keeps its own dark fade. */
+.site-header.is-top:not(.is-dark)::before { opacity: 0; }
+/* Same column as the hero's content (1240px), so the logo lines up with the headline. */
+@media (width >= 900px) {
+  .site-header.is-top .site-header__pill { width: min(100vw - 2 * var(--gutter), 1240px); }
+}
+/* The announcement bar lets the sky show through instead of being a solid block. */
+.site-top:has(.site-header.is-top:not(.is-dark)) .announce { background: #0c1a14c2; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
