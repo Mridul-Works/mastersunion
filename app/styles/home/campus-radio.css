@@ -1,0 +1,388 @@
+/* "Campus Radio" podcast episodes (components/home/CampusRadio.tsx). Content
+   from mastersunion.org #campus-radio; look after the Masters' Union
+   admissions graphics: ink sheet, bold headline over an italic serif line,
+   rounded poster cards with an energy tag and a white play disc, round white
+   arrows with a counter, a white outline pill. */
+
+.radio {
+  --radio-ink: #0b0d10;
+  --radio-soft: #4a4f55;
+  --radio-rule: #dfe2e6;
+  --radio-ocean: #6fc6de;
+  --radio-energy: #edc651;
+  --radio-spark: #de7935;
+  --radio-muted: rgb(255 255 255 / 0.66);
+  --radio-gutter: 20px;
+  scroll-margin-top: 80px;
+  background: var(--radio-ink);
+  color: #fff;
+  font-family: var(--font-galano);
+  -webkit-font-smoothing: antialiased;
+}
+
+.radio__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px var(--radio-gutter);
+}
+
+/* ─── Heading row: eyebrow, headline, arrows and counter ─── */
+
+.radio__head {
+  display: grid;
+  gap: 24px;
+}
+
+.radio__eyebrow {
+  margin-bottom: 14px;
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--radio-muted);
+}
+
+.radio__title {
+  font: 700 clamp(30px, 8vw, 60px) / 1.08 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+}
+
+/* Second line: italic serif, as on the graphics; smaller since it is a full sentence. */
+.radio__title-accent {
+  display: block;
+  max-width: 30ch;
+  margin-top: 10px;
+  font: italic 500 clamp(20px, 4.6vw, 32px) / 1.2 var(--font-fraunces);
+  letter-spacing: -0.01em;
+  color: var(--radio-muted);
+  text-wrap: balance;
+}
+
+.radio__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* White discs with ink arrows on the dark sheet. */
+.radio__nav-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--radio-ink);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.radio__nav-btn:disabled {
+  background: transparent;
+  color: rgb(255 255 255 / 0.4);
+  outline: 1px solid rgb(255 255 255 / 0.24);
+  outline-offset: -1px;
+  cursor: default;
+}
+
+.radio__nav-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.radio__counter {
+  min-width: 64px;
+  font: 500 14px/1 var(--font-galano-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--radio-muted);
+}
+
+.radio__counter-current {
+  font-family: var(--font-galano-bold);
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ─── Rail of poster cards ─── */
+
+.radio__rail {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  /* 6px of padding on top (taken back by the margin) leaves room for the focus ring. */
+  margin: 30px calc(-1 * var(--radio-gutter)) 0;
+  padding: 6px var(--radio-gutter) 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--radio-gutter);
+  scrollbar-width: none;
+}
+
+.radio__rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* The posters are portrait (3:4); the text sits on a shade at the foot. */
+.radio__card {
+  position: relative;
+  display: block;
+  flex: 0 0 264px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1a1d22;
+  color: #fff;
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.radio__card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.radio__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.radio__shade {
+  position: absolute;
+  inset: 0;
+  /* Strong and tall enough for the small text on the palest posters. */
+  background: linear-gradient(to top, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.72) 50%, transparent 82%);
+  pointer-events: none;
+}
+
+.radio__tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--radio-energy);
+  color: var(--radio-ink);
+  font: 600 10px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.radio__text {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+}
+
+.radio__play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--radio-ink);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.radio__company {
+  font: 600 11px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.radio__name {
+  margin-top: 6px;
+  font: 500 22px/1.15 var(--font-fraunces);
+  letter-spacing: -0.01em;
+}
+
+.radio__role {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.radio__episode-title {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font: 500 14px/1.4 var(--font-galano-medium);
+  text-wrap: balance;
+}
+
+/* ─── All episodes: white outline pill ─── */
+
+.radio__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 32px;
+  padding: 12px 22px;
+  border: 1px solid #fff;
+  border-radius: 54px;
+  color: #fff;
+  font: 500 15px/1.4 var(--font-galano-medium);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.radio__all svg {
+  transition: transform 0.25s ease;
+}
+
+.radio__all:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ─── Video dialog ─── */
+
+.radio__dialog {
+  /* Tailwind's reset removes the dialog's centring margin. */
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  border-radius: 20px;
+  background: #000;
+}
+
+.radio__dialog::backdrop {
+  background: rgb(11 13 16 / 0.8);
+}
+
+.radio__player {
+  display: block;
+  width: min(calc(100vw - 40px), 1100px, calc((100vh - 120px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 20px;
+  background: #000;
+}
+
+.radio__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--radio-ink);
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+
+.radio__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 479px) {
+  .radio__close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* ─── Hover (pointer devices) ─── */
+
+@media (hover: hover) {
+  .radio__nav-btn:not(:disabled):hover {
+    transform: scale(1.06);
+  }
+
+  .radio__card:hover .radio__poster {
+    transform: scale(1.05);
+  }
+
+  .radio__card:hover .radio__play {
+    background: var(--radio-energy);
+    transform: scale(1.08);
+  }
+
+  .radio__all:hover {
+    background: #fff;
+    color: var(--radio-ink);
+  }
+
+  .radio__all:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* ─── Larger screens ─── */
+
+@media (min-width: 640px) {
+  .radio {
+    --radio-gutter: 32px;
+  }
+
+  .radio__inner {
+    padding-block: 72px;
+  }
+
+  .radio__card {
+    flex-basis: 288px;
+  }
+}
+
+@media (min-width: 768px) {
+  .radio__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .radio {
+    --radio-gutter: 48px;
+  }
+
+  .radio__inner {
+    padding-block: 104px;
+  }
+
+  .radio__rail {
+    gap: 24px;
+    margin-top: 44px;
+  }
+
+  .radio__card {
+    flex-basis: 320px;
+  }
+
+  .radio__name {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio__nav-btn,
+  .radio__poster,
+  .radio__play,
+  .radio__all,
+  .radio__all svg {
+    transition: none;
+  }
+}

@@ -4,9 +4,16 @@
 @import "./styles/home/doors.css";
 @import "./styles/home/masters.css";
 @import "./styles/home/career.css";
+@import "./styles/home/founder-quote.css";
+@import "./styles/home/entrepreneurship.css";
+@import "./styles/home/partnerships.css";
+@import "./styles/home/campus-radio.css";
+@import "./styles/home/tuesday-teaser.css";
+@import "./styles/home/student-life.css";
 @import "./styles/home/faculty-model.css";
 @import "./styles/home/campus-stories.css";
 @import "./styles/home/swipe-deck.css";
+@import "./styles/home/headings.css";
 @import "./styles/site/footer.css";
 
 /* Brand fonts, self-hosted (copied from mu-new-theme-next public/assets/fonts). */

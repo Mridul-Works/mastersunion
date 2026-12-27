@@ -1,0 +1,82 @@
+/* One heading style for every homepage section, taken from the Faculty Model
+   heading (.faculty-model__title): Galano Grotesque Regular with the accent
+   words in light italic Fraunces, 22px / 24px on phones and 30px / 34px from
+   768px. Imported after the section sheets, and scoped under .home-page so it
+   also wins over their media-query sizes. Only fonts are set here: layout,
+   colour and spacing stay with each section. The hero (.home-hero) is not in
+   the list on purpose. To restyle all section headings, change this file. */
+
+.home-page :is(
+  .ten-things__heading,
+  .campus-stories__title,
+  .doors__title,
+  .faculty-model__title,
+  .masters__title,
+  .tuesday__title,
+  .career__title,
+  .ventures__title,
+  .partners__title,
+  .radio__title,
+  .student-life__title
+) {
+  font-family: var(--font-galano);
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.home-page :is(
+  .ten-things__heading-accent,
+  .campus-stories__title-accent,
+  .faculty-model__title-accent,
+  .masters__title-accent,
+  .tuesday__title-accent,
+  .career__title-accent,
+  .ventures__title-accent,
+  .partners__title-accent,
+  .radio__title-accent,
+  .student-life__title-accent
+) {
+  font-family: var(--font-fraunces);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 350;
+  line-height: 1.1;
+  letter-spacing: normal;
+}
+
+@media (min-width: 768px) {
+  .home-page :is(
+    .ten-things__heading,
+    .campus-stories__title,
+    .doors__title,
+    .faculty-model__title,
+    .masters__title,
+    .tuesday__title,
+    .career__title,
+    .ventures__title,
+    .partners__title,
+    .radio__title,
+    .student-life__title
+  ) {
+    font-size: 30px;
+  }
+
+  .home-page :is(
+    .ten-things__heading-accent,
+    .campus-stories__title-accent,
+    .faculty-model__title-accent,
+    .masters__title-accent,
+    .tuesday__title-accent,
+    .career__title-accent,
+    .ventures__title-accent,
+    .partners__title-accent,
+    .radio__title-accent,
+    .student-life__title-accent
+  ) {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+}

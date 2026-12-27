@@ -1,0 +1,374 @@
+/* "Student Life" (components/home/StudentLife.tsx and StudentLifeStage.tsx).
+   Content from mastersunion.org #student-life; look after the Masters' Union
+   admissions graphics: grey sheet, bold headline over an italic serif line,
+   numbered tabs, a large rounded dark photo card beside a serif title and
+   small fact chips. */
+
+.student-life {
+  --student-life-ink: #0b0d10;
+  --student-life-soft: #4a4f55;
+  --student-life-rule: #dfe2e6;
+  --student-life-ocean: #6fc6de;
+  --student-life-energy: #edc651;
+  --student-life-spark: #de7935;
+  --student-life-gutter: 20px;
+  scroll-margin-top: 80px;
+  background: linear-gradient(180deg, #f5f6f8, #e8eaed);
+  color: var(--student-life-ink);
+  font-family: var(--font-galano);
+  -webkit-font-smoothing: antialiased;
+}
+
+.student-life__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px var(--student-life-gutter);
+}
+
+/* ─── Heading row ─── */
+
+.student-life__head {
+  display: grid;
+  gap: 20px;
+}
+
+.student-life__eyebrow {
+  margin-bottom: 14px;
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--student-life-soft);
+}
+
+.student-life__title {
+  font: 700 clamp(30px, 8vw, 60px) / 1.08 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.student-life__title-accent {
+  display: block;
+  font-family: var(--font-fraunces);
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.student-life__lede {
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--student-life-soft);
+}
+
+/* ─── Tabs and counter ─── */
+
+.student-life__stage {
+  margin-top: 40px;
+}
+
+.student-life__bar {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  border-bottom: 1px solid var(--student-life-rule);
+}
+
+.student-life__tabs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.student-life__tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 48px;
+  padding: 10px 10px 14px 0;
+  color: var(--student-life-soft);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+/* Active tab: ink text and an ink line over the bar's rule. */
+.student-life__tab::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: transparent;
+  transition: background-color 0.25s ease;
+}
+
+.student-life__tab--active {
+  color: var(--student-life-ink);
+}
+
+.student-life__tab--active::after {
+  background: var(--student-life-ink);
+}
+
+.student-life__tab:focus-visible {
+  outline: 2px solid var(--student-life-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.student-life__tab-num {
+  font: 500 15px/1 var(--font-fraunces);
+  font-variant-numeric: lining-nums;
+}
+
+.student-life__tab-label {
+  font: 600 12px/1.3 var(--font-galano-semibold);
+}
+
+.student-life__counter {
+  display: none;
+  padding-bottom: 14px;
+  font: 500 15px/1 var(--font-fraunces);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--student-life-soft);
+  white-space: nowrap;
+}
+
+.student-life__counter-current {
+  font-size: 26px;
+  color: var(--student-life-ink);
+}
+
+.student-life__counter-sep {
+  margin: 0 6px;
+}
+
+/* ─── Panel: photo card above text on phones ─── */
+
+.student-life__panel {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+  border-radius: 20px;
+}
+
+.student-life__panel[hidden] {
+  display: none;
+}
+
+.student-life__frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--student-life-ink);
+}
+
+.student-life__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.student-life__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.student-life__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font: 600 12px/1.3 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.student-life__meta-place {
+  color: var(--student-life-soft);
+}
+
+.student-life__slide-title {
+  margin-top: 14px;
+  font: 500 clamp(28px, 7vw, 44px) / 1.08 var(--font-fraunces);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.student-life__slide-accent {
+  display: block;
+  font-style: italic;
+}
+
+.student-life__tagline {
+  margin-top: 12px;
+  font: 500 13px/1.45 var(--font-galano-medium);
+}
+
+.student-life__body {
+  max-width: 60ch;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--student-life-soft);
+}
+
+.student-life__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+/* White chip with a small ocean / energy / spark block. */
+.student-life__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 10px;
+  border: 1px solid var(--student-life-rule);
+  border-radius: 8px;
+  background: #fff;
+  font: 500 13px/1.3 var(--font-galano-medium);
+}
+
+.student-life__fact::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--student-life-ocean);
+}
+
+.student-life__fact:nth-child(3n + 2)::before {
+  background: var(--student-life-energy);
+}
+
+.student-life__fact:nth-child(3n)::before {
+  background: var(--student-life-spark);
+}
+
+/* Dark pill, as the other sections' main buttons. */
+.student-life__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 12px 22px;
+  border: 1px solid var(--student-life-ink);
+  border-radius: 54px;
+  background: var(--student-life-ink);
+  color: #fff;
+  font: 500 15px/1.4 var(--font-galano-medium);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.student-life__cta svg {
+  transition: transform 0.25s ease;
+}
+
+.student-life__cta:focus-visible {
+  outline: 2px solid var(--student-life-ink);
+  outline-offset: 3px;
+}
+
+/* ─── Hover (pointer devices) ─── */
+
+@media (hover: hover) {
+  .student-life__tab:hover {
+    color: var(--student-life-ink);
+  }
+
+  .student-life__cta:hover {
+    background: transparent;
+    color: var(--student-life-ink);
+  }
+
+  .student-life__cta:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+/* ─── Larger screens ─── */
+
+@media (min-width: 640px) {
+  .student-life {
+    --student-life-gutter: 32px;
+  }
+
+  .student-life__inner {
+    padding-block: 72px;
+  }
+
+  .student-life__tab {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding-right: 16px;
+  }
+
+  .student-life__tab::after {
+    right: 16px;
+  }
+
+  .student-life__tab-label {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .student-life__counter {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .student-life {
+    --student-life-gutter: 48px;
+  }
+
+  .student-life__inner {
+    padding-block: 104px;
+  }
+
+  .student-life__head {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 48px;
+  }
+
+  .student-life__stage {
+    margin-top: 64px;
+  }
+
+  /* Photo card left, text right. */
+  .student-life__panel {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    /* Top-aligned, so the photo does not shift when a tab's text is longer. */
+    align-items: start;
+    gap: 56px;
+    margin-top: 40px;
+  }
+
+  .student-life__frame {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-life__tab,
+  .student-life__tab::after,
+  .student-life__cta,
+  .student-life__cta svg {
+    transition: none;
+  }
+}

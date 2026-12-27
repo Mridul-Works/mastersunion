@@ -1,0 +1,772 @@
+/* "Entrepreneurship" (components/home/Entrepreneurship.tsx and
+   EntrepreneurshipFilm.tsx). Content from mastersunion.org #entrepreneurship;
+   look after the Masters' Union admissions graphics, in the same family as
+   career.css: white sheet, bold headline over an italic serif line, a wide dark
+   film card, a funding board of rounded photo cards and ocean / energy / spark
+   stat tiles, a logo wall and a dark Shark Tank card. */
+
+.ventures {
+  --ventures-ink: #0b0d10;
+  --ventures-soft: #4a4f55;
+  --ventures-rule: #dfe2e6;
+  --ventures-ocean: #6fc6de;
+  --ventures-energy: #edc651;
+  --ventures-spark: #de7935;
+  --ventures-gutter: 20px;
+  scroll-margin-top: 80px;
+  background: #fff;
+  color: var(--ventures-ink);
+  font-family: var(--font-galano);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ventures__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px var(--ventures-gutter);
+}
+
+/* ─── Heading row ─── */
+
+.ventures__head {
+  display: grid;
+  gap: 20px;
+}
+
+.ventures__eyebrow {
+  margin-bottom: 14px;
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ventures-soft);
+}
+
+.ventures__title {
+  font: 700 clamp(30px, 8vw, 60px) / 1.08 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+}
+
+.ventures__title-accent {
+  display: block;
+  font-family: var(--font-fraunces);
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.ventures__lede {
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ventures-soft);
+}
+
+.ventures__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 20px;
+}
+
+/* Dark pill, as the other sections' main buttons. */
+.ventures__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid var(--ventures-ink);
+  border-radius: 54px;
+  background: var(--ventures-ink);
+  color: #fff;
+  font: 500 15px/1.4 var(--font-galano-medium);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ventures__cta svg,
+.ventures__all svg {
+  transition: transform 0.25s ease;
+}
+
+/* Secondary: underlined text link with a format tag. */
+.ventures__report {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ventures-ink);
+  font: 500 15px/1.4 var(--font-galano-medium);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ventures-ink) 30%, transparent);
+  text-underline-offset: 4px;
+}
+
+.ventures__report-format {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ventures-energy);
+  color: var(--ventures-ink);
+  font: 600 10px/1.4 var(--font-galano-semibold);
+  letter-spacing: 0.08em;
+}
+
+.ventures__cta:focus-visible,
+.ventures__report:focus-visible,
+.ventures__all:focus-visible {
+  outline: 2px solid var(--ventures-ink);
+  outline-offset: 3px;
+}
+
+/* ─── Film card ─── */
+
+.ventures-film {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 40px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ventures-ink);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ventures-film:focus-visible {
+  outline: 2px solid var(--ventures-ink);
+  outline-offset: 3px;
+}
+
+.ventures-film__still {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.ventures-film__shade {
+  display: none;
+}
+
+.ventures-film__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 20px 26px;
+}
+
+.ventures-film__eyebrow {
+  font: 600 11px/1.3 var(--font-galano-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ventures-energy);
+}
+
+.ventures-film__title {
+  margin-top: 14px;
+  font: 700 clamp(24px, 6vw, 38px) / 1.12 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ventures-film__title-accent {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.ventures-film__blurb {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.76);
+}
+
+.ventures-film__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ventures-film__play {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ventures-ink);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+/* Video dialog (landscape film). */
+.ventures-film__dialog {
+  /* Tailwind's reset removes the dialog's centring margin. */
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  border-radius: 20px;
+  background: #000;
+}
+
+.ventures-film__dialog::backdrop {
+  background: rgb(11 13 16 / 0.8);
+}
+
+.ventures-film__player {
+  display: block;
+  width: min(calc(100vw - 40px), 1100px, calc((100vh - 120px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: #000;
+  object-fit: contain;
+}
+
+.ventures-film__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ventures-ink);
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+
+.ventures-film__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ─── Funding board ─── */
+
+.ventures__board {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ventures-rule);
+}
+
+.ventures__board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.ventures__board-eyebrow {
+  font: 600 12px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ventures-soft);
+}
+
+.ventures__board-title {
+  margin-top: 10px;
+  font: 700 clamp(26px, 6.4vw, 44px) / 1.08 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+}
+
+.ventures__board-accent {
+  display: block;
+  font-family: var(--font-fraunces);
+  font-size: 1.06em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ventures__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ventures-ink);
+  font: 500 15px/1.4 var(--font-galano-medium);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ventures-ink) 30%, transparent);
+  text-underline-offset: 4px;
+}
+
+/* Phones: one sideways rail of venture cards and stat tiles. */
+.ventures__tiles {
+  display: flex;
+  gap: 12px;
+  margin: 24px calc(-1 * var(--ventures-gutter)) 0;
+  padding: 6px var(--ventures-gutter) 4px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ventures-gutter);
+  scrollbar-width: none;
+}
+
+.ventures__tiles::-webkit-scrollbar {
+  display: none;
+}
+
+.ventures__card,
+.ventures__stat {
+  flex: 0 0 min(46vw, 200px);
+  scroll-snap-align: start;
+}
+
+.ventures__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ventures-ink);
+}
+
+.ventures__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: transform 0.6s ease;
+}
+
+/* Darkens the top and bottom edges so the white logo and the tag read. */
+.ventures__frame-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(11 13 16 / 0.62), transparent 30%, transparent 68%, rgb(11 13 16 / 0.55));
+}
+
+.ventures__logo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  max-width: 55%;
+  height: 16px;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.ventures__stage {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ventures-ink);
+  font: 600 10px/1.3 var(--font-galano-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Long tags wrap to a second line on narrow cards; they are never cut off. */
+  text-wrap: balance;
+}
+
+.ventures__name {
+  margin-top: 12px;
+  font: 500 18px/1.2 var(--font-fraunces);
+  letter-spacing: -0.01em;
+}
+
+.ventures__sector {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ventures-soft);
+}
+
+.ventures__figure {
+  margin-top: 2px;
+  font: 600 13px/1.35 var(--font-galano-semibold);
+}
+
+/* Stat tiles: coloured chips with a big serif figure, as Career's. */
+.ventures__stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+}
+
+.ventures__stat--ocean {
+  background: color-mix(in srgb, var(--ventures-ocean) 82%, #fff);
+}
+
+.ventures__stat--energy {
+  background: color-mix(in srgb, var(--ventures-energy) 86%, #fff);
+}
+
+.ventures__stat--spark {
+  background: color-mix(in srgb, var(--ventures-spark) 62%, #ffd9a8);
+}
+
+.ventures__stat-kicker {
+  font: 600 11px/1.3 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ventures__stat-value {
+  font: 600 clamp(36px, 10vw, 56px) / 1 var(--font-fraunces);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Cr+: small, on its own line, so the figure always fits the tile. */
+.ventures__stat-unit {
+  display: block;
+  margin-top: 4px;
+  font: 500 13px/1.2 var(--font-galano-medium);
+  letter-spacing: 0;
+}
+
+.ventures__stat-label {
+  max-width: 18ch;
+  margin-top: 10px;
+  font: 500 13px/1.3 var(--font-galano-medium);
+}
+
+/* ─── Logo wall: pale tiles, grey logos that take their colour on hover ─── */
+
+.ventures__logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 32px;
+  list-style: none;
+}
+
+.ventures__logo-cell {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #f5f6f8;
+  transition: background-color 0.3s ease;
+}
+
+.ventures__logo-cell img {
+  width: auto;
+  max-width: 85%;
+  max-height: 32px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+/* ─── Shark Tank India: dark rounded card ─── */
+
+.ventures-shark {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: var(--ventures-ink);
+  color: #fff;
+}
+
+.ventures-shark__eyebrow {
+  font: 600 11px/1.3 var(--font-galano-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ventures-energy);
+}
+
+.ventures-shark__title {
+  margin-top: 12px;
+  font: 700 clamp(28px, 7vw, 40px) / 1.05 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+}
+
+.ventures-shark__title-accent {
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ventures-ocean);
+}
+
+.ventures-shark__blurb {
+  max-width: 34ch;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.76);
+}
+
+.ventures-shark__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 54px;
+  font: 600 11px/1.3 var(--font-galano-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ventures-shark__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ventures-energy);
+}
+
+.ventures-shark__logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+/* The logos are in colour, so they sit on white tiles; --lh is the live display height. */
+.ventures-shark__cell {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ventures-shark__cell img {
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--lh) * 1px);
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ─── Hover (pointer devices) ─── */
+
+@media (hover: hover) {
+  .ventures__cta:hover {
+    background: transparent;
+    color: var(--ventures-ink);
+  }
+
+  .ventures__cta:hover svg,
+  .ventures__all:hover svg {
+    transform: translateX(4px);
+  }
+
+  .ventures__report:hover,
+  .ventures__all:hover {
+    text-decoration-color: var(--ventures-ink);
+  }
+
+  .ventures-film:hover .ventures-film__play {
+    background: var(--ventures-energy);
+    transform: scale(1.08);
+  }
+
+  .ventures-film:hover .ventures-film__still {
+    transform: scale(1.03);
+  }
+
+  .ventures__card:hover .ventures__photo {
+    transform: scale(1.04);
+  }
+
+  .ventures__logo-cell:hover {
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(10 10 10 / 0.06), 0 12px 28px -10px rgb(10 10 10 / 0.22);
+  }
+
+  .ventures__logo-cell:hover img {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+/* ─── Larger screens ─── */
+
+@media (min-width: 640px) {
+  .ventures {
+    --ventures-gutter: 32px;
+  }
+
+  .ventures__inner {
+    padding-block: 72px;
+  }
+
+  .ventures__logo-cell {
+    height: 84px;
+  }
+
+  .ventures-shark {
+    padding: 32px;
+  }
+
+  .ventures-shark__logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ventures-shark__cell {
+    height: 92px;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Photo on the right, text over a left-to-right shade. */
+  .ventures-film {
+    display: grid;
+    min-height: 380px;
+  }
+
+  .ventures-film__still,
+  .ventures-film__shade,
+  .ventures-film__text {
+    grid-area: 1 / 1;
+  }
+
+  .ventures-film__still {
+    justify-self: end;
+    width: 62%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .ventures-film__shade {
+    display: block;
+    /* Solid behind the whole text column, clear by three quarters across. */
+    background: linear-gradient(90deg, var(--ventures-ink) 50%, transparent 76%);
+  }
+
+  .ventures-film__text {
+    position: relative;
+    justify-content: center;
+    max-width: min(620px, 56%);
+    padding: 40px;
+  }
+
+  /* Board as a grid, four across. Two stat tiles span two columns so the
+     fourteen tiles fill four even rows. */
+  .ventures__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .ventures__stat--wide {
+    grid-column: span 2;
+  }
+
+  .ventures__logos {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+
+  .ventures-shark {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ventures {
+    --ventures-gutter: 48px;
+  }
+
+  .ventures__inner {
+    padding-block: 104px;
+  }
+
+  .ventures__head {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 48px;
+  }
+
+  .ventures-film {
+    margin-top: 56px;
+    min-height: 440px;
+  }
+
+  .ventures-film__text {
+    padding: 56px;
+  }
+
+  .ventures__board {
+    margin-top: 64px;
+    padding-top: 40px;
+  }
+
+  /* All fourteen tiles in two rows of seven. */
+  .ventures__tiles {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .ventures__stat--wide {
+    grid-column: auto;
+  }
+
+  .ventures__stat {
+    padding: 14px 14px 16px;
+  }
+
+  .ventures__stat-value {
+    font-size: clamp(32px, 3.2vw, 52px);
+  }
+
+  .ventures__name {
+    font-size: clamp(15px, 1.25vw, 18px);
+  }
+
+  .ventures__logo {
+    height: 14px;
+  }
+
+  .ventures-shark {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 56px;
+    margin-top: 40px;
+    padding: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ventures__cta,
+  .ventures__cta svg,
+  .ventures__all svg,
+  .ventures-film__play,
+  .ventures-film__still,
+  .ventures__photo,
+  .ventures__logo-cell,
+  .ventures__logo-cell img {
+    transition: none;
+  }
+}
