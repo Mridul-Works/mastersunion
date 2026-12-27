@@ -39,6 +39,7 @@ export default function TuesdayTeaser() {
           </div>
         </div>
       </div>
+      <div className="tuesday__bar" aria-hidden="true" />
     </section>
   );
 }

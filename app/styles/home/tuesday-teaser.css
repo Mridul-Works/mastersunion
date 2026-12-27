@@ -136,6 +136,13 @@
   outline-offset: 3px;
 }
 
+/* Colour bar under the section: three flat blocks, ocean, energy, spark
+   (the same bar as under campus stories and Masters). */
+.tuesday__bar {
+  height: 8px;
+  background: linear-gradient(90deg, #6fc6de 0 33.333%, #edc651 33.333% 66.666%, #de7935 66.666% 100%);
+}
+
 @media (hover: hover) {
   .tuesday__cta:hover {
     background: transparent;
