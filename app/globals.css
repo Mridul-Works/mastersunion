@@ -3,6 +3,7 @@
 @import "./styles/home/ten-things.css";
 @import "./styles/home/campus-stories.css";
 @import "./styles/home/swipe-deck.css";
+@import "./styles/site/footer.css";
 
 /* Brand fonts, self-hosted (copied from mu-new-theme-next public/assets/fonts). */
 @font-face {

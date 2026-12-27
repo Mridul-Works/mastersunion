@@ -1,0 +1,321 @@
+/* Site footer (components/site/SiteFooter.tsx), matched to the live
+   mastersunion.org homepage footer. Values are the live page's Tailwind
+   utilities plus the site.css rules that reach it on the homepage:
+   .home-section-rule (gradient hairline on top), the container rule
+   (1440px / gutter 1.25rem, 2.5rem from 768px; full width / 8vw from 1024px) and
+   .home-page .home-section-rule > .mx-auto (padding-block 5rem, 4.5rem on phones).
+   Breakpoints follow Tailwind: sm 640px, md 768px, lg 1024px. */
+
+.site-footer {
+  --footer-film-cyan: oklch(75% 0.15 215);
+  --footer-film-yellow: oklch(88% 0.18 95);
+  --footer-film-orange: oklch(65% 0.22 45);
+  --footer-gutter: 1.25rem;
+  position: relative;
+  padding-bottom: max(5.5rem, env(safe-area-inset-bottom));
+  background: #000;
+  color: #fff;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+/* .home-section-rule: thin film-colour line across the top */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  z-index: 1;
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, var(--footer-film-cyan) 12%, var(--footer-film-yellow) 50%, var(--footer-film-orange) 88%, transparent);
+  pointer-events: none;
+}
+
+.site-footer__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 4.5rem var(--footer-gutter);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.25rem;
+}
+
+/* ─── Brand column ─── */
+
+.site-footer__brand {
+  grid-column: span 2 / span 2;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.site-footer__logo {
+  display: block;
+  width: auto;
+  height: 2rem;
+}
+
+.site-footer__address {
+  max-width: 24rem;
+  margin-top: 1.25rem;
+  font-size: 12px;
+  line-height: 1.625;
+  color: #ffffff8c;
+}
+
+.site-footer__address-link {
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.site-footer__address-link:hover {
+  color: #ffffffd9;
+}
+
+.site-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.site-footer__social-link {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #ffffff26;
+  color: #fff9;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.site-footer__social-link:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.site-footer__social-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.site-footer__accred {
+  margin-top: 1.75rem;
+}
+
+.site-footer__accred-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff80;
+}
+
+.site-footer__accred-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 2.5rem;
+  margin-top: 0.75rem;
+  object-fit: contain;
+  object-position: left;
+}
+
+/* ─── Link columns ─── */
+
+.site-footer__col {
+  min-width: 0;
+}
+
+.site-footer__heading {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.site-footer__list {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+
+.site-footer__link {
+  position: relative;
+  display: block;
+  font-size: 12px;
+  line-height: 1.375;
+  color: #ffffffb3;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* taller hit area, as on the live site (after:-inset-y-1.5) */
+.site-footer__link::after {
+  content: "";
+  position: absolute;
+  inset: -0.375rem 0;
+}
+
+.site-footer__link:hover {
+  color: #fff;
+}
+
+/* ─── Legal row ─── */
+
+.site-footer__legal {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ffffff1a;
+  font-size: 9px;
+  line-height: 1.625;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff6;
+}
+
+.site-footer__copyright {
+  min-width: 0;
+}
+
+.site-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  min-width: 0;
+}
+
+.site-footer__legal-link:hover {
+  color: #fffc;
+}
+
+.site-footer :is(a):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ─── sm: 640px ─── */
+@media (min-width: 640px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: span 3 / span 3;
+  }
+
+  .site-footer__logo {
+    height: 2.5rem;
+  }
+
+  .site-footer__address {
+    margin-top: 1.5rem;
+    font-size: 13px;
+  }
+
+  .site-footer__social {
+    margin-top: 1.5rem;
+  }
+
+  .site-footer__accred {
+    margin-top: 2rem;
+  }
+
+  .site-footer__accred-title {
+    font-size: 11px;
+  }
+
+  .site-footer__accred-img {
+    height: 3rem;
+  }
+
+  .site-footer__heading {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+  }
+
+  .site-footer__list {
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .site-footer__link {
+    font-size: 13px;
+  }
+
+  .site-footer__legal {
+    font-size: 10px;
+  }
+}
+
+/* ─── md: 768px ─── */
+@media (min-width: 768px) {
+  .site-footer {
+    --footer-gutter: 2.5rem;
+    padding-bottom: 6rem;
+  }
+
+  .site-footer__inner {
+    padding-block: 5rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+
+  .site-footer__brand {
+    grid-column: span 5 / span 5;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .site-footer__logo {
+    height: 3rem;
+  }
+
+  .site-footer__col {
+    grid-column: span 2 / span 2;
+  }
+
+  .site-footer__heading {
+    letter-spacing: 0.12em;
+  }
+
+  .site-footer__legal {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .site-footer__legal-links {
+    justify-content: flex-end;
+  }
+}
+
+/* ─── lg: 1024px ─── */
+@media (min-width: 1024px) {
+  .site-footer {
+    --footer-gutter: 8vw;
+  }
+
+  .site-footer__inner {
+    max-width: none;
+  }
+
+  .site-footer__heading {
+    letter-spacing: 0.22em;
+  }
+}
