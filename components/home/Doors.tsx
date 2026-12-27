@@ -344,9 +344,6 @@ export default function Doors() {
           { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.06, delay: 0.15, scrollTrigger: { trigger: stage, start: "top 82%", once: true } },
         );
 
-        // Faint halftone texture drifts a little slower than the page.
-        gsap.fromTo(q(".doors__texture-img"), { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true } });
-
         // Blobs grow across the gap the first time the stage comes into view.
         if (desktopMq.matches) {
           Object.assign(bridge.current, BRIDGE_APART);
@@ -429,11 +426,7 @@ export default function Doors() {
   );
 
   return (
-    <section ref={rootRef} id="doors" className="doors" aria-labelledby="doors-title" data-header-tone="dark">
-      <div className="doors__texture" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="doors__texture-img" src="/assets/doors/halftone-bg.avif" alt="" width={1040} height={650} loading="lazy" decoding="async" />
-      </div>
+    <section ref={rootRef} id="doors" className="doors" aria-labelledby="doors-title">
 
       {/* A scrollable region, so it takes keyboard focus. */}
       <ul role="list" className="doors-strip" aria-label="Life at Masters' Union" tabIndex={0}>

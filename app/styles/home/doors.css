@@ -68,26 +68,6 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.doors__texture {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  opacity: 0.05;
-  pointer-events: none;
-}
-
-.doors__texture-img {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  max-width: none;
-  height: calc(100% + 28vh);
-  object-fit: cover;
-  translate: 0 -50%;
-}
-
 .doors__inner {
   width: min(100% - 2 * var(--gutter), 1620px);
   margin-inline: auto;
@@ -1241,4 +1221,122 @@
     outline: 2px solid var(--c-white);
     outline-offset: 3px;
   }
+}
+
+/* ---- Bright theme ----
+   The source section is dark. This block turns it light: grey sheet (the
+   campus stories grey), white cards and blobs, ink text, ink Apply pills and
+   selected tab. The caption stays white because it sits on the photo. Delete
+   this block (and put data-header-tone="dark" back on the section) to return
+   to the dark version. */
+.doors {
+  --c-dark-2: #fff;
+  /* Soft brand wash (sky, green, yellow, orange) over the grey sheet. */
+  background:
+    linear-gradient(115deg, #62d5f538 0%, #8ccb7e2e 35%, #f6c44533 68%, #f0932b38 100%),
+    linear-gradient(180deg, #f5f6f8, #e8eaed);
+  color: var(--c-ink-2);
+}
+
+.doors-strip:focus-visible,
+.doors__tab:focus-visible,
+.doors-panel:focus-visible,
+.doors-panel__list-wrap:focus-visible,
+.doors-panel__step:focus-visible {
+  outline-color: var(--c-ink-2);
+}
+
+.doors__sub {
+  color: #1a1a1acc;
+}
+
+.doors__bar::before {
+  background: #f1f2f5f2;
+  border-bottom-color: #0000001a;
+  box-shadow: 0 12px 24px -12px #0003;
+}
+
+.doors__tab {
+  border-color: #1a1a1a33;
+  color: #1a1a1acc;
+}
+
+.doors__tab[aria-selected="true"] {
+  background: var(--c-ink-2);
+  border-color: var(--c-ink-2);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .doors__tab[aria-selected="false"]:hover {
+    border-color: #1a1a1a80;
+    color: var(--c-ink-2);
+  }
+}
+
+.doors-panel__list-box {
+  --panel-bg-0: #fff0;
+}
+
+.doors-row {
+  color: var(--c-ink-2);
+}
+
+.doors-row + .doors-row {
+  border-top-color: #1a1a1a1a;
+}
+
+.doors-row__num {
+  color: #8a8a8a;
+}
+
+.doors-row__meta-label {
+  color: #1a1a1ab3;
+}
+
+.doors-row__date {
+  color: #1a1a1a99;
+}
+
+@media (max-width: 1023.98px) {
+  .doors-row__spec {
+    color: #1a1a1ab8;
+  }
+
+  .doors-row__meta-label {
+    color: #1a1a1a99;
+  }
+
+  .doors-row__date {
+    color: #1a1a1ad9;
+  }
+}
+
+.doors-apply {
+  border-color: var(--c-ink-2);
+  color: var(--c-ink-2);
+}
+
+.doors-apply::before {
+  background: var(--c-ink-2);
+}
+
+.doors-row__link:is(:hover, :focus-visible) .doors-apply {
+  color: #fff;
+}
+
+@media (hover: none) {
+  .doors-row__link:hover:not(:focus-visible) .doors-apply {
+    color: var(--c-ink-2);
+  }
+
+  .doors-row:has(.doors-row__link:active) {
+    background: #0000000a;
+  }
+}
+
+.doors-panel__list-box.has-scroll .doors-panel__step {
+  background: var(--c-ink-2);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px #0006;
 }
