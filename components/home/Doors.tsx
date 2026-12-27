@@ -2,7 +2,7 @@
 
 // "Six ways in": the programme doors. Ported from
 // masters-union-website.vercel.app #doors (Doors.astro and its script).
-// A sideways photo strip, a heading, six tabs and one panel per tab: a photo
+// A heading, six tabs and one panel per tab: a photo
 // card with a caption, joined on desktop by two blobs to a scrolling list of
 // programmes with Apply links. Changing tab cross-fades the panels and the
 // blobs pull apart and rejoin. Below 1024px the panel stacks and the tab bar
