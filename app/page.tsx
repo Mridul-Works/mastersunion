@@ -1,6 +1,8 @@
 import HomeHero from "@/components/home/HomeHero";
 import TenThings from "@/components/home/TenThings";
 import Doors from "@/components/home/Doors";
+import Masters from "@/components/home/Masters";
+import FacultyModel from "@/components/home/FacultyModel";
 import CampusStories from "@/components/home/CampusStories";
 
 export default function Home() {
@@ -10,6 +12,8 @@ export default function Home() {
       <TenThings />
       <Doors />
       <CampusStories />
+      <Masters />
+      <FacultyModel />
     </main>
   );
 }

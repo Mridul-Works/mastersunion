@@ -1,0 +1,333 @@
+/* "Masters" masterclass videos (components/home/Masters.tsx). Content from
+   mastersunion.org #masters; look after the Masters' Union admissions
+   graphics: grey sheet, bold headline over an italic serif line, ocean stat
+   chip, tall rounded dark photo cards, ocean / energy / spark bar. */
+
+.masters {
+  --masters-ink: #0b0d10;
+  --masters-soft: #4a4f55;
+  --masters-ocean: #6fc6de;
+  --masters-energy: #edc651;
+  --masters-spark: #de7935;
+  --masters-gutter: 20px;
+  scroll-margin-top: 80px;
+  background: linear-gradient(180deg, #f5f6f8, #e8eaed);
+  color: var(--masters-ink);
+  font-family: var(--font-galano);
+  -webkit-font-smoothing: antialiased;
+}
+
+.masters__inner {
+  display: grid;
+  gap: 36px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px var(--masters-gutter) 48px;
+}
+
+/* ─── Intro: chip, headline, text, arrows ─── */
+
+.masters__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--masters-ocean) 82%, #fff);
+}
+
+.masters__chip-value {
+  font: 600 clamp(24px, 5vw, 32px) / 1 var(--font-fraunces);
+  letter-spacing: -0.01em;
+}
+
+.masters__chip-label {
+  font: 500 13px/1.25 var(--font-galano-medium);
+}
+
+.masters__title {
+  margin-top: 20px;
+  font: 700 clamp(28px, 7.4vw, 52px) / 1.08 var(--font-galano-bold);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Second line: italic serif, as on the graphics. */
+.masters__title-accent {
+  display: block;
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.masters__lede {
+  max-width: 44ch;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--masters-soft);
+}
+
+.masters__nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.masters__nav-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--masters-ink);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.masters__nav-btn:disabled {
+  background: transparent;
+  color: color-mix(in srgb, var(--masters-ink) 40%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--masters-ink) 18%, transparent);
+  outline-offset: -1px;
+  cursor: default;
+}
+
+.masters__nav-btn:focus-visible {
+  outline: 2px solid var(--masters-ink);
+  outline-offset: 3px;
+}
+
+/* ─── Rail of video cards ─── */
+
+.masters__rail {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  /* 6px of padding on top (taken back by the margin) leaves room for the focus ring. */
+  margin: -6px calc(-1 * var(--masters-gutter)) 0;
+  padding: 6px var(--masters-gutter) 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--masters-gutter);
+  scrollbar-width: none;
+}
+
+.masters__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.masters__card {
+  display: flex;
+  flex: 0 0 216px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.masters__card:focus-visible {
+  outline: none;
+}
+
+.masters__card:focus-visible .masters__frame {
+  outline: 2px solid var(--masters-ink);
+  outline-offset: 3px;
+}
+
+/* Tall dark card; a soft shade at the foot keeps the play disc readable. */
+.masters__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--masters-ink);
+  box-shadow: 0 18px 36px -22px rgb(11 13 16 / 0.55);
+}
+
+.masters__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 45%);
+  pointer-events: none;
+}
+
+.masters__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.masters__play {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--masters-ink);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.masters__tag {
+  margin-top: 16px;
+  font: 600 11px/1.2 var(--font-galano-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* Darkened spark: readable at this size on the grey sheet. */
+  color: color-mix(in srgb, var(--masters-spark) 62%, #000);
+}
+
+.masters__card-title {
+  margin-top: 4px;
+  font: 500 19px/1.25 var(--font-fraunces);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Three equal blocks: ocean, energy, spark. */
+.masters__bar {
+  height: 8px;
+  background: linear-gradient(90deg, var(--masters-ocean) 0 33.333%, var(--masters-energy) 33.333% 66.666%, var(--masters-spark) 66.666% 100%);
+}
+
+/* ─── Video dialog ─── */
+
+.masters__dialog {
+  /* Tailwind's reset removes the dialog's centring margin. */
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  border-radius: 20px;
+  background: #000;
+}
+
+.masters__dialog::backdrop {
+  background: rgb(11 13 16 / 0.8);
+}
+
+.masters__player {
+  display: block;
+  /* The videos are landscape: as wide as the screen allows, up to 1100px,
+     and never taller than the screen. */
+  width: min(calc(100vw - 40px), 1100px, calc((100vh - 120px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border: 0;
+  border-radius: 20px;
+  background: #000;
+}
+
+.masters__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--masters-ink);
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+
+.masters__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 479px) {
+  .masters__close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* ─── Hover (pointer devices) ─── */
+
+@media (hover: hover) {
+  .masters__nav-btn:not(:disabled):hover {
+    transform: scale(1.06);
+  }
+
+  .masters__card:hover .masters__thumb {
+    transform: scale(1.05);
+  }
+
+  .masters__card:hover .masters__play {
+    background: var(--masters-energy);
+    transform: scale(1.08);
+  }
+}
+
+/* ─── Larger screens ─── */
+
+@media (min-width: 640px) {
+  .masters {
+    --masters-gutter: 32px;
+  }
+
+  .masters__inner {
+    padding-block: 72px 64px;
+  }
+
+  .masters__card {
+    flex-basis: 240px;
+  }
+}
+
+/* Desktop: the intro stays put on the left while the cards scroll sideways;
+   every second card sits a little lower, as on the live site. */
+@media (min-width: 1024px) {
+  .masters {
+    --masters-gutter: 48px;
+  }
+
+  .masters__inner {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+    gap: 56px;
+    padding-block: 96px 88px;
+  }
+
+  .masters__rail {
+    gap: 24px;
+    margin: -6px calc(-1 * var(--masters-gutter)) 0 -6px;
+    padding: 6px var(--masters-gutter) 8px 6px;
+    scroll-padding-inline: 6px;
+  }
+
+  .masters__card {
+    flex-basis: 264px;
+  }
+
+  .masters__card:nth-child(even) {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masters__nav-btn,
+  .masters__thumb,
+  .masters__play {
+    transition: none;
+  }
+}
