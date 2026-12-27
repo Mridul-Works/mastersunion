@@ -202,7 +202,7 @@ export default function CampusFilm() {
   );
 
   return (
-    <div ref={rootRef} className="home-film">
+    <div ref={rootRef} className="home-film" data-header-tone="dark">
       <div className="home-film__inline">
         <FilmPlayer variant="inline" />
       </div>

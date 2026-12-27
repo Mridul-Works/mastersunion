@@ -40,11 +40,9 @@ export default function CampusStories() {
   return (
     <section id="news" className={`campus-stories ${inter.variable}`} aria-labelledby="campus-stories-title">
       <div className="campus-stories__sheet">
-        {/* Faint ribbons across the sheet, as on the printed graphics. */}
+        {/* One faint ribbon across the sheet, as on the printed graphics. */}
         <svg className="campus-stories__waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path d="M-120 250C180 40 420 60 640 260S1040 520 1260 300 1520 120 1640 180" />
-          <path d="M-160 620C120 420 360 460 600 640s520 220 760 20 300-240 420-200" />
-          <path d="M240-120C420 120 380 320 560 480s420 120 520 360" />
+          <path d="M-120 560C160 300 420 280 700 460s560 260 960-80" />
         </svg>
         <CampusStoriesRail header={<Header />} />
       </div>

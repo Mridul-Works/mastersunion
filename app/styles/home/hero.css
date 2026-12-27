@@ -7,19 +7,10 @@
 .home-hero {
   /* Height of the photo area; the phone layout below changes it. */
   --hero-h: 100vh;
-  /* Masters' Union brand gradient (Design System 2026, Brand/Primarily):
-     Ocean, Growth, Energy, Spark. */
-  --hero-ocean: #6fc6de;
-  --hero-growth: #b1c97d;
-  --hero-energy: #edc651;
-  --hero-spark: #de7935;
-  /* Width the photo is drawn at (same sum as .home-hero__image, in vw so it can
-     be used in a gradient position), and from it the point behind the middle of
-     the building, where the radial gradient is centred: 64% across and 40% down
-     the photo, which is centred on the hero's bottom edge. */
-  --hero-img-w: max(100vw, calc(var(--hero-h) * 2880 / 1240));
-  --hero-glow-x: calc(50% + 0.14 * var(--hero-img-w));
-  --hero-glow-y: calc(100% - 0.6 * var(--hero-img-w) * 1240 / 2880);
+  /* Pastel wash, the same three stops as .campus-stories__card:hover. */
+  --hero-pastel-start: oklch(99% 0.014 220 / 0.6);
+  --hero-pastel-mid: oklch(98.5% 0.02 210 / 0.6);
+  --hero-pastel-end: oklch(97% 0.05 65 / 0.6);
   position: relative;
   z-index: 9;
   height: 100vh;
@@ -34,19 +25,15 @@
   line-height: 0;
 }
 
-/* The brand gradient that replaces the photo's sky: radial, with the building
-   at its centre. Warm (Spark, Energy) behind the building, like light rising
-   from it, through Growth to Ocean in the far corners. */
+/* The sky behind the building: the pastel wash the campus story cards show on
+   hover (pale blue through to warm peach, 135deg), laid over the same soft
+   grey as that section's sheet so it reads the same here. */
 .home-hero__sky {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle farthest-corner at var(--hero-glow-x) var(--hero-glow-y),
-    var(--hero-spark) 0%,
-    var(--hero-energy) 30%,
-    var(--hero-growth) 62%,
-    var(--hero-ocean) 100%
-  );
+  background:
+    linear-gradient(135deg, var(--hero-pastel-start) 0%, var(--hero-pastel-mid) 40%, var(--hero-pastel-end) 100%),
+    linear-gradient(180deg, #f5f6f8, #e8eaed);
 }
 
 .home-hero__picture {
@@ -74,13 +61,11 @@
   clip-path: polygon(27.6% 100%, 28.22% 39.5%, 73.21% 13.07%, 100% 65.83%, 100% 100%);
 }
 
-/* Darkens the foot for the headline and the top for the header's white text. */
+/* Darkens the foot of the hero so the white headline reads over the pale sky. */
 .home-hero__shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to top, rgb(9 9 9 / 0.8) 0%, rgb(9 9 9 / 0.4) 28%, rgb(9 9 9 / 0) 56%),
-    linear-gradient(to bottom, rgb(9 9 9 / 0.4) 0%, rgb(9 9 9 / 0) 26%);
+  background: linear-gradient(to top, rgb(9 9 9 / 0.8) 0%, rgb(9 9 9 / 0.4) 28%, rgb(9 9 9 / 0) 56%);
   pointer-events: none;
 }
 
@@ -175,22 +160,12 @@
     aspect-ratio: 780 / 1440;
     clip-path: polygon(0% 35.9%, 63.72% 27.08%, 100% 42.92%, 100% 100%, 0% 100%);
   }
-
-  /* The portrait photo hangs from the top edge, so the point behind the middle
-     of the building is measured from there: 55% across and 45% down the photo. */
-  .home-hero {
-    --hero-img-w: max(100vw, calc(var(--hero-h) * 780 / 1440));
-    --hero-glow-x: calc(50% + 0.05 * var(--hero-img-w));
-    --hero-glow-y: calc(0.45 * var(--hero-img-w) * 1440 / 780);
-  }
 }
 
 @media (max-width: 767px) {
   /* The source page zooms html to 85% and the hero to 95% on phones. */
   .home-hero {
     --hero-h: calc(100vh / 0.81);
-    /* vw is not scaled by the zoom below, so divide it the same way */
-    --hero-img-w: max(calc(100vw / 0.81), calc(var(--hero-h) * 780 / 1440));
     zoom: 0.81;
     height: auto;
     min-height: calc(100vh / 0.81);

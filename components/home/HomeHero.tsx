@@ -18,11 +18,13 @@ function DownloadIcon() {
 
 export default function HomeHero() {
   return (
-    <div className="home-hero-boundary" data-header-tone="dark">
+    <div className="home-hero-boundary">
       <section id="hero" className="home-hero">
         <div className="home-hero__media">
-          {/* The photo's sky is cut away in CSS (clip-path on the image) and this
-              brand gradient shows in its place. */}
+          {/* The photo's sky is cut away in CSS (clip-path on the image) and a pale
+              pastel wash shows in its place. The sky is light, so the header keeps
+              its light style here (no data-header-tone); the black film band
+              below sets the dark tone itself, in CampusFilm. */}
           <div className="home-hero__sky" />
           {/* Art-directed photo: the phone layout (<=768px) gets its own portrait crop. */}
           <picture className="home-hero__picture">
