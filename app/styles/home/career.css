@@ -370,10 +370,16 @@
   font: 600 13px/1.35 var(--font-galano-semibold);
 }
 
-/* ─── Recruiter logos: grey strip, cells divided by thin rules ─── */
+/* ─── "Where our graduates work": logo wall on faint grid paper ─── */
 
 .career__strip {
-  background: linear-gradient(180deg, #f5f6f8, #e8eaed);
+  --grid-cell: clamp(48px, 2.4rem + 2vw, 80px);
+  --grid-line: rgb(10 10 10 / 0.043);
+  border-top: 1px solid var(--career-rule);
+  background-color: #fff;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-position: top;
+  background-size: var(--grid-cell) var(--grid-cell);
 }
 
 .career__strip-inner {
@@ -386,37 +392,179 @@
   font: 600 clamp(16px, 4.2vw, 22px) / 1.25 var(--font-galano-semibold);
 }
 
-.career__logos {
+/* The wall, after masters-union-website.vercel.app #abroad: a stat card at
+   each top corner with a blue-to-orange edge, and between them a pyramid of
+   pale logo tiles (2, 4, 6, 8, 8) on faint grid paper. Phones: the two stats
+   side by side, then the logos four across. */
+.career-wall {
+  --u: min(calc(100vw / 2133), calc(100vh / 1111));
+  --tile-w: clamp(5.5rem, calc(163 * var(--u)), 10.1875rem);
+  --tile-gap: clamp(0.375rem, calc(8 * var(--u)), 0.5rem);
+  position: relative;
+  margin-top: 24px;
+}
+
+.career-wall__stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: 18px;
-  overflow: hidden;
-  border: 1px solid var(--career-rule);
-  border-radius: 12px;
-  background: var(--career-rule);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
   list-style: none;
 }
 
-.career__logo {
+.career-wall__stat {
+  position: relative;
   display: grid;
-  place-items: center;
-  height: 64px;
-  padding: 8px 12px;
+  align-content: center;
+  gap: 4px;
+  min-height: clamp(6.5rem, calc(169 * var(--u)), 10.5625rem);
+  padding: 16px 16px 16px 24px;
   background: #fff;
+  box-shadow: inset 0 4px 5px rgb(0 0 0 / 0.04);
 }
 
-/* 28 logos in 3 columns leave one in the last row: let it span the row. */
-@media (max-width: 639.98px) {
-  .career__logo:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
+.career-wall__stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, #62d5f5 0%, #8ccb7e 35%, #f6c445 65%, #f0932b 100%);
+}
+
+.career-wall__stat--end {
+  padding: 16px 24px 16px 16px;
+  text-align: right;
+}
+
+.career-wall__stat--end::before {
+  right: 0;
+  left: auto;
+}
+
+.career-wall__num {
+  font: 500 clamp(2.25rem, calc(48 * var(--u)), 3rem) / 1.1 var(--font-fraunces);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.career-wall__label {
+  font-size: clamp(1rem, calc(20 * var(--u)), 1.25rem);
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--career-ink) 82%, transparent);
+}
+
+.career-wall__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 30rem;
+  margin-inline: auto;
+  list-style: none;
+}
+
+/* Each tile is a container, so its logo scales with the tile. */
+.career-wall__tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 163 / 140;
+  border-radius: 8px;
+  background: #f7f7f7;
+  container-type: inline-size;
+  transition: translate 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --lh is the logo's height on mastersunion.org (they are drawn at different
+   scales). Logos are shown in grey, as on the reference, and take their own
+   colours when the tile is hovered. */
+.career-wall__tile img {
+  width: auto;
+  max-width: 78cqi;
+  height: min(calc(var(--lh) * 1.07cqi), 54cqi);
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 0.32s ease;
+}
+
+@media (min-width: 768px) {
+  .career-wall__stats {
+    max-width: 40rem;
+    margin-inline: auto;
+    margin-bottom: 48px;
+  }
+
+  .career-wall__stat {
+    padding: 16px 24px 16px 32px;
+  }
+
+  .career-wall__stat--end {
+    padding: 16px 32px 16px 24px;
+  }
+
+  /* Eight across; --start on the first tile of a row steps it in to build the pyramid. */
+  .career-wall__tiles {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--tile-gap);
+    width: min(100%, calc(8 * var(--tile-w) + 7 * var(--tile-gap)));
+    max-width: none;
+  }
+
+  .career-wall__tile {
+    grid-column-start: var(--start, auto);
   }
 }
 
-.career__logo img {
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
+/* Desktop: the stats sit in the empty top corners beside the pyramid. */
+@media (min-width: 1024px) {
+  .career-wall {
+    display: grid;
+    margin-top: 32px;
+  }
+
+  .career-wall__stats,
+  .career-wall__tiles {
+    grid-area: 1 / 1;
+  }
+
+  .career-wall__stats {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    max-width: none;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .career-wall__stat {
+    width: clamp(13rem, calc(254 * var(--u)), 15.875rem);
+    pointer-events: auto;
+  }
+
+  .career-wall__tiles {
+    justify-self: center;
+  }
+}
+
+@media (hover: hover) {
+  .career-wall__tile:hover {
+    z-index: 1;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(10 10 10 / 0.06), 0 12px 28px -10px rgb(10 10 10 / 0.22);
+    translate: 0 -4px;
+  }
+
+  .career-wall__tile:hover img {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-wall__tile,
+  .career-wall__tile img {
+    transition: none;
+  }
 }
 
 /* ─── Hover (pointer devices) ─── */
@@ -461,9 +609,6 @@
     gap: 12px;
   }
 
-  .career__logos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 768px) {
@@ -570,13 +715,6 @@
     padding-block: 48px 56px;
   }
 
-  .career__logos {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-
-  .career__logo {
-    height: 76px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

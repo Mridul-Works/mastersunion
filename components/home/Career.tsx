@@ -1,13 +1,20 @@
 // "Career outcomes". The content is mastersunion.org #career (headline, text,
-// PG TBM 2026 placement figures, the career podcast, six alumni, recruiter
-// logos); the look is this site's own, after the Masters' Union admissions
-// graphics: bold headline over an italic serif line, coloured stat chips with
-// a serif figure, tall rounded dark photo cards with a serif name, and a white
-// strip of logos divided by thin rules. The live site's animated world map is
-// left out; its "12 international locations" is kept as a line of text.
-// The podcast card and its video dialog are in CareerFilm (client).
-import { CAREER_ALUMNI, PLACEMENT_LOCATIONS, PLACEMENT_REPORT_URL, PLACEMENT_STATS, RECRUITER_LOGOS } from "@/data/home/career";
+// PG TBM 2026 placement figures, the career podcast, six alumni); the look is
+// this site's own, after the Masters' Union admissions graphics: bold headline
+// over an italic serif line, coloured stat chips with a serif figure, tall
+// rounded dark photo cards with a serif name. The live site's animated world
+// map is left out; its "12 international locations" is kept as a line of text.
+// The podcast card and its video dialog are in CareerFilm (client). The grey
+// strip at the foot, "Where our graduates work", shows the live site's 28
+// recruiter logos in the layout of masters-union-website.vercel.app #abroad:
+// a pyramid of logo tiles with a stat card at each top corner.
+import type { CSSProperties } from "react";
+import { CAREER_ALUMNI, PLACEMENT_LOCATIONS, PLACEMENT_REPORT_URL, PLACEMENT_STATS, RECRUITER_COUNT, RECRUITER_LOGOS } from "@/data/home/career";
 import CareerFilm from "./CareerFilm";
+
+// Logo wall, eight columns: rows of 2, 4, 6, 8 and 8 tiles. The first tile of
+// each short row starts further in, which centres the row and builds a pyramid.
+const WALL_ROW_START: Record<number, number> = { 0: 4, 2: 3, 6: 2 };
 
 function ArrowRight() {
   return (
@@ -88,15 +95,27 @@ export default function Career() {
 
       <div className="career__strip">
         <div className="career__strip-inner">
-          <p className="career__strip-title">Where our graduates work</p>
-          <ul role="list" className="career__logos">
-            {RECRUITER_LOGOS.map((logo) => (
-              <li key={logo.name} className="career__logo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={logo.src} alt={logo.name} style={{ height: logo.height }} loading="lazy" decoding="async" />
+          <h3 className="career__strip-title">Where our graduates work</h3>
+          <div className="career-wall">
+            <ul role="list" className="career-wall__stats">
+              <li className="career-wall__stat">
+                <p className="career-wall__num">{RECRUITER_COUNT}</p>
+                <p className="career-wall__label">Recruiting organisations</p>
               </li>
-            ))}
-          </ul>
+              <li className="career-wall__stat career-wall__stat--end">
+                <p className="career-wall__num">{PLACEMENT_LOCATIONS}</p>
+                <p className="career-wall__label">International locations</p>
+              </li>
+            </ul>
+            <ul role="list" className="career-wall__tiles" aria-label="Companies our graduates work at">
+              {RECRUITER_LOGOS.map((logo, i) => (
+                <li key={logo.name} className="career-wall__tile" style={{ "--lh": logo.height, "--start": WALL_ROW_START[i] } as CSSProperties}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={logo.src} alt={logo.name} loading="lazy" decoding="async" />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

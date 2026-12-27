@@ -20,6 +20,9 @@ export const PLACEMENT_STATS: PlacementStat[] = [
 
 export const PLACEMENT_LOCATIONS = 12;
 
+/** "Recruiting organisations" in the placement report; also one of PLACEMENT_STATS. */
+export const RECRUITER_COUNT = 116;
+
 export type CareerAlum = { name: string; role: string; company: string; photo: string };
 
 export const CAREER_ALUMNI: CareerAlum[] = [
