@@ -2,7 +2,8 @@
 // white paper; the first scroll tears the paper open along the logo's scribble
 // in about a second) opens onto the homepage hero. The sections after the hero
 // are the homepage's own, in the same order as app/page.tsx, except that the
-// figures band (HeroProof) is replaced by "Built by students".
+// figures band (HeroProof) is left out and "Built by students" comes after
+// Campus Stories (#news).
 import MuIntro from "@/components/v1/MuIntro";
 import HomeHero from "@/components/home/HomeHero";
 import BuiltByStudents from "@/components/home/BuiltByStudents";
@@ -25,9 +26,9 @@ export default function Page() {
       <MuIntro>
         <HomeHero />
       </MuIntro>
-      <BuiltByStudents />
       <TenThings />
       <CampusStories />
+      <BuiltByStudents />
       <Doors />
       <TuesdayTeaser />
       <Career />

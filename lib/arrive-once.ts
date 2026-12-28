@@ -1,10 +1,14 @@
-// Arrival motion for "Built by students" (components/home/BuiltByStudents.tsx), after the MU design system
+// Arrival motion for "Built by students" (components/home/BuiltByStudents.tsx) and Arrive.tsx, after the MU design system
 // board "UI and motion" (see app/styles/home/built-by-students.css):
-// each part arrives once, when a quarter of it is on screen, and does not play
+// each part arrives once, when a quarter of it is on screen (or it fills a
+// quarter of the screen, so a very tall block still arrives), and does not play
 // again; lines draw in 900ms on the stroke curve; words and cards rise 24px in
 // 600ms on the settle curve, 80ms apart; big numbers count up once in 900ms.
 // With reduced motion nothing moves and everything shows its final state.
 import { useEffect, useRef } from "react";
+
+// Every 1% up to a quarter, so a tall block is measured often enough.
+const ARRIVE_STEPS = Array.from({ length: 26 }, (_, i) => i / 100);
 
 // The design system's speeds (ms).
 export const MOTION = { enter: 600, draw: 900, count: 900, stagger: 80 };
@@ -25,14 +29,14 @@ export function useArriveOnce<T extends HTMLElement>() {
     const stops: Array<() => void> = [];
     const io = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
+        if (!entries.some((e) => e.isIntersecting && (e.intersectionRatio >= 0.25 || e.intersectionRect.height >= window.innerHeight * 0.25))) return;
         io.disconnect();
         root.dataset.motion = "in";
         root.querySelectorAll<HTMLElement>("[data-to]").forEach((el) => {
           stops.push(countUp(el, Number(el.dataset.delay ?? 0)));
         });
       },
-      { threshold: 0.25 },
+      { threshold: ARRIVE_STEPS },
     );
     io.observe(root);
     return () => {

@@ -1,6 +1,6 @@
 'use client';
 
-// "Built by students": the figures section right after the hero on /v1 (F5,
+// "Built by students": the figures section below Campus Stories (#news) on /v1 (F5,
 // picked from the /breathertry trials). A white card after the MU design
 // system board's "Programme footer" (Figma wF0di4ebUYvSsMBnFi5oZZ, 1:10223):
 // the heading (Galano with the italic Fraunces word and a gradient line that
@@ -85,6 +85,7 @@ export default function BuiltByStudents() {
           <span className="built-by__line" aria-hidden="true" />
         </div>
       </div>
+      <div className="built-by__bar" aria-hidden="true" />
     </section>
   );
 }

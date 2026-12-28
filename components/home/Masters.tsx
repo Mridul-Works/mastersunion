@@ -1,14 +1,15 @@
 'use client';
 
 // "Masters": masterclass videos. The content is mastersunion.org #masters
-// (500+ Masters, the headline, the short text and ten video cards); the look
-// is this site's own, after the Masters' Union admissions graphics: grey sheet,
-// bold headline over an italic serif line, a coloured stat chip, tall rounded
-// dark photo cards with a serif title under each, and the three-colour bar.
-// A card opens its video in a dialog (YouTube, or a file from the MU CDN).
-import { useEffect, useRef, useState } from "react";
+// (500+ Masters, the headline, the short text and ten video cards). White
+// sheet: heading and text side by side, the 500+ figure and the rail buttons
+// under them, then all ten videos as portrait photo tiles (.photo-tile in
+// shared.css) in a sideways rail.
+// A tile opens its video in a dialog (YouTube, or a file from the MU CDN).
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useRail } from "@/lib/use-rail";
 import { MASTER_VIDEOS, type MasterVideo } from "@/data/home/masters";
+import Arrive from "./Arrive";
 
 function Chevron({ dir }: { dir: "left" | "right" }) {
   return (
@@ -37,19 +38,18 @@ export default function Masters() {
   return (
     <section id="masters" className="masters" aria-labelledby="masters-title">
       <div className="masters__inner">
-        <div className="masters__intro">
-          <p className="masters__chip">
-            <strong className="masters__chip-value">500+</strong>
-            <span className="masters__chip-label">Masters</span>
-          </p>
-          <h2 id="masters-title" className="masters__title">
+        <Arrive className="masters__head">
+          <h2 id="masters-title" className="masters__title arrive-rise">
             Built by Scholars,
             <em className="masters__title-accent">Led by Industry Practitioners</em>
           </h2>
-          <p className="masters__lede">
+          <p className="masters__lede arrive-rise" style={{ "--i": 1 } as CSSProperties}>
             At Masters&rsquo; Union University, your classroom is powered by Ivy League academics and global business leaders, from Harvard to McKinsey, from Wharton to Google. Our Masters don&rsquo;t just teach the playbook. They wrote it.
           </p>
-          <div className="masters__nav">
+          <p className="masters__stat arrive-rise" style={{ "--i": 2 } as CSSProperties}>
+            <span className="masters__stat-value">500+</span> <span className="masters__stat-label">Masters</span>
+          </p>
+          <div className="masters__nav arrive-rise" style={{ "--i": 3 } as CSSProperties}>
             <button type="button" className="masters__nav-btn" aria-label="Previous videos" disabled={!canScrollPrev} onClick={() => scrollBy(-1)}>
               <Chevron dir="left" />
             </button>
@@ -57,27 +57,33 @@ export default function Masters() {
               <Chevron dir="right" />
             </button>
           </div>
-        </div>
+        </Arrive>
 
-        <div ref={railRef} className="masters__rail">
-          {MASTER_VIDEOS.map((item) => (
-            <button key={item.title} type="button" className="masters__card" aria-label={`Play: ${item.title}, ${item.tag}`} onClick={() => setVideo(item)}>
-              <span className="masters__frame">
+        <Arrive>
+          <div ref={railRef} className="masters__rail">
+            {MASTER_VIDEOS.map((item, i) => (
+              <button
+                key={item.title}
+                type="button"
+                className="photo-tile masters__card arrive-rise"
+                style={{ "--i": i } as CSSProperties}
+                aria-label={`Play: ${item.title}, ${item.tag}`}
+                onClick={() => setVideo(item)}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="masters__thumb" src={item.thumb} alt="" loading="lazy" decoding="async" />
+                <img className="photo-tile__img" src={item.thumb} alt="" loading="lazy" decoding="async" />
                 <span className="masters__play" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" focusable="false">
                     <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" />
                   </svg>
                 </span>
-              </span>
-              <span className="masters__tag">{item.tag}</span>
-              <span className="masters__card-title">{item.title}</span>
-            </button>
-          ))}
-        </div>
+                {/* The title is printed in the thumbnail, so only the tag is set here. */}
+                <span className="photo-tile__label">{item.tag}</span>
+              </button>
+            ))}
+          </div>
+        </Arrive>
       </div>
-      <div className="masters__bar" aria-hidden="true" />
 
       <dialog
         ref={dialogRef}

@@ -1,0 +1,228 @@
+/* Pieces shared by the homepage sections, taken from the sections the look was
+   agreed on: the white card (Built by students), the dark photo tile (Ten
+   Things), the running logo strips (Career) and the arrive-once motion.
+   Imported before the section sheets, so a section can adjust them. */
+
+/* ─── White card: 8px corners, thin line, gradient line along the bottom ───
+   <div class="mu-card">…<span class="mu-card__line" aria-hidden="true" /></div> */
+
+.mu-card {
+  position: relative;
+  padding: 24px 24px 32px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e8e8e8;
+}
+
+.mu-card__line {
+  position: absolute;
+  inset: 0;
+  border-bottom: 4px solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9fdbeb 0%, #c8e2ca 30%, #f9e8a6 56%, #f6d79a 76%, #f2c49e 100%) border-box;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0) border-box;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Dark photo tile: photo, dark fade, text at the foot ───
+   <li class="photo-tile"><img class="photo-tile__img" />
+     <p class="photo-tile__title" /><p class="photo-tile__label" /></li> */
+
+.photo-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: 14px;
+  isolation: isolate;
+  background: #1a1c1f;
+  color: #fff;
+  text-align: left;
+}
+
+.photo-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.2) 0%, rgb(0 0 0 / 0) 35%, rgb(0 0 0 / 0.85) 100%);
+}
+
+.photo-tile__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+}
+
+.photo-tile__title {
+  margin: 0;
+  font: 500 22px/1.15 var(--font-fraunces);
+  letter-spacing: -0.01em;
+}
+
+.photo-tile__label {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.8);
+}
+
+@media (hover: hover) {
+  .photo-tile:hover .photo-tile__img {
+    transform: scale(1.05);
+    filter: saturate(1.05);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mu-card {
+    padding: 48px 48px 56px;
+  }
+
+  .photo-tile {
+    padding: 20px;
+  }
+}
+
+/* ─── Running logo strips (components/home/LogoLanes.tsx) ─── */
+
+.logo-lanes {
+  --lane-gap: 8px;
+  display: grid;
+  gap: var(--lane-gap);
+}
+
+.logo-lanes__lane {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Moving the track by half its width puts the second copy where the first
+   started. The time follows the number of logos, so all lanes run at one speed. */
+.logo-lanes__track {
+  display: flex;
+  width: max-content;
+  animation: logo-lanes-run calc(var(--n) * 3.4s) linear infinite;
+}
+
+.logo-lanes__lane--reverse .logo-lanes__track {
+  animation-direction: reverse;
+}
+
+.logo-lanes__tiles {
+  display: flex;
+  flex: none;
+  gap: var(--lane-gap);
+  margin: 0;
+  padding: 0 var(--lane-gap) 0 0;
+  list-style: none;
+}
+
+/* Never narrower than the screen divided by the logos in the lane, so one copy
+   always covers the lane. */
+.logo-lanes__tile {
+  display: grid;
+  flex: none;
+  /* A definite row, so tall logos keep to the tile and stay centred. */
+  grid-template-rows: 100%;
+  place-items: center;
+  width: max(clamp(6.5rem, 5rem + 5vw, 10.1875rem), calc(100vw / var(--n)));
+  height: clamp(5.6rem, 4.3rem + 4.3vw, 8.75rem);
+  border-radius: 8px;
+  background: #f7f7f7;
+  transition: box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo-lanes__tile img {
+  width: auto;
+  height: auto;
+  max-width: 68%;
+  max-height: 46%;
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 0.32s ease;
+}
+
+@keyframes logo-lanes-run {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (hover: hover) {
+  .logo-lanes__lane:hover .logo-lanes__track {
+    animation-play-state: paused;
+  }
+
+  .logo-lanes__tile:hover {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgb(10 10 10 / 0.06);
+  }
+
+  .logo-lanes__tile:hover img {
+    filter: none;
+  }
+}
+
+/* ─── Arrive once (components/home/Arrive.tsx) ───
+   .arrive-rise rises 24px and fades in, 80ms apart by --i. */
+
+.arrive[data-motion] .arrive-rise {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), translate 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.arrive[data-motion="in"] .arrive-rise {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.arrive[data-motion] .mu-card__line {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1) 300ms;
+}
+
+.arrive[data-motion="in"] .mu-card__line {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-tile__img,
+  .logo-lanes__tile,
+  .logo-lanes__tile img {
+    transition: none;
+  }
+
+  .photo-tile:hover .photo-tile__img {
+    transform: none;
+  }
+
+  /* The strips stand still and scroll sideways by hand. */
+  .logo-lanes__lane {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .logo-lanes__track {
+    animation: none;
+  }
+
+  .logo-lanes__tiles[aria-hidden="true"] {
+    display: none;
+  }
+}

@@ -1,25 +1,20 @@
-/* "From the founder" band (components/home/FounderQuote.tsx). Content from
-   mastersunion.org #founders; look after the Masters' Union admissions
-   graphics: dark band, large bold quote with an italic serif ending, rounded
-   portrait card, ocean / energy / spark bar. */
+/* "From the founder" (components/home/FounderQuote.tsx). Content from
+   mastersunion.org #founders; look: a .mu-card (shared.css) on cream, the
+   portrait edge to edge on one side, the quote on the other. Vertical padding
+   and the 1280px container come from layout.css. */
 
 .founder-quote {
-  --founder-quote-ink: #0b0d10;
-  --founder-quote-ocean: #6fc6de;
-  --founder-quote-energy: #edc651;
-  --founder-quote-spark: #de7935;
+  --founder-quote-ink: #0a0a0a;
   --founder-quote-gutter: 20px;
   scroll-margin-top: 80px;
-  background: var(--founder-quote-ink);
-  color: #fff;
+  background: #fcf9f1;
+  color: var(--founder-quote-ink);
   font-family: var(--font-galano);
   -webkit-font-smoothing: antialiased;
 }
 
 .founder-quote__inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 64px var(--founder-quote-gutter);
+  padding-inline: var(--founder-quote-gutter);
 }
 
 .founder-quote__visually-hidden {
@@ -34,66 +29,62 @@
   border: 0;
 }
 
-.founder-quote__layout {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+/* Phones: the portrait sits above the quote. The photo runs to the card's
+   edges, so the padding is on the text. */
+.founder-quote__card {
+  display: grid;
+  padding: 0;
 }
 
-/* Phones: the portrait sits above the quote. */
 .founder-quote__photo {
-  width: 160px;
-  aspect-ratio: 4 / 5;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #1a1d22;
+  position: relative;
+  aspect-ratio: 5 / 4;
+  background: #3a322c;
 }
 
+/* The face is just right of the middle, near the top of the landscape source. */
 .founder-quote__img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 53% 0;
 }
 
 .founder-quote__figure {
-  position: relative;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
   min-width: 0;
-}
-
-.founder-quote__mark {
-  display: block;
-  height: 0.5em;
-  font: 700 clamp(72px, 12vw, 128px) / 1 var(--font-galano-bold);
-  color: var(--founder-quote-ocean);
-  user-select: none;
+  margin: 0;
+  padding: 28px 24px 32px;
 }
 
 .founder-quote__quote {
   margin: 0;
 }
 
+/* Larger than the section headings (22px, 30px from 768px): it is a quote. */
 .founder-quote__quote p {
   margin: 0;
-  font: 700 clamp(28px, 5vw, 60px) / 1.1 var(--font-galano-bold);
-  letter-spacing: -0.015em;
+  font: 400 clamp(28px, 4vw, 52px) / 1.15 var(--font-galano);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .founder-quote__accent {
   font-family: var(--font-fraunces);
+  font-size: 1.08em;
   font-style: italic;
-  font-weight: 500;
-  color: var(--founder-quote-energy);
+  font-weight: 350;
 }
 
 .founder-quote__caption {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 28px;
+  gap: 4px;
 }
 
 .founder-quote__name {
@@ -101,67 +92,39 @@
 }
 
 .founder-quote__role {
-  font: 400 15px / 1.4 var(--font-galano);
-  color: rgb(255 255 255 / 0.72);
+  font-size: 15px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--founder-quote-ink) 64%, transparent);
 }
 
-.founder-quote__bar {
-  height: 8px;
-  background: linear-gradient(90deg, var(--founder-quote-ocean) 0 33.333%, var(--founder-quote-energy) 33.333% 66.666%, var(--founder-quote-spark) 66.666% 100%);
-}
-
-/* From 640px the gutter grows and the band gets more room. */
 @media (min-width: 640px) {
   .founder-quote {
     --founder-quote-gutter: 32px;
   }
-
-  .founder-quote__inner {
-    padding-top: 72px;
-    padding-bottom: 72px;
-  }
 }
 
-/* From 768px the portrait sits beside the quote. */
+/* From 768px the portrait fills the left side of the card. */
 @media (min-width: 768px) {
-  .founder-quote__inner {
-    padding-top: 88px;
-    padding-bottom: 88px;
-  }
-
-  .founder-quote__layout {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 56px;
+  .founder-quote__card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: clamp(400px, 40vw, 520px);
   }
 
   .founder-quote__photo {
-    order: 2;
-    flex: 0 0 auto;
-    width: clamp(280px, 28vw, 340px);
+    aspect-ratio: auto;
   }
 
   .founder-quote__figure {
-    flex: 1 1 0;
+    padding: 32px 32px 40px;
   }
 }
 
-/* From 1024px the gutter and vertical padding reach their full size. */
 @media (min-width: 1024px) {
   .founder-quote {
     --founder-quote-gutter: 48px;
   }
 
-  .founder-quote__inner {
-    padding-top: 112px;
-    padding-bottom: 112px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .founder-quote * {
-    transition: none !important;
-    animation: none !important;
+  .founder-quote__figure {
+    padding: 48px 48px 56px;
   }
 }

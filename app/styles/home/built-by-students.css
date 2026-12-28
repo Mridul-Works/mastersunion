@@ -1,5 +1,5 @@
 /* "Built by students" (components/home/BuiltByStudents.tsx), the figures
-   section after the hero on /v1: F5 from the /breathertry trials. Values from
+   section below Campus Stories (#news) on /v1: F5 from the /breathertry trials. Values from
    the MU design system board "Final book: UI and motion" (Figma
    wF0di4ebUYvSsMBnFi5oZZ, node 1:10223):
    - Speeds: hover 240, enter 600, draw 900 (ms). Curves: settle (things that
@@ -25,7 +25,7 @@
   /* The gradient scribble from the design system board (Figma 1:5848),
      across the section behind the card, 120% wide so both rounded ends sit
      off the screen. */
-  background: url("/assets/built-by/scribble.svg") center / 120% auto no-repeat, #fcf9f1;
+  background: url("/assets/built-by/scribble.svg") center / 120% auto no-repeat, #fff;
   color: var(--built-by-ink);
   font-family: var(--font-galano);
   -webkit-font-smoothing: antialiased;
@@ -50,6 +50,12 @@
   align-items: flex-start;
   gap: 24px;
   margin-bottom: 32px;
+}
+
+/* Colour bar under the section, the same as under Campus Stories. */
+.built-by__bar {
+  height: 8px;
+  background: linear-gradient(90deg, #6fc6de 0 33.333%, #edc651 33.333% 66.666%, #de7935 66.666% 100%);
 }
 
 /* ─── Heading, with a gradient line that draws under the accent word ─── */

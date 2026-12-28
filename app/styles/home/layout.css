@@ -49,15 +49,15 @@
   overflow: hidden;
 }
 
-/* ─── Colour bars ───
+/* ─── Colour bar (Campus Stories, Built by students) ───
    The bar is the last child of its section; with padding on the section it
    would float 60px above the bottom edge, so it is pinned to the edge. */
 
-.home-page :is(.campus-stories, .tuesday, .founder-quote, .masters) {
+.home-page :is(.campus-stories, .built-by) {
   position: relative;
 }
 
-.home-page :is(.campus-stories__bar, .tuesday__bar, .founder-quote__bar, .masters__bar) {
+.home-page :is(.campus-stories__bar, .built-by__bar) {
   position: absolute;
   right: 0;
   bottom: 0;
