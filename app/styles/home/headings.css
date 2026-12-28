@@ -3,7 +3,7 @@
    words in light italic Fraunces, 22px / 24px on phones and 30px / 34px from
    768px. Imported after the section sheets, and scoped under .home-page so it
    also wins over their media-query sizes. Only fonts are set here: layout,
-   colour and spacing stay with each section. The hero (.home-hero) is not in
+   colour and spacing stay with each section. The hero (.hero) is not in
    the list on purpose. To restyle all section headings, change this file. */
 
 .home-page :is(

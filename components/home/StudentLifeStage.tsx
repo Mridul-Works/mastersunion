@@ -79,7 +79,7 @@ export default function StudentLifeStage() {
         >
           <div className="student-life__frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="student-life__photo" src={slide.image} alt="" loading={i === 0 ? "lazy" : "eager"} decoding="async" />
+            <img className="student-life__photo" src={slide.image} alt="" loading={i === 0 ? "lazy" : "eager"} fetchPriority="low" decoding="async" />
           </div>
           <div className="student-life__text">
             <p className="student-life__meta">

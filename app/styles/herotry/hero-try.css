@@ -1,0 +1,276 @@
+/* Trial hero for /herotry (components/herotry/HeroTry.tsx), after an agency
+   portfolio reference: an inset rounded dark frame below the site header, the dusk campus photo graded dark with the building
+   centred, a huge white headline bottom left and a small white film card
+   bottom right. Every rule is scoped under .hero-try. */
+
+.hero-try {
+  --ht-page: #f3f1ec;
+  --ht-ink: #0b0d10;
+  --ht-night: #120c08;
+  --ht-energy: #edc651;
+  --ht-spark: #de7935;
+  --ht-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Room for the fixed site header (announcement bar plus the pill). */
+  --ht-top: 88px;
+  --ht-edge: 10px;
+  --ht-pad: 18px;
+  --ht-radius: 22px;
+
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  padding: var(--ht-top) var(--ht-edge) var(--ht-edge);
+  background: var(--ht-page);
+}
+
+.hero-try__frame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--ht-radius);
+  background: var(--ht-night);
+  color: #fff;
+  container-type: size;
+}
+
+/* ─── Photo: the tower (60% across, a touch left of its true middle so the photo's right edge stays further out,, 46% down the photo) on the frame's centre line ─── */
+
+.hero-try__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-try__photo {
+  /* Phones: pinned to the top, its foot fades into the night. */
+  --ht-w: max(100cqw, 110cqh * 2000 / 1611);
+  position: absolute;
+  top: 0;
+  left: calc(50cqw - var(--ht-w) * 0.6);
+  width: var(--ht-w);
+  max-width: none;
+  height: auto;
+  filter: brightness(0.62) saturate(1.2) contrast(1.08);
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent), linear-gradient(180deg, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 85%, transparent), linear-gradient(180deg, #000 70%, transparent);
+  mask-composite: intersect;
+}
+
+/* Warm glow in the middle, dark edges, and a darker foot for the white type. */
+.hero-try__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(10, 6, 3, 0.7) 100%),
+    radial-gradient(ellipse 70% 60% at 52% 42%, rgba(222, 121, 53, 0.18), transparent 60%),
+    radial-gradient(ellipse 90% 85% at 52% 45%, transparent 45%, rgba(10, 6, 3, 0.8) 100%);
+}
+
+/* ─── Foot: headline left, card right, on the same inner padding ─── */
+
+.hero-try__foot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 22px;
+  width: 100%;
+  padding: var(--ht-pad);
+}
+
+
+.hero-try__title {
+  margin: 0;
+  font: 400 clamp(56px, 17vw, 96px) / 0.9 var(--font-galano-medium);
+  letter-spacing: -0.045em;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 6px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero-try__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero-try__line {
+  display: block;
+}
+
+/* ─── Film card ─── */
+
+.hero-try__card {
+  align-self: flex-end;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 14px 6px 6px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ht-ink);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+.hero-try__thumb {
+  position: relative;
+  flex: none;
+  width: 92px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #1a1d21;
+}
+
+.hero-try__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-try__thumb-btn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end start;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.hero-try__thumb-btn svg {
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s var(--ht-ease);
+}
+
+.hero-try__thumb-btn:hover svg,
+.hero-try__thumb-btn:focus-visible svg {
+  opacity: 1;
+}
+
+.hero-try__card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-try__card-title {
+  font: 400 17px/1.15 var(--font-galano-semibold);
+  letter-spacing: -0.01em;
+}
+
+.hero-try__card-sub {
+  margin-top: 3px;
+  color: #6b7076;
+  font: 400 12px/1.3 var(--font-galano);
+}
+
+.hero-try__card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.hero-try__apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--ht-ink);
+  color: #fff;
+  font: 400 12px/1 var(--font-galano-medium);
+  text-decoration: none;
+  transition:
+    background-color 0.3s var(--ht-ease),
+    color 0.3s var(--ht-ease);
+}
+
+.hero-try__apply:hover,
+.hero-try__apply:focus-visible {
+  background: var(--ht-energy);
+  color: var(--ht-ink);
+}
+
+.hero-try__sound {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eef0f2;
+  color: var(--ht-ink);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ht-ease);
+}
+
+.hero-try__sound:hover,
+.hero-try__sound:focus-visible {
+  background: var(--ht-energy);
+}
+
+@media (min-width: 768px) {
+  .hero-try {
+    --ht-edge: 14px;
+    --ht-pad: 28px;
+    --ht-radius: 28px;
+  }
+}
+
+/* ─── Desktop: headline at the far left, card at the far right, one baseline ─── */
+
+@media (min-width: 1024px) {
+  .hero-try {
+    --ht-top: 92px;
+    --ht-pad: 40px;
+  }
+
+  .hero-try__photo {
+    /* Covers the frame with the building's middle on the frame's middle. */
+    --ht-w: max(100cqw, 136cqh);
+    top: calc(50cqh - var(--ht-w) * 0.8055 * 0.46);
+    -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 99%);
+    mask-image: linear-gradient(90deg, #000 62%, transparent 99%);
+  }
+
+  .hero-try__foot {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+
+
+  .hero-try__title {
+    font-size: clamp(96px, min(11.5vw, 21cqh), 190px);
+  }
+
+  .hero-try__card {
+    flex: none;
+    padding-right: 18px;
+  }
+
+  .hero-try__thumb {
+    width: 112px;
+  }
+
+  .hero-try__card-title {
+    font-size: 19px;
+  }
+}

@@ -253,6 +253,7 @@ export default function TenThings() {
               src={item.image}
               alt=""
               loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "low" : undefined}
               decoding="async"
             />
           </div>
