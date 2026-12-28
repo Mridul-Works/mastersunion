@@ -28,9 +28,11 @@
   --fs-display-s: 88px;
   --fs-display-i: 100px;
   --fs-lede-hero: 18px;
-  /* Left edge of the page container, for the absolutely placed copy and figures. */
+  /* Left edge of the page container, for the absolutely placed copy. */
   --hero-gutter: 20px;
   --container-x: max(var(--hero-gutter), calc((100% - 1280px) / 2 + var(--hero-gutter)));
+  /* The copy rests on this: the same 60px as every section's bottom padding (layout.css). */
+  --hero-pad-bottom: 60px;
   position: relative;
   isolation: isolate;
   height: 100vh;
@@ -77,10 +79,10 @@
 
 /* ─── Stage: the photo, cover-fitted by the script ─── */
 
-.hero .jelly {
+.hero .photo {
   position: absolute;
   inset: 0;
-  will-change: transform;
+  pointer-events: none;
 }
 
 .hero .stage {
@@ -102,12 +104,6 @@
 .hero .zoom {
   position: absolute;
   inset: 0;
-  transform: scale(1.04);
-  transition: transform 3s var(--ease);
-}
-
-.hero.is-in .zoom {
-  transform: none;
 }
 
 /* ─── Times of day: three graded copies of the photo, cross-faded by the script ─── */
@@ -254,12 +250,7 @@
   }
 }
 
-/* While dragged, the photo warps. */
-.hero.is-wobble .jelly {
-  filter: url(#jellyF);
-}
-
-/* ─── Foreground: copy and figures ─── */
+/* ─── Foreground: the copy, resting on the hero's bottom padding ─── */
 
 .hero .fg {
   position: absolute;
@@ -275,20 +266,19 @@
 
 .hero .copy {
   position: absolute;
-  top: 46%;
+  bottom: var(--hero-pad-bottom);
   left: var(--container-x);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   width: min(480px, 40vw);
-  transform: translateY(-50%);
 }
 
 /* Display heading: Galano regular, the key word in italic Fraunces, a little larger. */
 .hero h1 {
   margin: 0;
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 0.8;
   word-spacing: 0.1em;
   text-shadow: 0 4px 40px rgba(9, 9, 9, 0.35);
 }
@@ -319,6 +309,7 @@
   font-size: var(--fs-lede-hero);
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.78);
+  padding-top:20px;
 }
 
 .hero .lede b {
@@ -331,55 +322,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.hero .proof {
-  position: absolute;
-  bottom: clamp(22px, 5vh, 48px);
-  left: var(--container-x);
-  display: flex;
-  align-items: flex-start;
-  gap: 0;
-  /* A tight dark edge plus a wide soft one, so the white figures read over the road and trees. */
-  text-shadow:
-    0 1px 2px rgba(9, 9, 9, 0.55),
-    0 2px 18px rgba(9, 9, 9, 0.6);
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 1s var(--ease) 0.9s,
-    transform 1s var(--ease) 0.9s;
-}
-
-.hero.is-in .proof {
-  opacity: 1;
-  transform: none;
-}
-
-.hero .proof div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 0 28px;
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.hero .proof div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.hero .proof b {
-  font: 400 22px/1 var(--font-serif);
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero .proof span {
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.62);
 }
 
 .hero .reveal {
@@ -418,11 +360,10 @@
 .hero.is-stacked .copy {
   top: auto;
   right: var(--container-x);
-  bottom: clamp(16px, 3vh, 28px);
+  bottom: var(--hero-pad-bottom);
   left: var(--container-x);
   gap: 12px;
   width: auto;
-  transform: none;
 }
 
 .hero.is-stacked h1 .l,
@@ -433,28 +374,6 @@
 
 .hero.is-stacked .lede {
   max-width: 34em;
-}
-
-/* The figures move to the top, clear of the site header. */
-.hero.is-stacked .proof {
-  top: 120px;
-  right: var(--container-x);
-  bottom: auto;
-  left: var(--container-x);
-  flex-wrap: wrap;
-  row-gap: 12px;
-}
-
-.hero.is-stacked .proof div {
-  padding: 0 16px;
-}
-
-.hero.is-stacked .proof div:first-child {
-  padding-left: 0;
-}
-
-.hero.is-stacked .proof b {
-  font-size: 18px;
 }
 
 /* ─── The two buttons (the source's site buttons) ─── */
@@ -670,7 +589,7 @@
   mask: url("/assets/hero/hero-building-cutout.webp") center / 100% 100% no-repeat;
 }
 
-/* Only the fade at the foot stays, under the figures. */
+/* Only the fade at the foot stays, under the copy. */
 .hero .shade {
   background: linear-gradient(0deg, rgba(9, 9, 9, 0.6) 0%, rgba(9, 9, 9, 0) 20%);
 }
@@ -691,17 +610,12 @@
   text-shadow: 0 1px 10px rgba(9, 9, 9, 0.35);
 }
 
-/* The figures sit at the foot, over the trees and the dark fade: white. */
-.hero .proof {
-  color: #fff;
-}
-
 /* Narrower than the source, so the intro line stays on the sky and off the building's corner. */
 .hero .copy {
   width: min(430px, 36vw);
 }
 
-/* One soft black shadow under all the hero's content (copy, buttons, figures):
+/* One soft black shadow under all the hero's content (copy and buttons):
    darkest at the left and the foot, gone before the building's middle. It sits
    behind .fg's children and stays inside the hero (overflow: hidden), so the
    white type reads over the sky without a visible edge. */
@@ -716,7 +630,7 @@
   pointer-events: none;
 }
 
-/* Stacked: the copy is at the foot and the figures at the top, so the shadow rises from the bottom. */
+/* Stacked: the copy is at the foot, so the shadow rises from the bottom. */
 .hero.is-stacked .fg::before {
   background: linear-gradient(0deg, rgba(9, 9, 9, 0.5) 0%, rgba(9, 9, 9, 0.28) 32%, rgba(9, 9, 9, 0) 60%);
 }
@@ -757,8 +671,7 @@
 }
 
 /* Stacked layout: the copy sits at the foot over the dark trees, so it goes
-   back to white text and the dark-surface buttons; the figures sit at the top,
-   on the sky, in dark text. */
+   back to white text and the dark-surface buttons. */
 .hero.is-stacked h1,
 .hero.is-stacked h1 .d,
 .hero.is-stacked .lede b {
@@ -791,21 +704,6 @@
     0 12px 32px -14px rgba(0, 0, 0, 0.5);
   color: #fff;
 }
-
-.hero.is-stacked .proof {
-  color: var(--hero-ink);
-  text-shadow: none;
-}
-
-.hero.is-stacked .proof div {
-  border-left-color: color-mix(in srgb, var(--hero-ink) 20%, transparent);
-}
-
-.hero.is-stacked .proof span {
-  color: color-mix(in srgb, var(--hero-ink) 66%, transparent);
-}
-
-
 /* ─── Real sky ───
    Over the pastel wash above (kept as the fallback) sits a drawn sky, behind
    the building and the copy: .sky__tone is the sky's colour at each time of

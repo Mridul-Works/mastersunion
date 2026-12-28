@@ -1,4 +1,5 @@
 import HomeHero from "@/components/home/HomeHero";
+import HeroProof from "@/components/home/HeroProof";
 import TenThings from "@/components/home/TenThings";
 import CampusStories from "@/components/home/CampusStories";
 import Doors from "@/components/home/Doors";
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <main className="home-page">
       <HomeHero />
+      <HeroProof />
       <TenThings />
       <CampusStories />
       <Doors />

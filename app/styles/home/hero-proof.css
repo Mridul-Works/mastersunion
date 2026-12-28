@@ -1,0 +1,91 @@
+/* Breather band after the hero (components/home/HeroProof.tsx): the four
+   figures from the hero, on white, with thin rules between them. Serif
+   figures over small Galano labels, after the admissions graphics' stat chips.
+   Vertical padding and the 1280px container come from layout.css. */
+
+.hero-proof {
+  --hero-proof-ink: #0b0d10;
+  --hero-proof-gutter: 20px;
+  background: var(--mu-white);
+  color: var(--hero-proof-ink);
+  font-family: var(--font-galano);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-proof__inner {
+  padding-inline: var(--hero-proof-gutter);
+}
+
+.hero-proof__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 0;
+  margin: 0;
+}
+
+.hero-proof__item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  padding-inline: 20px;
+  border-left: 1px solid color-mix(in srgb, var(--hero-proof-ink) 14%, transparent);
+}
+
+/* First of each row on phones: no rule, flush with the container edge. */
+.hero-proof__item:nth-child(odd) {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hero-proof__figure {
+  margin: 0;
+  font: 400 40px/1 var(--font-fraunces);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hero-proof__label {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--hero-proof-ink) 62%, transparent);
+}
+
+@media (min-width: 640px) {
+  .hero-proof {
+    --hero-proof-gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-proof {
+    --hero-proof-gutter: 48px;
+  }
+
+  .hero-proof__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero-proof__item {
+    padding-inline: 32px;
+  }
+
+  .hero-proof__item:nth-child(odd) {
+    padding-left: 32px;
+    border-left: 1px solid color-mix(in srgb, var(--hero-proof-ink) 14%, transparent);
+  }
+
+  .hero-proof__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hero-proof__figure {
+    font-size: 56px;
+  }
+
+  .hero-proof__label {
+    font-size: 14px;
+  }
+}

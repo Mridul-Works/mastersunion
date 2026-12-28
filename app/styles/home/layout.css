@@ -8,6 +8,7 @@
    A new section adds its section class and its container class to the lists. */
 
 .home-page :is(
+  .hero-proof,
   .campus-stories,
   .doors,
   .tuesday,
@@ -24,6 +25,7 @@
 }
 
 .home-page :is(
+  .hero-proof__inner,
   .campus-stories__inner,
   .doors__inner,
   .tuesday__inner,

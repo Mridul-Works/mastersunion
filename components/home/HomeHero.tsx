@@ -4,8 +4,9 @@
 // lib/sections/hero.js, and the hero rules of styles/sections/base.css,
 // styles/theme.css and styles/components/buttons.css). One full-screen photo of
 // the campus building, graded three ways and cross-faded through a day
-// (morning, afternoon, evening); office windows light up as evening comes; the
-// four figures count up once; dragging the photo makes it wobble like jelly.
+// (morning, afternoon, evening); office windows light up as evening comes. The
+// four figures moved to HeroProof.tsx, the band after the hero. The copy rests
+// on the hero's 60px bottom padding. The photo is static and ignores the pointer.
 // The photo's own sky is cut away and a drawn sky shows in its place: a
 // gradient per time of day (cross-faded with the photo) and drifting clouds
 // made from SVG fractal noise (the two heroCloud filters below). The hero is
@@ -14,7 +15,7 @@
 // The markup below is the server-rendered shell: lib/home-hero.js fills it in
 // and animates it on the client, and finds its parts by these ids and classes,
 // so they keep the source's names. Styles: app/styles/home/hero.css, every rule
-// scoped under .hero. The figures and the moments' copy are the source's.
+// scoped under .hero. The moments' copy is the source's.
 import { useEffect } from "react";
 import { preload } from "react-dom";
 import initHero from "@/lib/home-hero";
@@ -31,13 +32,6 @@ const CLOUDS = [
   { id: "heroCloudA", freq: "0.0032 0.0075", seed: 11, gain: 3.4, cut: -1.62, depth: 11 },
   { id: "heroCloudB", freq: "0.0036 0.008", seed: 47, gain: 3.4, cut: -1.66, depth: 11 },
   { id: "heroCloudFar", freq: "0.006 0.02", seed: 23, gain: 3, cut: -1.5, depth: 5 },
-];
-
-const PROOF = [
-  { to: 593, pre: "₹", post: " Cr", label: "portfolio value" },
-  { to: 30, post: "+", label: "startups incubated" },
-  { to: 5, pre: "₹", post: " Cr", label: "student-run fund" },
-  { to: 6, label: "on Shark Tank India" },
 ];
 
 export default function HomeHero() {
@@ -89,7 +83,7 @@ export default function HomeHero() {
         <div className="sky__veil sky__veil--evening" data-k={2} />
       </div>
 
-      <div className="jelly" id="jelly">
+      <div className="photo">
         <div className="stage" id="stage">
           <div className="zoom">
             {/* The same photo three times, each graded for a time of day. Only the last carries the alt text. */}
@@ -125,7 +119,7 @@ export default function HomeHero() {
       <div className="shade" aria-hidden="true" />
       <div className="sheet" aria-hidden="true" />
 
-      {/* The warp used while the photo is being dragged, and the cloud filters for the sky. */}
+      {/* The cloud filters for the sky. */}
       <svg className="hero__defs" width="0" height="0" aria-hidden="true" focusable="false">
         {/* Clouds: fractal noise cut to a soft shape, lit from the upper left so each
             cloud has a bright top and a blue-grey underside. The element's own paint is ignored. */}
@@ -142,26 +136,9 @@ export default function HomeHero() {
             <feComposite in="tone" in2="shape" operator="in" />
           </filter>
         ))}
-        <filter id="jellyF" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
-          <feTurbulence id="jellyN" type="fractalNoise" baseFrequency="0.0035 0.006" numOctaves="2" seed="4" result="n" />
-          <feDisplacementMap id="jellyD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
       </svg>
 
       <div className="fg">
-        <div className="proof" id="proof" role="group" aria-label="Masters' Union in numbers">
-          {PROOF.map((item) => (
-            <div key={item.label}>
-              <b data-to={item.to} data-pre={item.pre} data-post={item.post}>
-                {item.pre}
-                {item.to}
-                {item.post}
-              </b>
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </div>
-
         <div className="copy" id="copy">
           <h1 id="hero-title" className="reveal">
             <span className="l">Learn by </span>

@@ -4,6 +4,7 @@
 // are the homepage's own, in the same order as app/page.tsx.
 import MuIntro from "@/components/v1/MuIntro";
 import HomeHero from "@/components/home/HomeHero";
+import HeroProof from "@/components/home/HeroProof";
 import TenThings from "@/components/home/TenThings";
 import CampusStories from "@/components/home/CampusStories";
 import Doors from "@/components/home/Doors";
@@ -23,6 +24,7 @@ export default function Page() {
       <MuIntro>
         <HomeHero />
       </MuIntro>
+      <HeroProof />
       <TenThings />
       <CampusStories />
       <Doors />
