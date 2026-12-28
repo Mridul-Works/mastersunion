@@ -4,12 +4,13 @@
    under .home-page, so it overrides each section's own padding and width (the
    older values are still in those sheets, unused). The side gutters inside the
    container stay with each section (20px, 32px from 640px, 48px from 1024px).
-   Not included, on purpose: the hero and Ten Things, which are full-screen.
+   Not included, on purpose: the hero, which is full-screen.
    A new section adds its section class and its container class to the lists. */
 
 .home-page :is(
   .hero-proof,
   .built-by,
+  .ten-things,
   .campus-stories,
   .doors,
   .tuesday,
@@ -28,6 +29,7 @@
 .home-page :is(
   .hero-proof__inner,
   .built-by__inner,
+  .ten-things__inner,
   .campus-stories__inner,
   .doors__inner,
   .tuesday__inner,
