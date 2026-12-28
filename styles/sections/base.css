@@ -1,0 +1,221 @@
+*{box-sizing:border-box}
+html,body{margin:0;background:#090909;color:#fff;font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ======================= Stage: fills exactly one viewport ======================= */
+.hero{position:relative;height:100vh;height:100dvh;min-height:560px;overflow:hidden;background:#090909;isolation:isolate}
+.stage{position:absolute;left:0;top:0;width:2000px;height:1611px;transform-origin:0 0;transform:scale(.5)}   /* cover-fitted by JS */
+.zoom{position:absolute;inset:0;transform:scale(1.04);transition:transform 3s var(--ease)}
+.hero.is-in .zoom{transform:none}
+
+/* ---------- Times of day: three graded copies of the photo, cross-faded by JS ---------- */
+.look{position:absolute;inset:0;isolation:isolate;opacity:0;will-change:opacity}
+.look img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.look .tint,.look .sun{position:absolute;inset:0;pointer-events:none}
+/* Morning: cool, soft, pale */
+.look--morning img{filter:brightness(1.06) saturate(.78) contrast(.94)}
+.look--morning .tint{background:linear-gradient(180deg,rgba(165,185,225,.55) 0%,rgba(215,200,225,.4) 38%,rgba(250,215,200,.3) 60%,rgba(0,0,0,0) 82%);mix-blend-mode:color}
+.look--morning .sun{background:radial-gradient(900px 600px at 96% 64%,rgba(255,222,200,.45),transparent 70%);mix-blend-mode:screen}
+/* Afternoon: clear, neutral, bright */
+.look--noon img{filter:brightness(1.07) saturate(.86) contrast(1.06)}
+.look--noon .tint{background:linear-gradient(180deg,rgba(120,170,225,.6) 0%,rgba(165,200,235,.42) 40%,rgba(0,0,0,0) 68%);mix-blend-mode:color}
+.look--noon .sun{background:radial-gradient(1100px 700px at 72% -6%,rgba(255,252,238,.4),transparent 70%);mix-blend-mode:screen}
+/* Evening: the photo as shot, a touch warmer */
+.look--evening img{filter:brightness(.94) saturate(1.06) contrast(1.03)}
+.look--evening .tint{background:linear-gradient(180deg,rgba(255,160,90,.14) 0%,rgba(255,130,70,.18) 62%,rgba(0,0,0,0) 100%);mix-blend-mode:soft-light}
+.look--evening .sun{background:radial-gradient(900px 620px at 10% 66%,rgba(255,150,70,.4),transparent 70%);mix-blend-mode:screen}
+
+/* ---------- Facade overlay (SVG, photo pixels) ---------- */
+.svg{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible;pointer-events:none}   /* above the three looks (JS gives them z-index 0–2) */
+.w{mix-blend-mode:screen;opacity:0;transition:opacity 1.2s var(--soft)}
+.w.on{opacity:.34}
+/* the pointed window: a pane of lit glass, not a yellow block.
+   Soft MU-gradient tint, light from the ceiling, one reflection that sweeps across,
+   a crisp edge on the glass and a faint spill onto the facade around it.
+   Screen blend keeps the mullions and reflections of the photo visible. */
+.focus-win{mix-blend-mode:screen;opacity:0;transition:opacity 1.4s var(--soft)}
+.focus-win.is-on{opacity:1}
+.fw-spill{fill:#F4E2AE;opacity:.26;filter:url(#glassSpill)}
+.fw-tint{fill:url(#glassTint)}
+.fw-depth{fill:url(#glassDepth)}
+.fw-rim{fill:none;stroke:#FFFFFF;stroke-width:1.4;stroke-opacity:.7;stroke-linejoin:round}
+
+.shade{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(9,9,9,.78) 0%,rgba(9,9,9,.5) 24%,rgba(9,9,9,0) 46%),
+             linear-gradient(180deg,rgba(9,9,9,.55) 0%,rgba(9,9,9,0) 16%),
+             linear-gradient(0deg,rgba(9,9,9,.6) 0%,rgba(9,9,9,0) 20%)}
+
+/* ======================= One window, one pointer (light, one line) ======================= */
+.pt{position:absolute;z-index:3;left:0;top:0;display:flex;align-items:center;transform:translateY(-50%);pointer-events:none}
+.pt.is-flip{flex-direction:row-reverse;transform:translate(-100%,-50%)}
+.pt.is-on{pointer-events:auto}
+.pt__dot{position:relative;flex:none;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--orange-2);border:2.5px solid #fff;
+  box-shadow:0 0 0 4px rgba(247,211,68,.35),0 0 22px 4px rgba(247,211,68,.85),0 2px 8px rgba(9,9,9,.5);transform:scale(0);transition:transform .7s var(--ease)}
+.pt.is-flip .pt__dot{margin-left:0;margin-right:-7px}
+.pt__dot::after{content:"";position:absolute;inset:-2.5px;border-radius:50%;border:2px solid var(--orange-2);opacity:0;animation:ring 2.2s ease-out infinite}
+.pt__line{flex:none;width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--orange-2),#F7D344);
+  box-shadow:0 0 8px rgba(247,211,68,.8),0 1px 3px rgba(9,9,9,.45);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.pt.is-flip .pt__line{transform-origin:right;background:linear-gradient(270deg,var(--orange-2),#F7D344)}
+.pt__chip{display:flex;align-items:center;gap:10px;height:34px;padding:0 15px;border-radius:54px;white-space:nowrap;
+  position:relative;color:#fff;
+  /* watery glass: barely frosted, clear in the middle, light caught on the rims */
+  background:radial-gradient(120% 140% at 20% 0%,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 45%,rgba(255,255,255,0) 70%),
+             linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  backdrop-filter:blur(3px) saturate(150%) brightness(1.08);-webkit-backdrop-filter:blur(3px) saturate(150%) brightness(1.08);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -4px 10px -6px rgba(255,255,255,.22),inset 6px 0 12px -10px rgba(255,255,255,.25),0 8px 22px -12px rgba(9,9,9,.35);
+  text-shadow:0 1px 6px rgba(9,9,9,.45);
+  opacity:0;transform:translateX(-8px);transition:opacity .7s var(--soft),transform .8s var(--ease)}
+.pt.is-flip .pt__chip{transform:translateX(8px)}
+.pt.is-flip .pt__chip{flex-direction:row-reverse}
+.pt__title{font:500 13.5px/1 var(--font-sans-medium);letter-spacing:-.01em}
+.pt__sep{width:3px;height:3px;border-radius:50%;background:var(--orange-2);flex:none;box-shadow:0 0 6px var(--orange-2)}
+.pt__meta{font:400 13px/1 var(--font-sans);color:rgba(255,255,255,.72)}
+
+/* in: window glows → dot → line → label. out: reverse */
+.pt.is-on .pt__dot{transform:scale(1);transition-delay:.35s}
+.pt.is-on .pt__line{transform:scaleX(1);transition-delay:.55s}
+.pt.is-on .pt__chip{opacity:1;transform:none;transition-delay:.75s}
+.pt:not(.is-on) .pt__dot{transition-delay:.35s;transition-duration:.45s}
+.pt:not(.is-on) .pt__line{transition-delay:.15s;transition-duration:.45s}
+.pt:not(.is-on) .pt__chip{transition-duration:.45s}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+
+/* ======================= Foreground UI ======================= */
+.fg{position:absolute;inset:0;z-index:5;pointer-events:none}
+.fg a,.fg button{pointer-events:auto}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(9,9,9,.18);backdrop-filter:blur(6px) saturate(150%);-webkit-backdrop-filter:blur(6px) saturate(150%);
+  border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -6px 14px -10px rgba(255,255,255,.18)}
+.nav{position:fixed;z-index:200;top:20px;left:50%;transform:translateX(-50%);width:calc(100% - 2 * var(--gutter));max-width:var(--container);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;padding:8px 8px 8px 24px;border-radius:54px;
+  transition:opacity 1s var(--ease) .4s,transform .6s var(--ease),top .5s var(--ease),max-width .7s var(--ease),padding .5s var(--ease),background-color .5s,box-shadow .5s}
+/* once you scroll: a darker, narrower bar that reads over light and dark sections alike */
+.nav.is-scrolled{top:12px;max-width:1120px;padding:6px 6px 6px 22px;background:rgba(9,9,9,.74);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.16),0 18px 40px -18px rgba(9,9,9,.6)}
+.nav.is-hidden{transform:translate(-50%,calc(-100% - 30px))}
+/* scrolling down: only the logo and Apply; scrolling up: the bar stretches out again with the links */
+@media (min-width:901px){
+  .nav__links{max-width:640px;overflow:hidden;transition:max-width .7s var(--ease),opacity .45s var(--ease)}
+  .nav.is-compact{max-width:340px;gap:0}
+  .nav.is-compact .nav__links{max-width:0;opacity:0;pointer-events:none}
+}
+/* the logo, drawn in white through its own shape; an orange glint sweeps across it */
+.nav__logo{display:block;flex:none;text-decoration:none;border-radius:6px}
+.nav__mark{display:block;width:148px;height:30px;background:linear-gradient(100deg,#fff 0 42%,#F7D344 48%,var(--orange-2) 50%,#F7D344 52%,#fff 58% 100%) 115% 0/260% 100% no-repeat,#fff;
+  -webkit-mask:url("https://images.mastersunion.link/uploads/09122026/v1/mu-logo-dark.webp") left center/contain no-repeat;mask:url("https://images.mastersunion.link/uploads/09122026/v1/mu-logo-dark.webp") left center/contain no-repeat;
+  transition:background-position 1.2s var(--ease);animation:navGlint 1.6s var(--ease) 1.3s backwards}
+.nav__logo:hover .nav__mark{background-position:-15% 0}
+@keyframes navGlint{from{background-position:115% 0}to{background-position:-15% 0}}
+.nav__logo:focus-visible{outline:2px solid var(--orange-2);outline-offset:6px}
+.nav.is-scrolled .nav__mark{width:128px;height:26px}
+.nav__mark{transition:background-position 1.2s var(--ease),width .5s var(--ease),height .5s var(--ease)}
+/* links: a soft pill follows the pointer; an orange dot marks the section you are in */
+.nav__links{position:relative;display:flex;gap:2px;font-size:14px}
+.nav__lamp{position:absolute;left:0;top:50%;height:36px;margin-top:-18px;width:0;border-radius:54px;pointer-events:none;opacity:0;
+  background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s}
+.nav__links a{position:relative;z-index:1;padding:10px 15px;border-radius:54px;text-decoration:none;color:rgba(255,255,255,.72);transition:color .25s}
+.nav__links a:hover,.nav__links a.is-on{color:#fff}
+.nav__links a::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--orange-2);
+  box-shadow:0 0 8px var(--orange-2);transform:scale(0);transition:transform .45s var(--ease)}
+.nav__links a.is-on::after{transform:none}
+.nav__links a:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+.nav__end{display:flex;align-items:center;gap:8px}
+.nav__apply svg{transition:transform .35s var(--ease)}
+.nav__apply:hover svg{transform:translateX(3px)}
+.nav__menu{display:none;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);cursor:pointer;position:relative}
+.nav__menu i{position:absolute;left:14px;right:14px;height:1.5px;border-radius:2px;background:#fff;transition:transform .45s var(--ease)}
+.nav__menu i:first-child{transform:translateY(-3.5px)}
+.nav__menu i:last-child{transform:translateY(3.5px)}
+.nav.is-open .nav__menu i:first-child{transform:rotate(45deg)}
+.nav.is-open .nav__menu i:last-child{transform:rotate(-45deg)}
+.nav__menu:focus-visible{outline:2px solid var(--orange-2);outline-offset:3px}
+/* how far down the page you are */
+.nav__prog{position:absolute;left:26px;right:26px;bottom:-1px;height:1.5px;border-radius:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,var(--orange),var(--orange-2));transform-origin:left;transform:scaleX(var(--p,0));transition:opacity .4s}
+.nav.is-scrolled .nav__prog{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:54px;font:500 14px/1 var(--font-sans-medium);text-decoration:none;transition:background .25s,color .25s}
+.btn--primary{background:var(--orange);color:#090909}
+.btn--primary:hover{background:#FAFAFA}
+.btn--ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
+.btn--ghost:hover{background:rgba(255,255,255,.1)}
+.btn--lg{min-height:50px;padding:0 26px;font-size:15px}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+.copy{position:absolute;left:var(--container-x);top:46%;transform:translateY(-50%);width:min(440px,32vw);display:flex;flex-direction:column;gap:20px}
+.eyebrow{margin:0;display:flex;align-items:center;gap:10px;font:500 12px/1 var(--font-sans-medium);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:live 2.2s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(247,211,68,.55)}70%,100%{box-shadow:0 0 0 9px rgba(247,211,68,0)}}
+h1{margin:0;font-weight:400;line-height:1.04;word-spacing:.1em;text-shadow:0 4px 40px rgba(9,9,9,.35)}
+h1 .l{display:block;font-family:var(--font-sans-medium);font-weight:500;letter-spacing:-.03em;font-size:min(6.4vw,10.6vh,112px);margin-bottom:.06em}
+h1 .d{display:block;font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:min(7vw,11.6vh,124px);color:#fff}
+.lede{margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.55;color:rgba(255,255,255,.78)}
+.lede b{color:#fff;font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.eyebrow .phase{display:inline-block;color:#fff;transition:opacity .6s var(--soft),transform .6s var(--soft)}
+.eyebrow .phase.is-swap{opacity:0;transform:translateY(-6px)}
+
+.proof{position:absolute;left:var(--container-x);bottom:clamp(22px,5vh,48px);display:flex;align-items:flex-start;gap:0;text-shadow:0 2px 16px rgba(9,9,9,.5);
+  opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease) .9s,transform 1s var(--ease) .9s}
+.hero.is-in .proof{opacity:1;transform:none}
+.proof div{display:flex;flex-direction:column;gap:6px;padding:0 28px;border-left:1px solid rgba(255,255,255,.18)}
+.proof div:first-child{border-left:0;padding-left:0}
+.proof b{font:500 22px/1 var(--font-sans-medium);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.proof span{font-size:11.5px;letter-spacing:.02em;color:rgba(255,255,255,.62);white-space:nowrap}
+.hero.is-stacked .proof{display:none}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.hero.is-in .reveal{opacity:1;transform:none}
+.hero.is-in .reveal:nth-child(2){transition-delay:.12s}
+.hero.is-in .reveal:nth-child(3){transition-delay:.24s}
+.hero.is-in .reveal:nth-child(4){transition-delay:.36s}
+.nav:not(.is-ready){opacity:0}
+
+/* ======================= Stacked layout (phones, tall screens) ======================= */
+.hero.is-stacked .shade{background:linear-gradient(180deg,rgba(9,9,9,.6) 0%,rgba(9,9,9,0) 18%),linear-gradient(0deg,rgba(9,9,9,.95) 0%,rgba(9,9,9,.75) 20%,rgba(9,9,9,0) 40%)}
+.hero.is-stacked .copy{top:auto;bottom:clamp(16px,3vh,28px);transform:none;width:auto;left:var(--container-x);right:var(--container-x);gap:12px}
+.hero.is-stacked h1 .l,.hero.is-stacked h1 .d{display:inline;font-size:clamp(34px,9.6vw,72px);margin:0}
+.hero.is-stacked .lede{font-size:14px;max-width:34em}
+.hero.is-stacked .btn--ghost{display:none}
+@media (max-width:900px){
+  .nav{top:14px;padding-left:18px}
+  .nav.is-scrolled{top:10px;padding-left:16px}
+  .nav__mark,.nav.is-scrolled .nav__mark{width:118px;height:24px}
+  .nav__menu{display:grid}
+  .nav__apply{min-height:40px;padding:0 16px}
+  .nav__apply svg{display:none}
+  .nav__lamp{display:none}
+  .nav__links{position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;gap:2px;padding:10px;border-radius:24px;
+    background:rgba(9,9,9,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 24px 50px -20px rgba(9,9,9,.7);
+    opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s,transform .45s var(--ease)}
+  .nav.is-open .nav__links{opacity:1;transform:none;pointer-events:auto}
+  .nav__links a{padding:14px 16px;font-size:17px}
+  .nav__links a::after{left:auto;right:18px;bottom:50%;margin:0 0 -2px}
+  .pt__chip{height:30px;padding:0 12px;gap:8px}
+  .pt__title{font-size:12.5px}
+  .pt__meta,.pt__sep{display:none}
+  .pt__line{width:24px}
+}
+/* ======================= Glass slab: the whole section, wobbles like jelly when dragged ======================= */
+.hero{touch-action:pan-y}
+.jelly{position:absolute;inset:0;will-change:transform}
+.stage,.stage img{-webkit-user-drag:none;user-select:none}
+.sheet{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.07) 36%,rgba(255,255,255,0) 44%,
+                           rgba(255,255,255,0) 58%,rgba(255,255,255,.045) 64%,rgba(255,255,255,0) 70%),
+    radial-gradient(120% 70% at 70% -10%,rgba(255,255,255,.08),rgba(255,255,255,0) 60%);
+  background-size:220% 100%,100% 100%;background-position:var(--sx,30%) 0,0 0;
+  mix-blend-mode:screen;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.05),
+             inset 0 30px 80px -40px rgba(255,255,255,.12),inset 0 -40px 90px -50px rgba(57,181,215,.1);
+  animation:sheen 18s ease-in-out infinite alternate}
+@keyframes sheen{from{--sx:20%}to{--sx:80%}}
+@property --sx{syntax:'<percentage>';inherits:false;initial-value:30%}
+.hero.is-wobble .jelly{filter:url(#jellyF)}
+@media (max-height:640px){ .hero.is-stacked .lede{display:none} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+}

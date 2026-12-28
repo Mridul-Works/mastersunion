@@ -1,0 +1,152 @@
+/* =====================================================================
+   SECTION 8 — A Tuesday at Masters' Union: the day dial (light)
+   Pinned while you scroll. A clock dial sits half off the left edge:
+   hour numerals, half-hour ticks and one photo at each moment's real
+   time. Each step turns the dial so the next moment comes round to the
+   orange marker at 3 o'clock; the right side shows that hour's story.
+   Previous / Next, arrow keys, the photos and the progress bar jump
+   between hours; "Skip the day" leaves the section.
+   ===================================================================== */
+.dy{--o:#E38330;--o2:#E38330;--bg:#FAFAFA;--ink:#090909;--ink2:rgba(9,9,9,.7);--ink3:rgba(9,9,9,.46);--hair:rgba(9,9,9,.13);
+  --serif:var(--font-serif);--sans:var(--font-sans);--mono:var(--font-sans);
+  --gx:var(--gutter);--out:cubic-bezier(.16,.84,.24,1);--ease:cubic-bezier(.65,0,.35,1);
+  --D:min(118vh,74vw,1360px);
+  position:relative;height:calc(var(--n,6) * 80vh + 100vh);background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.dy{--tk:rgba(9,9,9,.28);--tk2:rgba(9,9,9,.6);--face:rgba(255,255,255,.55);--glow:rgba(255,255,255,.7);transition:color .5s}
+.dy.is-night{--o:#F7D344;--o2:#F7D344;--ink:#FAFAFA;--ink2:rgba(250,250,250,.74);--ink3:rgba(250,250,250,.5);--hair:rgba(250,250,250,.16);
+  --tk:rgba(250,250,250,.3);--tk2:rgba(250,250,250,.7);--face:rgba(255,255,255,.04);--glow:rgba(227,131,48,.14)}
+.dy__pin{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
+.dy__pin::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 70% at 0% 50%,var(--glow),transparent 70%)}
+
+/* ---------- the dial ---------- */
+.dy__wheel{position:absolute;left:calc(var(--D) * -.5);top:50%;width:var(--D);height:var(--D);margin-top:calc(var(--D) / -2);pointer-events:none}
+.dy__rot{position:absolute;inset:0;will-change:transform}
+.dy__rot svg,.dy__fixed{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dy__face{fill:var(--face);stroke:var(--hair);stroke-width:1}
+.dy__track{fill:none;stroke:var(--hair);stroke-width:1}
+.dy__tick{stroke:var(--tk);stroke-width:1.2}
+.dy__tick.is-major{stroke:var(--tk2);stroke-width:1.6}
+.dy__arc{fill:none;stroke:var(--o);stroke-width:2.5;stroke-linecap:round}
+.dy__mark{fill:var(--o)}
+.dy__hr{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:500 clamp(10px,calc(var(--D) * .012),13px)/1 var(--mono);letter-spacing:.08em;color:var(--ink3);
+  font-variant-numeric:tabular-nums;will-change:transform,opacity}
+
+/* one photo per moment, at its time on the dial */
+.dy__item{position:absolute;left:0;top:0;width:calc(var(--D) * .12);aspect-ratio:1;margin:calc(var(--D) * -.06) 0 0 calc(var(--D) * -.06);
+  padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+.dy__plate{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#F7D344;
+  box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--hair),0 24px 40px -22px rgba(9,9,9,.55);transition:box-shadow .6s var(--out)}
+.dy__plate img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.7) contrast(.95);transition:filter .8s var(--out)}
+.dy__item.on .dy__plate{box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--o),0 30px 50px -22px rgba(227,131,48,.55)}
+.dy__item.on .dy__plate img{filter:none}
+
+/* inside the dial */
+.dy__cat{position:absolute;left:clamp(18px,2.6vw,44px);top:50%;transform:translateY(-50%);width:calc(var(--D) * .27 - clamp(18px,2.6vw,44px));margin:0}
+.dy__cat small{display:block;font:500 10.5px/1.3 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+.dy__phase{display:block;margin:12px 0;font:italic 300 clamp(26px,2.8vw,44px)/1.04 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.dy__name{display:none}
+
+/* text that rolls out and back in */
+.dy__sw{display:block;overflow:hidden;padding-bottom:.08em}
+.dy__sw > span{display:block;transition:transform .6s var(--out),opacity .5s}
+.dy__sw.is-out > span{transform:translateY(-110%);opacity:0;transition:transform .3s cubic-bezier(.6,0,.8,.3),opacity .25s}
+.dy__sw.is-pre > span{transform:translateY(110%);opacity:0;transition:none}
+.dy__sw.is-back.is-out > span{transform:translateY(110%)}
+.dy__sw.is-back.is-pre > span{transform:translateY(-110%)}
+
+/* ---------- right: heading, the hour, controls ---------- */
+.dy__right{position:absolute;top:clamp(40px,7vh,80px);bottom:clamp(24px,4.5vh,44px);right:var(--container-x);left:max(calc(var(--D) * .5 + clamp(40px,5vw,96px)), var(--container-x));
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(16px,3vh,32px)}
+.dy__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:clamp(14px,2.4vh,22px);border-bottom:1px solid var(--hair)}
+.dy__label{margin:0 0 12px;display:flex;align-items:center;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+.dy__label i{width:6px;height:6px;border-radius:50%;background:var(--o)}
+.dy__title{margin:0;font-weight:400;line-height:1.04}
+.dy__title .s{font:var(--h2-s);letter-spacing:var(--h2-s-track)}
+.dy__title .i{font:var(--h2-i);font-style:italic;letter-spacing:var(--h2-i-track);color:var(--o)}
+.dy__sub{margin:10px 0 0;max-width:44ch;font:400 clamp(13px,1vw,15px)/1.5 var(--sans);color:var(--ink2)}
+.dy__after{margin:2px 0 0;max-width:40ch;font:italic 300 clamp(17px,1.4vw,22px)/1.4 var(--serif);color:var(--ink)}
+.dy__after em{color:var(--o)}
+.dy__card.is-on .dy__txt > :nth-child(6){transition-delay:.58s}
+.dy__tools{flex:none;display:flex;align-items:center;gap:16px;padding-bottom:4px}
+.dy__count{display:none}
+.dy__skip{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 16px;border-radius:54px;border:1px solid var(--hair);background:transparent;
+  color:var(--ink);cursor:pointer;font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.dy__skip i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--hair);transition:transform .5s var(--out),border-color .3s}
+.dy__skip svg{width:11px;height:11px}
+.dy__skip:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dy__skip:hover i{border-color:currentColor;transform:translateY(2px)}
+.dy__skip:focus-visible,.dy__btn:focus-visible,.dy__cta:focus-visible,.dy__item:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+
+/* the hour: text on the left, a portrait photo on the right */
+.dy__cards{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
+.dy__card{grid-area:1/1;min-height:0;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(24px,3.4vw,56px);pointer-events:none}
+.dy__card.is-on{pointer-events:auto}
+.dy__txt{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px);min-width:0}
+.dy__txt > *{opacity:0;transform:translateY(22px);transition:opacity .3s ease,transform .45s var(--out)}
+.dy__card.is-past .dy__txt > *{transform:translateY(-18px)}
+.dy__card.is-on .dy__txt > *{opacity:1;transform:none;transition-duration:.7s,1s}
+.dy__card.is-on .dy__txt > :nth-child(1){transition-delay:.18s}
+.dy__card.is-on .dy__txt > :nth-child(2){transition-delay:.26s}
+.dy__card.is-on .dy__txt > :nth-child(3){transition-delay:.34s}
+.dy__card.is-on .dy__txt > :nth-child(4){transition-delay:.42s}
+.dy__card.is-on .dy__txt > :nth-child(5){transition-delay:.5s}
+.dy__when{display:flex;align-items:baseline;gap:12px;margin:0}
+.dy__no{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--ink3)}
+.dy__time{font:600 clamp(48px,5vw,86px)/.92 var(--font-sans-medium);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.dy__ap{font:500 clamp(12px,1vw,15px)/1 var(--mono);letter-spacing:.16em;color:var(--o)}
+.dy__h{margin:0;font:italic 400 clamp(24px,2.2vw,36px)/1.12 var(--serif);font-variation-settings:'opsz' 48;letter-spacing:-.015em;text-wrap:balance}
+.dy__p{margin:0;max-width:46ch;font:400 clamp(14px,1.05vw,16px)/1.65 var(--sans);color:var(--ink2);text-wrap:pretty}
+.dy__meta{margin:4px 0 0;padding-top:14px;border-top:1px solid var(--hair);max-width:46ch;display:flex;flex-direction:column;gap:7px;font:400 13px/1.45 var(--sans);color:var(--ink2)}
+.dy__meta small{font:500 9.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--o)}
+.dy__fig{position:relative;margin:0;height:min(100%,460px);aspect-ratio:4/5;justify-self:end;border-radius:16px;overflow:hidden;background:#F7D344;
+  box-shadow:0 40px 70px -40px rgba(9,9,9,.55);clip-path:inset(0 0 100% 0 round 16px);transition:clip-path .45s cubic-bezier(.6,0,.8,.3)}
+.dy__card.is-past .dy__fig{clip-path:inset(100% 0 0 0 round 16px)}
+.dy__card.is-on .dy__fig{clip-path:inset(0 0 0 0 round 16px);transition:clip-path 1.15s var(--out) .22s}
+.dy__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.16);transition:transform 1.8s var(--out)}
+.dy__card.is-on .dy__fig img{transform:scale(1.01)}
+.dy__cta{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 20px;border-radius:54px;background:var(--ink);color:var(--bg);text-decoration:none;
+  font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;transition:background .35s}
+.dy__cta i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;font-style:normal;transition:transform .5s var(--out)}
+.dy__cta:hover{opacity:.88}
+.dy__cta:hover i{transform:translateX(3px)}
+
+/* footer: counter, progress, buttons */
+.dy__foot{display:flex;align-items:center;gap:18px;padding-top:clamp(14px,2.4vh,22px);border-top:1px solid var(--hair)}
+.dy__num{margin:0;font:400 15px/1 var(--serif);font-style:italic;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dy__num b{font:500 13px/1 var(--mono);font-style:normal;color:var(--ink)}
+.dy__bar{position:relative;flex:1;height:1px;background:var(--hair);cursor:pointer}
+.dy__bar::before{content:"";position:absolute;inset:-12px 0}
+.dy__bar i{position:absolute;left:0;top:-.5px;height:2px;width:100%;background:var(--o);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.dy__hint{display:none}
+.dy__btn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--hair);background:transparent;color:var(--ink);cursor:pointer;
+  transition:background .3s,color .3s,border-color .3s,opacity .3s,transform .25s}
+.dy__btn svg{width:15px;height:15px}
+.dy__btn:hover:not(:disabled){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dy__btn:active:not(:disabled){transform:scale(.94)}
+.dy__btn:disabled{opacity:.3;cursor:default}
+
+/* ---------- phones and portrait screens: the dial hangs from the top ---------- */
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .dy{--D:min(150vw,820px);--rh:clamp(170px,28vh,260px);height:calc(var(--n,6) * 70vh + 100vh)}
+  .dy__pin{min-height:0}
+  .dy__pin::before{background:radial-gradient(70% 40% at 50% 0%,var(--glow),transparent 70%)}
+  .dy__wheel{left:50%;margin-left:calc(var(--D) / -2);top:calc(var(--rh) - var(--D) - 6px);margin-top:0}
+  .dy__cat,.dy__title,.dy__sub{display:none}
+  .dy__after{font-size:16px}
+  .dy__right{top:calc(var(--rh) + 12px);left:18px;right:18px;bottom:14px;gap:12px}
+  .dy__head{align-items:center;padding-bottom:10px}
+  .dy__label{margin:0;letter-spacing:.16em}
+  .dy__skip span{display:none}
+  .dy__skip{padding:0 5px}
+  .dy__card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:12px}
+  .dy__fig{height:100%;width:100%;aspect-ratio:auto;min-height:90px;justify-self:stretch}
+  .dy__time{font-size:38px}
+  .dy__h{font-size:21px}
+  .dy__p{font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .dy__meta{display:none}
+}
+@media (max-height:720px) and (min-width:901px){ .dy__p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden} .dy__meta{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .dy *,.dy *::before,.dy *::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+}

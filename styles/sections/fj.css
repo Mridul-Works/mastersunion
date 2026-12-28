@@ -1,0 +1,159 @@
+/* =====================================================================
+   SECTION 9 — Founders in the making: the climb (dark)
+   The photos build a staircase, one step per funding stage, lowest on
+   the left. An orange line climbs the outline of the stairs to the
+   stage you are on; that step comes into colour and the panel beside it
+   lists its ventures. On arrival the stairs are laid bottom-up and the
+   line climbs once on its own, then it is yours: hover, tap, arrow keys.
+   ===================================================================== */
+.fj{--o:#F7D344;--ink:#090909;--paper:#FAFAFA;--dim:rgba(250,250,250,.66);--mute:rgba(250,250,250,.42);--hair:rgba(250,250,250,.12);
+  --serif:var(--font-serif);--sans:var(--font-sans);--mono:var(--font-sans);
+  --gx:var(--gutter);--out:cubic-bezier(.16,.84,.24,1);
+  position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--sans);
+  padding:clamp(72px,12vh,140px) 0 clamp(64px,10vh,120px)}
+.fj::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 35% at 12% 18%,rgba(250,250,250,.035),transparent 70%)}
+.fj__wrap{max-width:calc(var(--container) + var(--gx) * 2);margin:0 auto;padding:0 var(--gx)}
+.fj [data-in]{opacity:0;transform:translateY(18px);transition:opacity 1s var(--soft),transform 1.1s var(--out);transition-delay:calc(var(--in,0) * 1ms)}
+.fj.is-in [data-in]{opacity:1;transform:none}
+
+/* ---------- heading ---------- */
+.fj__head{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;margin-bottom:clamp(64px,10vh,110px)}
+.fj__label{margin:0 0 18px;display:flex;align-items:center;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+.fj__label i{width:7px;height:7px;border-radius:50%;background:var(--o);box-shadow:0 0 14px var(--o)}
+.fj__title{margin:0;font-weight:400;line-height:1.04}
+.fj__tl{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .24em 0;margin-bottom:-.24em}
+.fj__tl > span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--out)}
+.fj__tl + .fj__tl > span{transition-delay:.1s}
+.fj.is-in .fj__tl > span{transform:none}
+.fj__title .s{font:var(--h2-s);letter-spacing:var(--h2-s-track)}
+.fj__title .i{font:var(--h2-i);font-style:italic;letter-spacing:var(--h2-i-track);color:var(--o)}
+.fj__sub{margin:18px 0 0;max-width:44ch;font:400 16px/1.55 var(--sans);color:var(--dim)}
+.fj__all{flex:none;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 18px;border-radius:54px;border:1px solid rgba(250,250,250,.24);color:var(--paper);
+  text-decoration:none;font:500 13.5px/1 var(--font-sans-medium);transition:background .35s,color .35s,border-color .35s}
+.fj__all i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(250,250,250,.08);transition:background .35s,transform .45s var(--out)}
+.fj__all svg{width:12px;height:12px}
+.fj__all:hover{background:var(--paper);color:#090909;border-color:var(--paper)}
+.fj__all:hover i{background:var(--o);transform:translateX(2px)}
+.fj__all:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+
+/* ---------- stage: panel left, stairs right ---------- */
+.fj__stage{display:grid;grid-template-columns:minmax(280px,.72fr) 1.7fr;gap:clamp(32px,4.4vw,80px);align-items:end}
+
+/* the panel */
+.fj__panel{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(420px,60vh,560px)}
+.fj__pin{display:flex;flex-direction:column}
+.fj__pk{margin:0 0 14px;display:flex;align-items:baseline;gap:10px;font:500 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.fj__pk b{font:500 10.5px/1 var(--mono);color:var(--o)}
+.fj__pn{margin:0;font:400 clamp(34px,3.2vw,48px)/1.02 var(--serif);letter-spacing:-.025em}
+.fj__pd{margin:14px 0 0;font:400 14.5px/1.55 var(--sans);color:var(--dim);max-width:34ch}
+.fj__vl{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--hair)}
+.fj__vl li{border-bottom:1px solid var(--hair)}
+.fj__v{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 4px 12px 0;color:inherit;text-decoration:none;border-radius:12px;
+  transition:background .35s,padding .45s var(--out)}
+.fj__v img{width:52px;height:52px;border-radius:10px;object-fit:cover;display:block;background:#090909}
+.fj__vt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fj__vt b{font:500 17px/1.1 var(--font-sans-medium);letter-spacing:-.015em}
+.fj__vt small{font:500 9.5px/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fj__vr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.fj__vr b{font:600 18px/1 var(--font-sans-medium);letter-spacing:-.03em;white-space:nowrap}
+.fj__vr small{font:500 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.fj__v:hover,.fj__v:focus-visible{background:rgba(250,250,250,.05);padding-left:10px;outline:none}
+.fj__v:hover .fj__vr b,.fj__v:focus-visible .fj__vr b{color:var(--o)}
+.fj__ctrl{display:flex;align-items:center;gap:10px}
+.fj__btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(250,250,250,.22);background:none;color:var(--paper);cursor:pointer;
+  transition:background .3s,color .3s,border-color .3s,opacity .3s,transform .25s}
+.fj__btn svg{width:15px;height:15px}
+.fj__btn:hover:not(:disabled){background:var(--o);border-color:var(--o);color:#090909}
+.fj__btn:active:not(:disabled){transform:scale(.93)}
+.fj__btn:disabled{opacity:.25;cursor:default}
+.fj__btn:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+.fj__hint{margin-left:8px;font:500 10px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+
+/* the stairs */
+.fj__stairs{position:relative;height:clamp(420px,60vh,560px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:100%;gap:10px;align-items:end}
+.fj__stairs::after{content:"";position:absolute;left:-12px;right:-12px;bottom:-14px;height:1px;background:var(--hair)}   /* the ground */
+.fj__step{position:relative;height:var(--h);display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;outline:none}
+.fj__step:focus-visible .fj__tile{box-shadow:0 0 0 2px var(--o)}
+.fj__tile{position:relative;flex:var(--f,1) 1 0;min-height:0;border-radius:12px;overflow:hidden;background:#090909;box-shadow:inset 0 0 0 1px rgba(250,250,250,.06)}
+.fj__tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);background:linear-gradient(180deg,transparent 55%,rgba(9,9,9,.55))}
+.fj__tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);display:block;
+  filter:grayscale(1) sepia(.22) brightness(.36) contrast(1.15);transform:scale(1.04);transition:filter .8s var(--soft),transform 1.4s var(--out)}
+.fj__step:hover .fj__tile img{filter:grayscale(1) sepia(.22) brightness(.6) contrast(1.1)}
+/* the venture's name, on its own photo, when its step is lit */
+.fj__tn{position:absolute;left:10px;bottom:10px;z-index:1;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 9px;border-radius:54px;background:rgba(9,9,9,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);color:#fff;font:500 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .5s var(--soft),transform .7s var(--out)}
+.fj__step.is-on .fj__tn{opacity:1;transform:none;transition-delay:.25s}
+.fj__step.is-on .fj__tile img{filter:none;transform:none}
+.fj__tile.is-pick{box-shadow:0 0 0 2px var(--o),0 0 30px -6px var(--o)}
+.fj__tile.is-pick img{transform:scale(1.06)}
+.fj__lab{position:absolute;left:0;right:0;bottom:calc(100% + 26px);display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.fj__lab i{font:normal 500 10px/1 var(--mono);letter-spacing:.18em;color:var(--mute);transition:color .5s}
+.fj__lab b{font:500 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .5s}
+.fj__step.is-on .fj__lab i{color:var(--o)}
+.fj__step.is-on .fj__lab b{color:var(--paper)}
+
+/* the climbing line */
+.fj__line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.fj__line path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fj__base{stroke:rgba(250,250,250,.18);stroke-width:1;stroke-dasharray:2 5}
+.fj__lit{stroke:var(--o);stroke-width:2;filter:drop-shadow(0 0 6px rgba(247,211,68,.7));transition:stroke-dashoffset 1s var(--out)}
+.fj__dot{position:absolute;left:0;top:0;z-index:2;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--o);pointer-events:none;
+  box-shadow:0 0 0 5px rgba(247,211,68,.18),0 0 20px var(--o);transition:transform 1s var(--out),opacity .5s}
+.fj__glow{position:absolute;left:0;top:0;z-index:-1;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(247,211,68,.16),transparent);transition:transform 1.2s var(--out)}
+
+/* arrival: the stairs are laid bottom-up, step by step */
+.fj__tile{transition:opacity .8s var(--soft),transform 1s var(--out),box-shadow .4s}
+.fj:not(.is-in) .fj__tile{opacity:0;transform:translateY(44px) scale(.94)}
+.fj:not(.is-in) .fj__lab,.fj:not(.is-in) .fj__dot,.fj:not(.is-in) .fj__line{opacity:0}
+.fj__lab,.fj__line{transition:opacity .8s var(--soft)}
+.fj.is-in:not(.is-settled) .fj__tile{transition-delay:calc(200ms + var(--c) * 120ms + var(--k) * 80ms)}
+.fj.is-in:not(.is-settled) .fj__lab{transition-delay:calc(700ms + var(--c) * 120ms)}
+.fj.is-in:not(.is-settled) .fj__line{transition-delay:1.2s}
+
+/* ---------- the numbers ---------- */
+.fj__pfoot{display:flex;flex-direction:column;gap:24px}
+.fj__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair);padding-top:20px}
+.fj__stat{margin:0;display:flex;flex-direction:column;gap:9px;padding-right:12px}
+.fj__stat + .fj__stat{border-left:1px solid var(--hair);padding-left:16px}
+.fj__stat b{font:500 clamp(24px,2vw,30px)/1 var(--font-sans-medium);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fj__stat span{font:500 9px/1.45 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.fj__stat:nth-child(2) b{color:var(--o)}
+
+@media (max-width:1000px){
+  .fj__stage{grid-template-columns:minmax(0,1fr)}
+  .fj__stairs{order:-1;margin-top:60px}
+  .fj__panel{min-height:0}
+}
+@media (max-width:760px){
+  .fj__head{flex-direction:column;align-items:flex-start}
+  .fj__stairs{height:300px;gap:4px;margin-top:40px}
+  .fj__tile{border-radius:4px}
+  .fj__lab{bottom:calc(100% + 18px)}
+  .fj__lab b,.fj__tn{display:none}
+  .fj__stat + .fj__stat{padding-left:12px}
+  .fj__hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .fj *,.fj *::before,.fj *::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+}
+
+/* ===== palette: black / ivory / white / yellow / teal / orange / mint / dark green ===== */
+/* course card: white, black text */
+.pf__card{background:#FFFFFF;color:#090909;border-color:rgba(9,9,9,.08);
+  box-shadow:0 30px 60px -34px rgba(9,9,9,.85);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pf__card::before{background:#FFFFFF}
+.pf__card::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(250,250,250,.7),transparent 65%)}
+.pf__card.is-hot{border-color:rgba(9,9,9,.14);box-shadow:0 36px 70px -32px rgba(9,9,9,.9)}
+.pf__cf{border-top-color:rgba(9,9,9,.1)}
+.pf__card mark,.pf__card.is-hot mark{color:#E38330;text-decoration-color:#F7D344}
+/* "Apply" button: yellow */
+.pf__go,.pf__card.is-hot .pf__go{background:#F7D344;border-color:#F7D344;color:#090909}
+.pf__go i,.pf__card.is-hot .pf__go i{background:#090909;color:#FFFFFF}
+.pf__go.is-closed{background:none;border-color:rgba(9,9,9,.3);color:#090909}
+/* "Round 1 open" tag: mint with dark green text */
+.pf__st{background:#FBECE0;color:#E38330;border-color:#FBECE0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pf__st.is-soon{color:#E38330}
+.pf__st.is-closed i{background:rgba(227,131,48,.4)}
+/* night mode in the day section: yellow circle needs a black arrow */
+.dy.is-night .dy__cta i{color:#090909}

@@ -1,0 +1,152 @@
+/* =====================================================================
+   Student stories. Heading + controls left, four story cards right. Light by default;
+   dark with .sx--dark (see the end of this file).
+   Built on the design-system tokens: --container-w, --section-py, the type
+   scale (--h2-s/--h2-i, --fs-h3, --fs-body, --fs-label…), the type gaps and
+   the gradient heading word. See DESIGN-SYSTEM.md.
+   ===================================================================== */
+
+.sx{position:relative;isolation:isolate;overflow:hidden;background:var(--grey-95);color:var(--grey-5);
+  padding:var(--section-py) 0;font-family:var(--font-sans)}
+.sx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sx__amb{display:none}   /* no ambient glow: a clean white page */
+
+.sx__wrap{width:var(--container-w);margin-inline:auto;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);
+  gap:clamp(40px,5vw,72px);align-items:stretch}
+
+/* ---------- left ---------- */
+.sx__intro{display:flex;flex-direction:column;min-width:0}
+.sx__label{display:flex;align-items:center;gap:10px;margin:0 0 var(--gap-label);
+  font:500 var(--fs-label)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(9,9,9,.56)}
+.sx__label i{width:7px;height:7px;border-radius:50%;background:var(--mu-gradient)}
+.sx__title{margin:0;font-weight:400;line-height:var(--lh-h2)}
+.sx__title .s{font:var(--h2-s);color:var(--grey-5)}
+.sx__title .i{display:inline-block;font:var(--h2-i);font-style:italic;
+  background:var(--mu-gradient-mid);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
+.sx__lede{margin:var(--gap-head-text) 0 0;max-width:36ch;font:400 var(--fs-body)/var(--lh-body) var(--font-sans);color:rgba(9,9,9,.66)}
+
+/* where you are: big counter + the open story's topic */
+.sx__now{margin-top:auto;padding-top:var(--gap-head-content);display:flex;align-items:flex-end;gap:16px;
+  border-bottom:1px solid var(--grey-80);padding-bottom:18px}
+.sx__count{margin:0;display:flex;align-items:baseline;gap:8px;font:italic 400 64px/.9 var(--font-serif);letter-spacing:-.02em;color:var(--grey-5)}
+.sx__count b{font-weight:400;display:inline-block;animation:sxNum .7s var(--ease)}
+.sx__count span{font:500 var(--fs-label-sm)/1 var(--font-sans);font-style:normal;letter-spacing:1px;color:rgba(9,9,9,.46)}
+.sx__topic{margin:0 0 8px auto;font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(9,9,9,.6)}
+@keyframes sxNum{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+
+.sx__ctrl{display:flex;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.sx__btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;cursor:pointer;color:var(--grey-5);
+  background:#FFFFFF;border:1px solid var(--grey-80);
+  transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.sx__btn:hover{background:var(--grey-95);border-color:var(--grey-60)}
+.sx__btn:active{transform:scale(.94)}
+.sx__btn:focus-visible{outline:2px solid var(--mu-teal);outline-offset:3px}
+.sx__btn--play{background:var(--grey-5);color:#FFFFFF;border-color:transparent}
+.sx__btn--play:hover{background:var(--grey-20);border-color:transparent}
+.sx__all{margin-left:auto}
+
+/* ---------- right: the deck ---------- */
+.sx__deck{display:flex;gap:12px;height:clamp(500px,64vh,600px);min-width:0}
+.sx__card{position:relative;flex:1 1 0;min-width:78px;border-radius:var(--r-3);overflow:hidden;background:var(--grey-90);
+  box-shadow:0 0 0 1px rgba(9,9,9,.06);
+  transition:flex-grow .9s cubic-bezier(.7,0,.2,1),box-shadow .6s}
+.sx__card.is-on{flex-grow:6;box-shadow:0 0 0 1px rgba(9,9,9,.06),0 30px 60px -30px rgba(9,9,9,.28)}
+
+/* photos stay bright and clean; only a soft fade at the bottom of closed cards so the spine reads */
+.sx__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);
+  filter:brightness(1.04) contrast(1.03) saturate(1.05);transform:scale(1.06);transition:filter .9s var(--soft),transform 1.6s var(--ease)}
+.sx__card:not(.is-on) .sx__img{filter:grayscale(1) brightness(1.02) contrast(1.05)}
+.sx__card:not(.is-on):hover .sx__img{filter:grayscale(0) brightness(1.04) contrast(1.03) saturate(1.05);transform:scale(1.02)}
+.sx__card.is-on .sx__img{transform:scale(1)}
+.sx__shade{position:absolute;inset:0;pointer-events:none;transition:opacity .6s var(--soft);
+  background:linear-gradient(0deg,rgba(9,9,9,.5) 0%,rgba(9,9,9,.12) 40%,rgba(9,9,9,0) 62%)}
+.sx__card.is-on .sx__shade{background:linear-gradient(0deg,rgba(9,9,9,.84) 0%,rgba(9,9,9,.5) 34%,rgba(9,9,9,0) 64%)}
+
+/* the whole card is the tab (click / Enter / Space to open) */
+.sx__hit{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}
+.sx__card.is-on .sx__hit{cursor:default}
+.sx__hit:focus-visible{outline:2px solid var(--mu-teal);outline-offset:-3px}
+
+/* closed: number at the top, topic up the spine */
+.sx__spine{position:absolute;z-index:1;inset:18px 0 26px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  pointer-events:none;transition:opacity .35s var(--soft)}
+.sx__spine b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--grey-5);
+  font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:.5px}
+.sx__spine span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;
+  font:400 var(--fs-h3)/1 var(--font-serif);letter-spacing:-.01em;color:#FFFFFF;text-shadow:0 2px 12px rgba(0,0,0,.35);transition:transform .5s var(--ease)}
+.sx__card:not(.is-on):hover .sx__spine span{transform:rotate(180deg) translateY(6px)}
+.sx__card.is-on .sx__spine{opacity:0}
+
+/* open: the story on a white frosted card, fading in once the card has opened */
+.sx__panel{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:32px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-h3-text);
+  opacity:0;transform:translateY(18px);transition:opacity .25s var(--soft),transform .4s var(--ease)}
+.sx__card.is-on .sx__panel{opacity:1;transform:none;transition:opacity .6s var(--soft) .45s,transform .8s var(--ease) .45s}
+.sx__meta{display:flex;align-items:center;gap:12px;margin:0;font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.sx__chip{padding:7px 12px;border-radius:var(--r-pill);color:#FFFFFF;background:rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.sx__h{margin:0;max-width:26ch;font:400 var(--fs-h3)/var(--lh-h3) var(--font-serif);letter-spacing:-.01em;color:#FFFFFF;text-wrap:balance}
+.sx__p{margin:0;max-width:52ch;font:400 var(--fs-body)/var(--lh-body) var(--font-sans);color:rgba(255,255,255,.84);text-wrap:pretty}
+.sx__read{margin-top:var(--gap-h3-text)}
+
+/* time left on the open story */
+.sx__bar{position:absolute;z-index:3;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.4)}
+.sx__bar i{display:block;height:100%;background:var(--mu-gradient);transform-origin:left;transform:scaleX(0);animation:sxBar linear forwards}
+@keyframes sxBar{to{transform:scaleX(1)}}
+
+/* ---------- tablet: a narrower intro ---------- */
+@media (max-width:1100px){
+  .sx__wrap{grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:40px}
+  .sx__card{min-width:64px}
+  .sx__panel{padding:22px}
+}
+
+/* ---------- phones and narrow tablets: everything stacks; cards open downwards ---------- */
+@media (max-width:900px){
+  .sx__wrap{grid-template-columns:minmax(0,1fr);gap:var(--gap-head-content)}
+  .sx__now{margin-top:0;padding-top:var(--gap-head-content)}
+  .sx__count{font-size:48px}
+  .sx__all{margin-left:0}
+  .sx__deck{flex-direction:column;height:auto;gap:10px}
+  .sx__card{flex:none;min-width:0;height:76px}
+  /* the open card grows to fit its story: photo on top, the full text on the card below, never cut */
+  .sx__card.is-on{height:auto;padding-top:min(62vw,340px)}
+  .sx__card.is-on .sx__panel{position:relative;inset:auto;padding:20px 20px 24px}
+  .sx__card.is-on .sx__shade{background:linear-gradient(0deg,rgba(9,9,9,.92) 0%,rgba(9,9,9,.7) 45%,rgba(9,9,9,0) 72%)}
+  .sx__spine{inset:0 20px;flex-direction:row;justify-content:flex-start;gap:16px}
+  .sx__spine span{writing-mode:horizontal-tb;transform:none;font-size:20px}
+  .sx__card:not(.is-on):hover .sx__spine span{transform:translateX(4px)}
+  .sx__card:not(.is-on) .sx__shade{background:rgba(9,9,9,.38)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sx__card,.sx__img,.sx__panel,.sx__spine{transition:none!important}
+  .sx__count b{animation:none}
+}
+
+/* =====================================================================
+   Dark: .sx.sx--dark (the home page uses this; sections alternate white / black).
+   The shared dark surface from tokens.css: pure black, studio light from the top,
+   white text in three strengths, 10% hairlines. The photos carry the colour;
+   closed cards sit back in dimmed black and white, the open story is the one lit thing.
+   ===================================================================== */
+.sx--dark{background:var(--dark-spot),var(--dark-bg);color:var(--dark-ink)}
+.sx--dark .sx__label{color:rgba(255,255,255,.6)}
+.sx--dark .sx__title .s{color:var(--dark-ink)}
+.sx--dark .sx__title .i{background-image:var(--mu-gradient)}
+.sx--dark .sx__lede{color:var(--dark-mute)}
+.sx--dark .sx__now{border-color:var(--dark-hair)}
+.sx--dark .sx__count{color:var(--dark-ink)}
+.sx--dark .sx__count span{color:var(--dark-faint)}
+.sx--dark .sx__topic{color:rgba(255,255,255,.6)}
+.sx--dark .sx__btn{background:rgba(255,255,255,.04);border-color:var(--dark-hair);color:var(--dark-ink)}
+.sx--dark .sx__btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.sx--dark .sx__btn--play{background:var(--dark-ink);color:#000;border-color:transparent}
+.sx--dark .sx__btn--play:hover{background:var(--grey-80);border-color:transparent}
+.sx--dark .sx__card{background:var(--dark-card);box-shadow:0 0 0 1px var(--dark-hair)}
+.sx--dark .sx__card.is-on{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 40px 80px -40px rgba(0,0,0,.95)}
+.sx--dark .sx__card:not(.is-on) .sx__img{filter:grayscale(1) brightness(.62) contrast(1.08)}
+.sx--dark .sx__card:not(.is-on):hover .sx__img{filter:grayscale(0) brightness(.9) contrast(1.03) saturate(1.05)}
+.sx--dark .sx__card:not(.is-on) .sx__shade{background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,0) 65%)}
+.sx--dark .sx__bar{background:rgba(255,255,255,.22)}

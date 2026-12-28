@@ -1,0 +1,161 @@
+/* =====================================================================
+   Faculty: "Taught by people who actually did it." components/sections/FacultyMix.jsx
+   Dark (the shared --dark-* surface), one screen, no pinning: the page never stops.
+   Top: heading + lede, stats on the right (they count up on arrival).
+   Body: the 40 / 30 / 30 mix (left) · the open group's six faculty (right).
+   Background: the MU section scribble, still. Under a mouse, a torch lights it
+   in the MU gradient. (The draw-in and the sweep were removed: calmer.)
+   ===================================================================== */
+
+.fm{--ink:var(--dark-ink);--mute:var(--dark-mute);--faint:var(--dark-faint);--hair:var(--dark-hair);
+  position:relative;isolation:isolate;overflow:hidden;color:var(--ink);font-family:var(--font-sans);
+  height:100vh;height:100svh;min-height:620px;display:flex;flex-direction:column;
+  padding-block:clamp(40px,7vh,var(--section-py));
+  background:var(--dark-spot),var(--dark-bg)}
+.fm__wrap{position:relative;width:var(--container-w);margin-inline:auto;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+
+/* ---------- background: the scribble (still; only the hover torch moves) ---------- */
+.fm-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fm-scrib{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fm-scrib__p{fill:none;stroke-width:64;stroke-linecap:round;stroke-linejoin:round}
+/* 1. the scribble itself: #151515 on black, as quiet as the Figma asset */
+.fm-scrib.is-base .fm-scrib__p{stroke:#151515}
+/* 2. its gradient twin, seen only through a torch that follows the mouse */
+.fm-scrib.is-lit{opacity:0;transition:opacity .6s var(--soft);
+  -webkit-mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.4) 42%,transparent 72%);
+          mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.4) 42%,transparent 72%)}
+@media (hover:hover) and (pointer:fine){.fm:hover .fm-scrib.is-lit{opacity:.38}}
+
+/* ---------- top ---------- */
+.fm__top{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
+.fm__label{margin:0 0 var(--gap-label);display:flex;align-items:center;gap:10px;
+  font:500 var(--fs-label)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(250,250,250,.6)}
+.fm__label i{width:7px;height:7px;border-radius:50%;background:var(--mu-gradient)}
+.fm__title{margin:0;line-height:var(--lh-h2)}
+.fm__title .s{font:var(--h2-s)}
+.fm__title .i{font:var(--h2-i);font-style:italic;display:inline-block;
+  background:var(--mu-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
+.fm__lede{margin:var(--gap-head-text) 0 0;max-width:64ch;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--mute)}
+.fm__stats{display:flex;gap:clamp(24px,3vw,48px);margin:0;padding-bottom:4px}
+.fm__stats div{display:flex;flex-direction:column;align-items:flex-start;gap:10px;opacity:0;transform:translateY(10px);
+  transition:opacity .8s var(--soft),transform .9s var(--ease);transition-delay:calc(var(--k) * 120ms + .3s)}
+.fm.is-in .fm__stats div{opacity:1;transform:none}
+.fm__stats dd{margin:0;font:400 44px/1 var(--font-serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.fm__stats dt{font:500 var(--fs-label-sm)/1.3 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--faint);max-width:13ch}
+
+/* ---------- body ---------- */
+.fm__body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(28px,3.4vw,56px);margin-top:clamp(24px,4.6vh,var(--gap-head-content))}
+
+/* the mix */
+.fm-mix{min-height:0;display:flex;flex-direction:column}
+.fm-mix__head{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--faint)}
+.fm-mix__all{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;transition:opacity .3s}
+.fm-mix__all svg{transition:transform .3s var(--ease)}
+.fm-mix__all:hover svg{transform:translate(2px,-2px)}
+.fm-mix__all:focus-visible{outline:2px solid var(--mu-teal);outline-offset:4px;border-radius:2px}
+.fm-ratio{display:flex;gap:4px;height:4px;margin:14px 0 4px}
+.fm-ratio i{flex-basis:0;border-radius:4px;background:rgba(255,255,255,.12);transition:background-color .5s var(--soft)}
+.fm-ratio i.is-on{background:var(--mu-gradient)}
+.fm-rows{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.fm-row{position:relative;flex:1 1 0;min-height:76px;max-height:150px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;
+  padding:14px 18px 14px 24px;background:none;border:0;border-bottom:1px solid var(--hair);color:rgba(255,255,255,.5);
+  text-align:left;cursor:pointer;font-family:var(--font-sans);transition:color .4s var(--soft),background-color .4s var(--soft)}
+.fm-row:hover{color:rgba(255,255,255,.85)}
+.fm-row.is-on{color:var(--ink);background:linear-gradient(90deg,rgba(255,255,255,.055),rgba(255,255,255,0))}
+.fm-row:focus-visible{outline:2px solid var(--mu-teal);outline-offset:-2px}
+.fm-row__pct{min-width:2.3em;font:400 52px/1 var(--font-serif);letter-spacing:-.03em;transition:transform .6s var(--ease)}
+.fm-row__pct small{font-size:.6em;margin-left:.04em}
+.fm-row.is-on .fm-row__pct{font-style:italic}
+.fm-row__t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fm-row__t strong{font:500 17px/1.3 var(--font-sans)}
+.fm-row__t span{font-size:14px;line-height:1.5;color:var(--faint);transition:color .4s}
+.fm-row.is-on .fm-row__t span{color:var(--mute)}
+.fm-row__n{align-self:start;padding-top:4px;font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:.5px;color:var(--faint);white-space:nowrap}
+/* the open row's timer runs down its left edge */
+.fm-row__bar{position:absolute;left:0;top:0;bottom:0;width:2px}
+.fm-row.is-on .fm-row__bar{background:rgba(255,255,255,.1)}
+.fm-row__bar i{position:absolute;inset:0;background:var(--mu-gradient);transform-origin:50% 0;transform:scaleY(0);
+  box-shadow:0 0 12px rgba(241,219,154,.4);animation:fmFill var(--dur) linear forwards}
+.fm.is-hold .fm-row__bar i{animation-play-state:paused}
+@keyframes fmFill{to{transform:scaleY(1)}}
+
+/* the faculty: 3 × 2, sized from the height left */
+.fm-grid{min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}
+.fm-card{position:relative;min-height:0;display:flex;flex-direction:column;border-radius:var(--r-2);overflow:hidden;
+  background:var(--dark-card);border:1px solid var(--hair);transition:border-color .4s var(--soft),transform .6s var(--ease);
+  animation:fmCard .9s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes fmCard{from{opacity:0;transform:translateY(22px);clip-path:inset(18% 0 0 0 round 16px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 16px)}}
+/* the photo sits on pure black: the #fmCrush tone curve (in the component) turns the photos' dark
+   backdrop and the scribble baked into it to black, so only the person remains */
+.fm-card{justify-content:flex-end}
+.fm-card__ph{position:absolute;inset:0;overflow:hidden;background:#000}
+.fm-card__ph::after{content:"";position:absolute;inset:auto 0 0;height:62%;pointer-events:none;background:linear-gradient(rgba(11,11,11,0) 0%,rgba(11,11,11,.72) 45%,var(--dark-card) 100%)}
+.fm-card__pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;
+  filter:url(#fmCrush) grayscale(.3);animation:fmPic 1.4s var(--ease) both;animation-delay:calc(var(--i) * 70ms);
+  transition:transform 1s var(--ease),filter .6s var(--soft)}
+@keyframes fmPic{from{transform:scale(1.14)}to{transform:scale(1)}}
+/* name · designation (up to two lines, full text on hover) · institution or credential */
+.fm-card__cb{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;padding:12px 14px 13px;min-width:0}
+.fm-card__cb strong{font:500 15px/1.3 var(--font-sans);text-shadow:0 1px 10px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-card__role{min-height:2.7em;text-shadow:0 1px 8px rgba(0,0,0,.6);font-size:12.5px;line-height:1.35;color:var(--mute);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.fm-card__org{display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:9px;border-top:1px solid var(--hair);
+  font:500 10.5px/1.3 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.78);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-card__org i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--mu-gradient)}
+/* a hairline of the gradient draws across the foot of the card on hover */
+.fm-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mu-gradient);transform:scaleX(0);transform-origin:left;
+  transition:transform .6s var(--ease)}
+.fm-card:hover{border-color:rgba(255,255,255,.2);transform:translateY(-4px)}
+.fm-card:hover::after{transform:scaleX(1)}
+.fm-card:hover .fm-card__pic{filter:url(#fmCrush);transform:scale(1.05)}
+
+/* ---------- shorter laptop screens: tighten, never cut ---------- */
+@media (max-height:820px) and (min-width:901px){
+  .fm__stats dd{font-size:36px}
+  .fm-row{min-height:64px;gap:18px;padding-block:10px}
+  .fm-row__pct{font-size:42px}
+  .fm-row__t span{font-size:13px}
+  .fm-grid{gap:12px}
+  .fm-card__cb{padding:9px 12px 10px}
+  .fm-card__org{margin-top:3px;padding-top:7px}
+  /* short cards: one-line role so the text stays below the face */
+  .fm-card__cb{gap:2px}
+  .fm-card__role{min-height:0;-webkit-line-clamp:1;line-clamp:1}
+  .fm-card__ph::after{height:52%}
+}
+
+/* ---------- narrower ---------- */
+@media (max-width:1100px){
+  .fm__body{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .fm-row__n{display:none}
+  .fm-row{grid-template-columns:auto minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .fm{height:auto;min-height:0}
+  .fm__top{grid-template-columns:minmax(0,1fr);gap:28px}
+  .fm__body{grid-template-columns:minmax(0,1fr);gap:28px}
+  .fm-row{flex:none;min-height:0}
+  .fm-row__pct{font-size:40px}
+  /* the faculty become a row you swipe */
+  .fm-grid{grid-template-columns:none;grid-template-rows:none;grid-auto-flow:column;grid-auto-columns:min(62vw,260px);
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .fm-grid::-webkit-scrollbar{display:none}
+  .fm-card{scroll-snap-align:start}
+  .fm-card{aspect-ratio:4/5}
+  .fm-card:hover{transform:none}
+}
+@media (max-width:760px){
+  .fm__stats dd{font-size:32px}
+  .fm-row{gap:16px;padding:14px 12px 14px 18px}
+  .fm-row__t strong{font-size:16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .fm__stats div{transition:none;opacity:1;transform:none}
+  .fm-card,.fm-card__pic{animation:none}
+  .fm-row__bar i{animation:none;transform:none}
+}

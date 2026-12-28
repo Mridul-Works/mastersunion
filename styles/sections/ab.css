@@ -1,0 +1,67 @@
+/* =====================================================================
+   Terms abroad (light). components/sections/Abroad.jsx
+   Head (title + lede left, three numbers right), then the logo rotator:
+   two bare lines of logos with depth; all of them turn at once, right to left, in 3D.
+   ===================================================================== */
+.ab{position:relative;background:#FFFFFF;color:var(--grey-5);font-family:var(--font-sans);padding-block:clamp(72px,11vh,120px);
+  --mute:var(--grey-50);--hair:var(--grey-80)}
+.ab__wrap{width:var(--container-w);margin-inline:auto}
+
+.ab__head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
+.ab__label{margin:0 0 var(--gap-label);display:flex;align-items:center;gap:10px;font:500 var(--fs-label)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(9,9,9,.56)}
+.ab__label i{width:7px;height:7px;border-radius:50%;background:var(--mu-gradient)}
+.ab__title{margin:0;line-height:var(--lh-h2)}
+.ab__title .s{font:var(--h2-s)}
+.ab__title .i{font:var(--h2-i);font-style:italic;display:inline-block;background:var(--mu-gradient-mid);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
+.ab__lede{margin:var(--gap-head-text,18px) 0 0;max-width:62ch;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--mute)}
+.ab__link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--grey-5);text-decoration:none;font:500 15px/1.5 var(--font-sans);
+  border-bottom:1px solid rgba(9,9,9,.3);padding-bottom:2px;transition:border-color .3s}
+.ab__link:hover{border-color:var(--grey-5)}
+.ab__link svg{transition:transform .3s var(--ease)}
+.ab__link:hover svg{transform:translate(2px,-2px)}
+.ab__link:focus-visible{outline:2px solid var(--mu-teal);outline-offset:4px;border-radius:2px}
+
+.ab__stats{display:flex;margin:0}
+.ab__stats div{padding:0 28px;border-left:1px solid var(--hair)}
+.ab__stats div:first-child{border-left:0;padding-left:0}
+.ab__stats div:last-child{padding-right:0}
+.ab__stats dd{margin:0;font:400 clamp(34px,3.4vw,48px)/1 var(--font-serif);letter-spacing:-.03em;white-space:nowrap}
+.ab__stats dt{margin-top:8px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+
+/* rotator: two bare lines of logos in the container. Logos carry depth (a soft lift shadow,
+   a cursor tilt); every few seconds all of them turn at once, swinging out left and in from the right */
+.ab__rot{margin-top:clamp(40px,6.5vh,64px);border-top:1px solid var(--hair)}
+.ab__lane{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;padding:0;list-style:none;border-bottom:1px solid var(--hair)}
+/* depth: each logo rests tilted back and turned toward the centre (--py, set per slot), and is
+   extruded: stacked 1px drop-shadows make a solid edge, then a soft cast shadow on the page */
+.ab__lane li{--rx:0deg;--ry:0deg;--tx:14deg;position:relative;height:clamp(110px,13.5vh,128px);perspective:640px;perspective-origin:50% 30%}
+.ab__lane img{position:absolute;inset:0;margin:auto;width:62%;height:38%;object-fit:contain;
+  transform:rotateX(calc(var(--tx) + var(--rx))) rotateY(calc(var(--py,0deg) + var(--ry))) scale(var(--s,1));
+  filter:grayscale(1)
+    drop-shadow(0 .6px 0 #CFCFCF) drop-shadow(0 .6px 0 #BDBDBD) drop-shadow(0 .6px 0 #ABABAB)
+    drop-shadow(0 10px 9px rgba(9,9,9,.14));
+  opacity:.86;transition:transform .6s var(--ease),filter .45s var(--soft),opacity .45s var(--soft)}
+.ab__lane li:hover img:not(.is-out){transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(30px) scale(var(--s,1));opacity:1;
+  filter:grayscale(0)
+    drop-shadow(0 .6px 0 rgba(9,9,9,.2)) drop-shadow(0 .6px 0 rgba(9,9,9,.16)) drop-shadow(0 .6px 0 rgba(9,9,9,.12))
+    drop-shadow(0 20px 16px rgba(9,9,9,.2));
+  transition:transform .18s linear,filter .45s var(--soft),opacity .45s var(--soft)}
+.ab__lane img.is-in{animation:abIn 1.1s cubic-bezier(.16,1,.3,1) .18s backwards}
+.ab__lane img.is-out{animation:abOut .7s cubic-bezier(.6,0,.8,.3) both;pointer-events:none}
+@keyframes abIn{from{opacity:0;transform:translateX(55%) translateZ(-60px) rotateX(var(--tx)) rotateY(-80deg) scale(var(--s,1))}
+  to{opacity:.86;transform:translateX(0) translateZ(0) rotateX(var(--tx)) rotateY(var(--py,0deg)) scale(var(--s,1))}}
+@keyframes abOut{to{opacity:0;transform:translateX(-55%) translateZ(-60px) rotateX(var(--tx)) rotateY(80deg) scale(var(--s,1))}}
+
+@media (max-width:1100px){
+  .ab__head{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .ab__stats div{padding:0 18px}
+  .ab__stats dd{font-size:30px}
+  .ab__lane li{height:90px;--tx:12deg}
+  .ab__lane img{width:72%;height:36%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ab__lane img.is-in,.ab__lane img.is-out{animation:none}
+}

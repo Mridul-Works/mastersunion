@@ -1,0 +1,339 @@
+/* =====================================================================
+   Button lab (/buttons). Each button is self-contained under its .bx-* class,
+   so the chosen ones can be lifted into theme.css as they are.
+   Uses the MU tokens: --mu-yellow, --mu-gradient, --r-pill, --ease, fonts.
+   ===================================================================== */
+
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+
+/* ---------- page ---------- */
+.lab{min-height:100vh;background:#090909;color:#FAFAFA;font-family:var(--font-sans);padding:clamp(56px,9vh,104px) 0 120px}
+.lab__wrap{width:var(--container-w);margin-inline:auto}
+.lab__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:28px;border-bottom:1px solid rgba(250,250,250,.12)}
+.lab__eyebrow{margin:0 0 18px;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--font-sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(250,250,250,.56)}
+.lab__eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--mu-yellow)}
+.lab__title{margin:0;font:400 clamp(40px,5vw,72px)/1.04 var(--font-sans);letter-spacing:-.03em;text-shadow:none}
+.lab__title em{font-family:var(--font-serif);font-style:italic;letter-spacing:-.01em;padding-right:.08em;
+  background:var(--mu-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab__lede{max-width:380px;margin:0;font-size:15px;line-height:1.6;color:rgba(250,250,250,.66)}
+.lab__group{display:flex;justify-content:space-between;align-items:center;margin:clamp(44px,7vh,72px) 0 18px;
+  font:500 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(250,250,250,.6)}
+.lab__group i{font:italic 400 14px/1 var(--font-serif);letter-spacing:0;text-transform:none;color:rgba(250,250,250,.44)}
+.lab__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.lab__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.lab__grid{grid-template-columns:minmax(0,1fr)}.lab__head{flex-direction:column;align-items:flex-start}}
+
+.card{position:relative;display:flex;flex-direction:column;min-height:300px;padding:20px 22px 22px;border-radius:var(--r-3);
+  background:#121212;border:1px solid rgba(250,250,250,.08);overflow:hidden}
+.card--light{background:#FAFAFA;color:#090909;border-color:rgba(9,9,9,.06)}
+.card--photo{background:
+  radial-gradient(60% 70% at 20% 30%,rgba(57,181,215,.55),transparent 70%),
+  radial-gradient(50% 60% at 85% 75%,rgba(227,131,48,.55),transparent 70%),
+  radial-gradient(40% 50% at 60% 20%,rgba(247,211,68,.35),transparent 70%),#1b1b1b}
+.card__top{display:flex;justify-content:space-between;align-items:center;font:500 10px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+.card__num{font:italic 400 18px/1 var(--font-serif);letter-spacing:0}
+.card__stage{flex:1;display:grid;place-items:center;padding:36px 0 28px}
+.card__name{margin:0;font:500 17px/1.3 var(--font-sans);letter-spacing:-.01em}
+.card__use{margin:6px 0 0;font-size:13px;line-height:1.5;opacity:.62}
+
+/* ---------- shared base ---------- */
+.bx{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 26px;border:0;border-radius:var(--r-pill);overflow:hidden;cursor:pointer;
+  font:500 16px/1.5 var(--font-sans);letter-spacing:-.005em;text-decoration:none;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;user-select:none}
+.bx svg{flex:none;transition:transform .45s var(--ease)}
+.bx:focus-visible,.bx-split:focus-visible,.bx-line:focus-visible{outline:2px solid #39B5D7;outline-offset:3px}
+
+/* 01 · Shine ------------------------------------------------------- */
+.bx-shine{background:var(--mu-yellow);color:#090909;box-shadow:0 10px 30px -12px rgba(247,211,68,.6)}
+.bx-shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);
+  animation:bxShine 4.5s var(--soft) infinite 1s}
+.bx-shine:hover::after{animation:bxShine .9s var(--soft)}
+.bx-shine:hover svg{transform:translateX(4px)}
+@keyframes bxShine{0%{left:-60%}22%,100%{left:130%}}
+
+/* 02 · Orb fill ---------------------------------------------------- */
+.bx-orb{padding:6px 6px 6px 26px;gap:16px;background:#FAFAFA;color:#090909;transition:color .45s var(--ease)}
+.bx-orb::before{content:"";position:absolute;z-index:-1;top:6px;right:6px;bottom:6px;width:42px;border-radius:var(--r-pill);background:#090909;
+  transition:width .6s cubic-bezier(.7,0,.2,1)}
+.bx-orb__i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#FAFAFA}
+.bx-orb__i svg{transform:rotate(-45deg)}
+.bx-orb:hover{color:#FAFAFA}
+.bx-orb:hover::before{width:calc(100% - 12px)}
+.bx-orb:hover .bx-orb__i svg{transform:rotate(0)}
+
+/* 03 · Magnetic ---------------------------------------------------- */
+.bx-magnet-zone{padding:36px 48px;margin:-36px -48px}
+.bx-magnet{background:#FAFAFA;color:#090909;padding:16px 28px;overflow:visible;transition:transform .5s cubic-bezier(.2,.9,.25,1.3),box-shadow .4s}
+.bx-magnet__t{display:inline-flex;align-items:center;gap:10px;transition:transform .5s cubic-bezier(.2,.9,.25,1.3)}
+.bx-magnet:hover{box-shadow:0 18px 40px -14px rgba(250,250,250,.35)}
+
+/* 04 · Gradient orbit ---------------------------------------------- */
+.bx-orbit{color:#FAFAFA;background:transparent;transition:box-shadow .5s}
+.bx-orbit::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;
+  background:conic-gradient(from var(--a),#A9DDE7,#F1DB9A,#ECB283,rgba(236,178,131,0) 40%,rgba(169,221,231,0) 60%,#A9DDE7);
+  animation:bxOrbit 3.2s linear infinite}
+.bx-orbit::after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:inherit;background:#121212}
+.bx-orbit:hover{box-shadow:0 0 34px -6px rgba(241,219,154,.45)}
+.bx-orbit:hover::before{animation-duration:1.1s}
+.bx-orbit:hover svg{transform:translate(2px,-2px)}
+@keyframes bxOrbit{to{--a:360deg}}
+
+/* 05 · Aurora glow ------------------------------------------------- */
+.bx-aurora-wrap{position:relative;display:inline-block}
+.bx-aurora-wrap::before{content:"";position:absolute;left:8%;right:8%;top:30%;bottom:-18%;border-radius:var(--r-pill);
+  background:var(--mu-gradient);filter:blur(18px);opacity:.75;transition:opacity .5s,transform .6s var(--ease),filter .6s;
+  animation:bxAurora 5s ease-in-out infinite alternate}
+.bx-aurora{background:#090909;color:#FAFAFA;transition:transform .5s var(--ease)}
+.bx-aurora-wrap:hover::before{opacity:1;filter:blur(24px);transform:translateY(6px) scale(1.08)}
+.bx-aurora-wrap:hover .bx-aurora{transform:translateY(-2px)}
+.bx-aurora-wrap:hover svg{transform:translateX(4px)}
+@keyframes bxAurora{0%{background-position:0 0;transform:translateX(-6px)}100%{transform:translateX(6px)}}
+
+/* 06 · 3D press ---------------------------------------------------- */
+.bx-press{background:var(--mu-yellow);color:#090909;overflow:visible;
+  box-shadow:0 6px 0 #C9A227,0 14px 22px -8px rgba(9,9,9,.35);transition:transform .15s,box-shadow .15s}
+.bx-press:hover{transform:translateY(-2px);box-shadow:0 8px 0 #C9A227,0 18px 26px -8px rgba(9,9,9,.35)}
+.bx-press:active{transform:translateY(6px);box-shadow:0 0 0 #C9A227,0 4px 8px -4px rgba(9,9,9,.3)}
+
+/* 07 · Fill sweep -------------------------------------------------- */
+.bx-sweep{background:transparent;color:#FAFAFA;box-shadow:inset 0 0 0 1px rgba(250,250,250,.32);transition:color .5s cubic-bezier(.7,0,.2,1)}
+.bx-sweep::before{content:"";position:absolute;inset:0;z-index:-1;background:#FAFAFA;transform:scaleX(0);transform-origin:right;
+  transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.bx-sweep:hover{color:#090909}
+.bx-sweep:hover::before{transform:scaleX(1);transform-origin:left}
+
+/* 08 · Liquid gradient --------------------------------------------- */
+.bx-liquid{--x:50%;--y:50%;background:transparent;color:#FAFAFA;box-shadow:inset 0 0 0 1px rgba(250,250,250,.32);transition:color .4s}
+.bx-liquid::before{content:"";position:absolute;z-index:-1;left:var(--x);top:var(--y);width:0;aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);background:var(--mu-gradient);transition:width .6s var(--ease)}
+.bx-liquid:hover{color:#090909}
+.bx-liquid:hover::before{width:260%}
+
+/* 09 · Glass ------------------------------------------------------- */
+.bx-glass{--x:50%;--y:50%;color:#FFFFFF;background:rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.45),0 12px 30px -12px rgba(0,0,0,.4);
+  transition:background .4s,transform .4s var(--ease)}
+.bx-glass::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;
+  background:radial-gradient(110px circle at var(--x) var(--y),rgba(255,255,255,.42),transparent 65%)}
+.bx-glass:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.bx-glass:hover::before{opacity:1}
+
+/* 10 · Border trace ------------------------------------------------ */
+.bx-trace{color:#FAFAFA;background:transparent;box-shadow:inset 0 0 0 1px rgba(250,250,250,.18);transition:--p .9s var(--ease),color .4s}
+.bx-trace::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from 270deg,var(--mu-yellow) var(--p),transparent 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:--p .9s var(--ease)}
+.bx-trace:hover{color:var(--mu-yellow)}
+.bx-trace:hover::before{--p:100%}
+
+/* 11 · Split ------------------------------------------------------- */
+.bx-split{display:inline-flex;align-items:center;gap:4px;color:#FAFAFA;text-decoration:none;font:500 16px/1.5 var(--font-sans);cursor:pointer}
+.bx-split__t,.bx-split__i{background:#090909;border-radius:var(--r-pill);transition:transform .55s cubic-bezier(.2,.9,.25,1.2),background .4s}
+.bx-split__t{padding:14px 24px}
+.bx-split__i{display:grid;place-items:center;width:52px;height:52px}
+.bx-split__i svg{transition:transform .55s var(--ease)}
+.bx-split:hover .bx-split__t{transform:translateX(-6px)}
+.bx-split:hover .bx-split__i{transform:translateX(6px);background:var(--mu-yellow);color:#090909}
+.bx-split:hover .bx-split__i svg{transform:rotate(45deg)}
+
+/* 12 · Jelly ------------------------------------------------------- */
+.bx-jelly{background:var(--mu-gradient);color:#090909;overflow:visible}
+.bx-jelly:hover{animation:bxJelly .8s both}
+.bx-jelly:active{transform:scale(.94)}
+@keyframes bxJelly{0%{transform:scale(1,1)}30%{transform:scale(1.18,.84)}40%{transform:scale(.86,1.12)}50%{transform:scale(1.08,.94)}65%{transform:scale(.97,1.04)}75%{transform:scale(1.02,.99)}100%{transform:scale(1,1)}}
+
+/* 13 · Text roll --------------------------------------------------- */
+.bx-roll{background:transparent;color:#090909;box-shadow:inset 0 0 0 1px rgba(9,9,9,.18);transition:box-shadow .4s,background .4s}
+.bx-roll__w{display:block;overflow:hidden;height:1.5em}
+.bx-roll__t{display:block;position:relative;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.bx-roll__t::after{content:attr(data-text);position:absolute;left:0;top:100%}
+.bx-roll:hover{box-shadow:inset 0 0 0 1px #090909;background:rgba(9,9,9,.03)}
+.bx-roll:hover .bx-roll__t{transform:translateY(-100%)}
+
+/* 14 · Letter cascade ---------------------------------------------- */
+.bx-letters{background:transparent;color:#FAFAFA;box-shadow:inset 0 0 0 1px rgba(250,250,250,.26)}
+.bx-letters > span{display:inline-flex;overflow:hidden;height:1.5em}
+.bx-letters__c{display:inline-block;text-shadow:0 1.5em 0 var(--mu-yellow);
+  transition:transform .5s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i) * 22ms)}
+.bx-letters:hover .bx-letters__c{transform:translateY(-1.5em)}
+
+/* 15 · Scramble ---------------------------------------------------- */
+.bx-scramble{background:#1c1c1c;color:#FAFAFA;font-variant-numeric:tabular-nums;letter-spacing:.14em;font-size:13px;padding:16px 26px;
+  box-shadow:inset 0 0 0 1px rgba(250,250,250,.12);transition:box-shadow .3s,color .3s}
+.bx-scramble__t{display:inline-block;min-width:16ch;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.bx-scramble:hover{box-shadow:inset 0 0 0 1px var(--mu-yellow);color:var(--mu-yellow)}
+
+/* 16 · Underline slide --------------------------------------------- */
+.bx-line{position:relative;display:inline-flex;align-items:center;gap:8px;padding:4px 0;color:#090909;text-decoration:none;font:500 16px/1.5 var(--font-sans)}
+.bx-line::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--mu-gradient-mid,var(--mu-gradient));
+  transform-origin:right;animation:none}
+.bx-line:hover::after{animation:bxLine .7s cubic-bezier(.7,0,.2,1) both}
+.bx-line svg{transition:transform .45s var(--ease)}
+.bx-line:hover svg{transform:translateX(4px)}
+@keyframes bxLine{0%{transform:scaleX(1);transform-origin:right}49%{transform:scaleX(0);transform-origin:right}50%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+
+/* 17 · Ripple ------------------------------------------------------ */
+.bx-ripple{background:#FAFAFA;color:#090909;transition:transform .2s}
+.bx-ripple:active{transform:scale(.97)}
+.bx-ripple__dot{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:var(--mu-gradient);opacity:.9;
+  transform:scale(0);animation:bxRipple .75s var(--ease) forwards}
+@keyframes bxRipple{to{transform:scale(1);opacity:0}}
+
+/* 18 · Submit → done ----------------------------------------------- */
+.bx-state{width:196px;height:52px;padding:0 28px;background:#090909;color:#FAFAFA;
+  transition:min-width .5s var(--ease),width .5s var(--ease),padding .5s var(--ease),background .4s}
+.bx-state__t{transition:opacity .25s}
+.bx-state__spin,.bx-state__ok{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.bx-state__spin::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid rgba(250,250,250,.25);border-top-color:var(--mu-yellow);animation:bxSpin .7s linear infinite}
+.bx-state.is-loading,.bx-state.is-done{width:52px;padding:0}
+.bx-state.is-loading .bx-state__t,.bx-state.is-done .bx-state__t{opacity:0}
+.bx-state.is-loading .bx-state__spin{opacity:1}
+.bx-state.is-done{background:#2F9E6E}
+.bx-state.is-done .bx-state__ok{opacity:1;animation:bxPop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes bxSpin{to{transform:rotate(360deg)}}
+@keyframes bxPop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+
+/* 19 · Hold to confirm --------------------------------------------- */
+.bx-hold{background:#1c1c1c;color:#FAFAFA;min-width:200px;box-shadow:inset 0 0 0 1px rgba(250,250,250,.14);touch-action:none}
+.bx-hold__fill{position:absolute;inset:0;z-index:-1;background:var(--mu-gradient);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.bx-hold__t,.bx-hold__ok{transition:opacity .3s,transform .3s var(--ease)}
+.bx-hold__ok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(8px)}
+.bx-hold.is-holding{color:#090909}
+.bx-hold.is-holding .bx-hold__fill{transform:scaleX(1);transition:transform 1.2s linear}
+.bx-hold.is-done .bx-hold__fill{transform:scaleX(1);transition:none}
+.bx-hold.is-done{color:#090909;animation:bxPop .4s cubic-bezier(.2,.9,.3,1.4)}
+.bx-hold.is-done .bx-hold__t{opacity:0;transform:translateY(-8px)}
+.bx-hold.is-done .bx-hold__ok{opacity:1;transform:none}
+
+/* 20 · Spotlight border -------------------------------------------- */
+.bx-spot{--x:-200px;--y:-200px;color:#FAFAFA;background:#161616;box-shadow:inset 0 0 0 1px rgba(250,250,250,.1)}
+.bx-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:radial-gradient(90px circle at var(--x) var(--y),#F1DB9A,rgba(169,221,231,.6) 40%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .3s}
+.bx-spot::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(120px circle at var(--x) var(--y),rgba(241,219,154,.12),transparent 70%)}
+.bx-spot:hover::before,.bx-spot:hover::after{opacity:1}
+.bx-spot:hover svg{transform:translateX(4px)}
+
+/* =================== Apply now: more variations (21–32) =================== */
+
+/* 21 · Arrow chase ------------------------------------------------- */
+.bx-chase{background:var(--mu-yellow);color:#090909}
+.bx-chase__i{position:relative;display:inline-block;width:14px;height:14px;overflow:hidden}
+.bx-chase__i svg{position:absolute;inset:0;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.bx-chase__i svg:last-child{transform:translateX(-160%)}
+.bx-chase:hover .bx-chase__i svg:first-child{transform:translateX(160%)}
+.bx-chase:hover .bx-chase__i svg:last-child{transform:translateX(0);transition-delay:.08s}
+
+/* 22 · Push reveal ------------------------------------------------- */
+.bx-push{background:#FAFAFA;color:#090909;padding:8px 26px 8px 26px;gap:0;min-height:52px;transition:padding .5s var(--ease)}
+.bx-push__i{display:inline-grid;place-items:center;width:0;height:36px;margin-right:0;border-radius:50%;background:#090909;color:#FAFAFA;
+  transform:scale(0);transition:width .5s var(--ease),margin .5s var(--ease),transform .5s var(--ease)}
+.bx-push:hover{padding-left:8px}
+.bx-push:hover .bx-push__i{width:36px;margin-right:12px;transform:scale(1)}
+
+/* 23 · Deadline chip ----------------------------------------------- */
+.bx-dead{padding:5px 5px 5px 20px;gap:14px;background:#FAFAFA;color:#090909}
+.bx-dead__l{display:inline-flex;align-items:center;gap:10px}
+.bx-dead__l i{width:7px;height:7px;border-radius:50%;background:#E38330;animation:bxLive 2s infinite}
+.bx-dead__d{padding:9px 14px;border-radius:var(--r-pill);background:#090909;color:#FAFAFA;font-size:12.5px;letter-spacing:.02em;
+  transition:background .35s,color .35s,transform .45s var(--ease)}
+.bx-dead:hover .bx-dead__d{background:var(--mu-yellow);color:#090909;transform:translateX(2px)}
+@keyframes bxLive{0%{box-shadow:0 0 0 0 rgba(227,131,48,.55)}70%,100%{box-shadow:0 0 0 8px rgba(227,131,48,0)}}
+
+/* 24 · Fanned layers ----------------------------------------------- */
+.bx-fan{position:relative;display:inline-block}
+.bx-fan__l{position:absolute;inset:0;border-radius:var(--r-pill);transition:transform .55s cubic-bezier(.2,.9,.25,1.25)}
+.bx-fan__l--a{background:#A9DDE7;transform:translate(3px,3px)}
+.bx-fan__l--b{background:#ECB283;transform:translate(6px,6px)}
+.bx-fan__b{background:#090909;color:#FAFAFA;transition:transform .55s cubic-bezier(.2,.9,.25,1.25)}
+.bx-fan:hover .bx-fan__l--a{transform:translate(-10px,6px) rotate(-6deg)}
+.bx-fan:hover .bx-fan__l--b{transform:translate(12px,8px) rotate(6deg)}
+.bx-fan:hover .bx-fan__b{transform:translateY(-4px)}
+.bx-fan:hover svg{transform:translateX(4px)}
+
+/* 25 · Curtain ----------------------------------------------------- */
+.bx-curtain{background:var(--mu-gradient);color:#090909}
+.bx-curtain::before,.bx-curtain::after{content:"";position:absolute;left:0;right:0;z-index:-1;background:#FAFAFA;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.bx-curtain::before{top:0;height:50%}
+.bx-curtain::after{bottom:0;height:50%}
+.bx-curtain:hover::before{transform:translateY(-100%)}
+.bx-curtain:hover::after{transform:translateY(100%)}
+.bx-curtain:hover svg{transform:translateX(4px)}
+
+/* 26 · Flowing gradient -------------------------------------------- */
+.bx-flow{color:#090909;background:linear-gradient(90deg,#A9DDE7,#F1DB9A,#ECB283,#F1DB9A,#A9DDE7);background-size:300% 100%;
+  animation:bxFlow 6s linear infinite;transition:box-shadow .5s,transform .4s var(--ease)}
+.bx-flow:hover{animation-duration:2s;box-shadow:0 14px 40px -12px rgba(241,219,154,.55);transform:translateY(-2px)}
+.bx-flow:hover svg{transform:translateX(4px)}
+@keyframes bxFlow{to{background-position:300% 0}}
+
+/* 27 · Rotating badge ---------------------------------------------- */
+.bx-badge{position:relative;display:grid;place-items:center;width:132px;height:132px;border-radius:50%;color:#FAFAFA;text-decoration:none}
+.bx-badge__ring{position:absolute;inset:0;width:100%;height:100%;animation:bxSpin 14s linear infinite}
+.bx-badge__ring text{fill:currentColor;font:500 10.5px/1 var(--font-sans);letter-spacing:.22em}
+.bx-badge__c{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--mu-yellow);color:#090909;
+  transition:transform .5s cubic-bezier(.2,.9,.25,1.3)}
+.bx-badge__c svg{width:18px;height:18px;transition:transform .5s var(--ease)}
+.bx-badge:hover .bx-badge__ring{animation-duration:4s}
+.bx-badge:hover .bx-badge__c{transform:scale(1.12)}
+.bx-badge:hover .bx-badge__c svg{transform:rotate(45deg)}
+.bx-badge:focus-visible{outline:2px solid #39B5D7;outline-offset:3px}
+
+/* 28 · 3D tilt ----------------------------------------------------- */
+.bx-tilt{--x:50%;--y:50%;background:#FAFAFA;color:#090909;padding:16px 30px;transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transition:transform .25s ease-out}
+.bx-tilt::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(90px circle at var(--x) var(--y),rgba(255,255,255,.9),transparent 70%);mix-blend-mode:soft-light}
+.bx-tilt:hover::before{opacity:1}
+
+/* 29 · Ticker ------------------------------------------------------ */
+.bx-tick{width:190px;background:#FAFAFA;color:#090909;padding:14px 0}
+.bx-tick__s{transition:transform .45s var(--ease),opacity .3s}
+.bx-tick__t{position:absolute;left:0;top:50%;display:flex;white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .3s}
+.bx-tick__t span{flex:none}
+.bx-tick:hover .bx-tick__s{transform:translateY(-140%);opacity:0}
+.bx-tick:hover .bx-tick__t{opacity:1;animation:bxTicker 3.2s linear infinite}
+@keyframes bxTicker{from{transform:translate(0,-50%)}to{transform:translate(-50%,-50%)}}
+
+/* 30 · Confetti ---------------------------------------------------- */
+.bx-confetti{background:#090909;color:#FAFAFA;overflow:visible;transition:transform .2s}
+.bx-confetti:active{transform:scale(.95)}
+.bx-confetti__p{position:absolute;left:50%;top:50%;border-radius:2px;pointer-events:none;
+  animation:bxConfetti 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes bxConfetti{
+  0%{transform:translate(-50%,-50%) rotate(0);opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 40px)) rotate(var(--r));opacity:0}}
+
+/* 31 · Neon -------------------------------------------------------- */
+.bx-neon{background:transparent;color:var(--mu-yellow);box-shadow:inset 0 0 0 1.5px var(--mu-yellow),0 0 18px -4px rgba(247,211,68,.5);
+  text-shadow:0 0 12px rgba(247,211,68,.45);animation:bxNeon 2.6s ease-in-out infinite;transition:background .35s,color .35s}
+.bx-neon:hover{background:var(--mu-yellow);color:#090909;text-shadow:none;animation:none;box-shadow:0 0 40px -4px rgba(247,211,68,.75)}
+.bx-neon:hover svg{transform:translateX(4px)}
+@keyframes bxNeon{50%{box-shadow:inset 0 0 0 1.5px var(--mu-yellow),0 0 30px 0 rgba(247,211,68,.55)}}
+
+/* 32 · Editorial --------------------------------------------------- */
+.bx-edit{display:inline-flex;align-items:center;gap:16px;color:#090909;text-decoration:none;cursor:pointer}
+.bx-edit__t{position:relative;font:italic 400 34px/1.1 var(--font-serif);letter-spacing:-.01em;padding-bottom:4px}
+.bx-edit__t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;
+  transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.bx-edit__i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(9,9,9,.3);
+  transition:background .4s,color .4s,box-shadow .4s}
+.bx-edit__i svg{transition:transform .5s var(--ease)}
+.bx-edit:hover .bx-edit__t::after{transform:scaleX(1)}
+.bx-edit:hover .bx-edit__i{background:#090909;color:#FAFAFA;box-shadow:none}
+.bx-edit:hover .bx-edit__i svg{transform:rotate(45deg)}
+.bx-edit:focus-visible{outline:2px solid #39B5D7;outline-offset:4px}
+
+/* ---------- reduced motion: keep the colour changes, drop the movement ---------- */
+@media (prefers-reduced-motion:reduce){
+  .bx,.bx *,.bx::before,.bx::after,.bx-aurora-wrap::before,.bx-badge__ring{animation:none!important}
+  .bx,.bx-magnet,.bx-magnet__t{transform:none!important}
+}

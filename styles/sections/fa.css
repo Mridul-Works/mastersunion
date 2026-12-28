@@ -1,0 +1,160 @@
+/* =====================================================================
+   SECTION 6 — Faculty: the 40 / 30 / 30 model (light)
+   The section pins while you scroll through its three groups. Left: a
+   rolling numeral, the group, and a 40 / 30 / 30 bar that doubles as
+   tabs and progress. Right: that group's six faculty, revealed with a
+   staggered curtain that runs the way you are scrolling.
+   ===================================================================== */
+.fa{--acc:#E38330;--bg:#FAFAFA;--ink:#090909;--ink-2:rgba(9,9,9,.68);--ink-3:rgba(9,9,9,.44);--hair:rgba(9,9,9,.13);
+  --serif:var(--font-serif);--sans:var(--font-sans);--mono:var(--font-sans);
+  --gx:var(--gutter);--out:cubic-bezier(.16,.84,.24,1);--go:cubic-bezier(.62,0,.84,.3);
+  position:relative;height:300vh;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.fa__pin{position:sticky;top:0;height:100vh;height:100dvh;min-height:640px;overflow:hidden;isolation:isolate;
+  padding:clamp(72px,11vh,112px) var(--gx) clamp(28px,5vh,52px)}
+.fa__pin::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(42% 60% at 70% 62%,rgba(227,131,48,.09),transparent 70%),
+             radial-gradient(50% 40% at 0% 0%,rgba(255,255,255,.75),transparent 70%)}
+.fa__pin::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fa__in{width:100%;max-width:var(--container);height:100%;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(24px,4.6vh,52px)}
+
+/* entrance */
+.fa [data-in]{opacity:0;transform:translateY(16px);transition:opacity 1s var(--soft),transform 1.1s var(--out);transition-delay:calc(var(--in,0) * 1ms)}
+.fa.is-in [data-in]{opacity:1;transform:none}
+
+/* ---------- heading ---------- */
+.fa__head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
+.fa__label{margin:0 0 18px;display:flex;align-items:center;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
+.fa__label i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.fa__title{margin:0;font-weight:400}
+.fa__tl{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .24em 0;margin-bottom:-.24em}
+.fa__tl > span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--out)}
+.fa__tl + .fa__tl > span{transition-delay:.1s}
+.fa.is-in .fa__tl > span{transform:none}
+.fa__title .s{font:var(--h2-s);letter-spacing:var(--h2-s-track)}
+.fa__title .i{font:var(--h2-i);font-style:italic;letter-spacing:var(--h2-i-track);color:var(--acc)}
+.fa__lede{justify-self:end;max-width:390px;margin:0;font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+/* ---------- stage ---------- */
+.fa__stage{display:grid;grid-template-columns:minmax(290px,.8fr) minmax(0,2fr);gap:clamp(36px,5.4vw,88px);min-height:0}
+
+/* left: the number and the mix */
+.fa__meta{display:flex;flex-direction:column;min-height:0}
+.fa__kick{display:flex;align-items:center;gap:12px;margin:0;font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.fa__kick b{font-weight:500;color:var(--ink);margin-right:-6px}
+.fa__kick i{flex:1;height:1px;background:var(--hair)}
+.fa__big{display:flex;align-items:flex-start;margin:clamp(10px,2vh,22px) 0 0 -.04em;font:400 clamp(84px,min(10.4vw,18.5vh),172px)/1 var(--serif);
+  font-variation-settings:'opsz' 144;font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:var(--ink)}
+.fa__odo{display:inline-block;height:1em;overflow:hidden}
+.fa__col{display:block;transform:translateY(calc(var(--d,0) * -1em));transition:transform 1.25s var(--out)}
+.fa__col b{display:block;height:1em;font-weight:inherit}
+.fa__big sup{margin:.12em 0 0 .06em;font:400 .3em/1 var(--serif);font-style:italic;letter-spacing:0;color:var(--acc)}
+.fa__gn{margin:clamp(8px,1.6vh,16px) 0 0;font:400 clamp(22px,1.85vw,29px)/1.15 var(--serif);font-variation-settings:'opsz' 48;letter-spacing:-.01em}
+.fa__gd{margin:10px 0 0;max-width:36ch;min-height:3.2em;font:400 14px/1.6 var(--sans);color:var(--ink-2)}
+
+/* swap: old text rolls out, new rolls in, direction follows the scroll */
+.fa__sw{display:block;overflow:hidden;padding-bottom:.08em}
+.fa__kick .fa__sw{display:inline-block;padding:0}
+.fa__sw > span{display:block;transition:transform .75s var(--out),opacity .6s var(--soft)}
+.fa__sw.is-out > span{transform:translateY(-105%);opacity:0;transition:transform .3s var(--go),opacity .25s linear}
+.fa__sw.is-pre > span{transform:translateY(105%);opacity:0;transition:none}
+.fa__sw.is-back.is-out > span{transform:translateY(105%)}
+.fa__sw.is-back.is-pre > span{transform:translateY(-105%)}
+
+/* the 40 / 30 / 30 bar: tabs and progress in one */
+.fa__facts{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px}
+.fa__facts div{display:flex;flex-direction:column-reverse;gap:8px}
+.fa__facts dd{margin:0;font:400 26px/1 var(--serif);font-variation-settings:'opsz' 72;letter-spacing:-.02em}
+.fa__facts dt{font:500 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.fa__mix{margin-top:clamp(22px,4vh,36px);display:flex;gap:6px}
+@media (max-height:780px){.fa__facts{display:none}.fa__mix{margin-top:auto;padding-top:24px}}
+.fa__seg{flex:var(--w) 1 0;min-width:0;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink-3);
+  display:flex;flex-direction:column;gap:13px;transition:color .5s var(--soft)}
+.fa__seg:hover{color:var(--ink-2)}
+.fa__seg[aria-selected="true"]{color:var(--ink)}
+.fa__seg:focus-visible{outline:1px solid var(--acc);outline-offset:6px;border-radius:2px}
+.fa__trk{position:relative;display:block;width:100%;height:3px;border-radius:3px;background:var(--hair);overflow:hidden}
+.fa__trk i{position:absolute;inset:0;border-radius:inherit;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .2s linear,background-color .5s var(--soft)}
+.fa__seg[aria-selected="true"] .fa__trk i{background:var(--acc)}
+.fa__sl{display:flex;flex-direction:column;gap:7px;max-width:100%}
+.fa__sl b{font:400 21px/1 var(--serif);font-style:italic;font-variation-settings:'opsz' 48}
+.fa__sl span{font:500 9.5px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.fa__foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(20px,3.6vh,34px)}
+.fa__cta{display:inline-flex;align-items:center;gap:14px;padding:7px 7px 7px 22px;border-radius:54px;background:var(--ink);color:#FAFAFA;text-decoration:none;
+  font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;transition:background-color .4s var(--soft)}
+.fa__cta i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);transition:transform .5s var(--out),background-color .4s}
+.fa__cta svg{width:13px;height:13px}
+.fa__cta:hover{background:#090909}
+.fa__cta:hover i{transform:rotate(45deg);background:var(--acc)}
+.fa__cta:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fa__hint{display:flex;align-items:center;gap:10px;margin:0;font:500 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);transition:opacity .6s var(--soft)}
+.fa__hint i{position:relative;width:1px;height:26px;background:var(--hair);overflow:hidden}
+.fa__hint i::after{content:"";position:absolute;left:0;top:0;width:1px;height:10px;background:var(--ink);animation:fa-drip 1.8s var(--soft) infinite}
+@keyframes fa-drip{0%{transform:translateY(-10px)}100%{transform:translateY(26px)}}
+.fa.is-late .fa__hint{opacity:0}
+
+/* right: six faculty, two rows */
+.fa__sets{display:grid;min-height:0}
+.fa__sets[data-dir="1"]{--from:inset(100% 0 0 0 round 14px);--to:inset(0 0 100% 0 round 14px)}
+.fa__sets[data-dir="-1"]{--from:inset(0 0 100% 0 round 14px);--to:inset(100% 0 0 0 round 14px)}
+.fa__set{grid-area:1/1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2.6vh,26px) clamp(12px,1.3vw,20px);visibility:hidden}
+.fa__set.is-on,.fa__set.is-out{visibility:visible}
+.fa__set.is-out{pointer-events:none}
+.fa__card{display:flex;flex-direction:column;min-height:0;margin:0}
+.fa__ph{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;background:#090909;clip-path:var(--from)}
+.fa__ph::after{content:"";position:absolute;inset:auto 0 0;height:58%;pointer-events:none;background:linear-gradient(rgba(9,9,9,0),rgba(9,9,9,.82))}
+.fa__pic{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:scale(1.2);filter:grayscale(.25) contrast(1.02);
+  transition:transform 1.5s var(--out),filter .7s var(--soft)}
+.fa__logo{position:absolute;left:14px;bottom:13px;z-index:1;width:auto;height:clamp(18px,2.7vh,24px);max-width:64%;object-fit:contain;object-position:left bottom;
+  opacity:0;transform:translateY(8px);transition:opacity .6s var(--soft),transform .8s var(--out)}
+.fa__cb{display:flex;flex-direction:column;gap:4px;padding:13px 2px 0}
+.fa__cb strong{font:500 15px/1.2 var(--font-sans-medium,var(--sans));letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa__cb span{font:400 12.5px/1.35 var(--sans);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa__cb > *{opacity:0;transform:translateY(10px);transition:opacity .4s var(--soft),transform .5s var(--out)}
+
+/* in: the curtain lifts, the photo settles, then the logo and the words */
+.fa__set.is-on .fa__ph{clip-path:inset(0 0 0 0 round 14px);transition:clip-path 1.05s var(--out) calc(var(--i) * 70ms + 120ms)}
+.fa__set.is-on .fa__pic{transform:scale(1);transition-delay:calc(var(--i) * 70ms + 120ms),0s}
+.fa__set.is-on .fa__logo{opacity:.94;transform:none;transition-delay:calc(var(--i) * 70ms + 620ms)}
+.fa__set.is-on .fa__cb > *{opacity:1;transform:none;transition-duration:.8s,1s;transition-delay:calc(var(--i) * 70ms + 400ms)}
+.fa__set.is-on .fa__cb > span{transition-delay:calc(var(--i) * 70ms + 470ms)}
+/* out: the curtain drops the way you scrolled */
+.fa__set.is-out .fa__ph{clip-path:var(--to);transition:clip-path .62s var(--go) calc(var(--i) * 45ms)}
+.fa__set.is-out .fa__pic{transform:scale(1.08);transition:transform .7s var(--go)}
+.fa__set.is-out .fa__cb > *{opacity:0;transform:translateY(-8px);transition-duration:.3s;transition-delay:calc(var(--i) * 30ms)}
+.fa__set.is-reset *{transition:none!important}
+
+/* hover */
+.fa__set.is-on .fa__card:hover .fa__pic{transform:scale(1.05);filter:none;transition-delay:0s}
+.fa__set.is-on .fa__card:hover .fa__logo{opacity:1}
+
+/* ---------- stacked: phones, short screens ---------- */
+@media (max-width:900px),(max-height:600px){
+  .fa{height:auto}
+  .fa__pin{position:relative;height:auto;min-height:0;padding:clamp(72px,13vw,110px) var(--gx) 72px}
+  .fa__in{display:block}
+  .fa__head{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:40px}
+  .fa__lede{justify-self:start}
+  .fa__big{font-size:clamp(84px,24vw,140px)}
+  .fa__gd{min-height:0}
+  .fa__stage{display:flex;flex-direction:column;gap:0}
+  .fa__meta{display:contents}
+  .fa__facts{display:grid;margin:28px 0 0}
+  .fa__mix{margin-top:28px;padding-top:0}
+  .fa__sets{order:1;margin-top:32px}
+  .fa__foot{order:2;margin-top:36px}
+  .fa__hint{display:none}
+  .fa__set{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:22px 12px}
+  .fa__ph{flex:none;aspect-ratio:4/3.5}
+  .fa__logo{left:10px;bottom:10px;height:17px}
+  .fa__cb strong{font-size:14px}
+  .fa__cb span{font-size:12px}
+}
+@media (min-width:601px) and (max-width:900px){
+  .fa__set{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .fa *,.fa *::before,.fa *::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+}

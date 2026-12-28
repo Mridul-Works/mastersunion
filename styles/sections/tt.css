@@ -1,0 +1,227 @@
+/* =====================================================================
+   SECTION 2 — Ten things worth knowing (a book you turn page by page)
+   Type: Instrument Serif (display) · Geist (text) · Geist Mono (labels)
+   Colour: warm ink, ivory paper, one brass/amber accent family
+   ===================================================================== */
+@property --acc{syntax:'<color>';inherits:true;initial-value:#F7D344}
+.tt{--acc:#F7D344;--ink:#090909;--ink-2:#090909;--paper:#FAFAFA;--paper-dim:rgba(250,250,250,.66);--hair:rgba(250,250,250,.12);
+  --serif:var(--font-serif);--sans:var(--font-sans);--mono:var(--font-sans);
+  --leaf:#FAFAFA;--leaf-2:#F7D344;--type:#090909;--type-2:rgba(9,9,9,.68);--type-3:rgba(9,9,9,.46);--rule:rgba(9,9,9,.14);
+  position:relative;overflow:hidden;isolation:isolate;min-height:100vh;min-height:100dvh;background:var(--ink);color:var(--paper);font-family:var(--sans);
+  display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,9vh,104px) 0 clamp(36px,6vh,64px);
+  transition:--acc 1.2s var(--soft)}
+/* ambient: the open page, blurred into the room, plus a low warm lamp in the card's colour */
+.tt__amb{position:absolute;inset:-10%;z-index:-2;pointer-events:none}
+.tt__amb i{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(80px) saturate(1.2) brightness(.42);opacity:0;transition:opacity 1.6s var(--soft)}
+.tt__amb i.is-on{opacity:.5}
+.tt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(55% 50% at 50% 56%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 72%),
+             radial-gradient(120% 60% at 50% 120%,rgba(9,9,9,.7),transparent 60%),
+             linear-gradient(180deg,var(--ink) 0%,rgba(9,9,9,.6) 22%,rgba(9,9,9,.6) 78%,var(--ink) 100%)}
+.tt::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.tt__head{width:var(--container-w);margin:0 auto clamp(22px,4vh,40px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.tt__htext{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tt__label{display:inline-flex;align-items:center;gap:12px;margin:0;font:500 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--paper-dim)}
+.tt__label::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--acc))}
+.tt__title{margin:0;font-weight:400;line-height:1.04;color:var(--paper)}
+.tt__title .s{font:var(--h2-s);letter-spacing:var(--h2-s-track)}
+.tt__title .i{font:var(--h2-i);font-style:italic;letter-spacing:var(--h2-i-track)}
+.tt__ctrl{flex:none;display:flex;align-items:center;gap:10px;padding-bottom:4px}
+.tt__ctrl .tt__btn--play{margin-right:6px}
+.tt__title .i{color:var(--acc);transition:color 1.2s var(--soft)}
+
+/* ---------- stage ---------- */
+.tt{--cw:min(980px,64vw);--ch:min(78vh,660px);--ch:min(78dvh,660px)}
+.tt__stage{position:relative;height:var(--ch);perspective:1500px;perspective-origin:50% 50%;transform-style:flat;touch-action:pan-y;user-select:none}
+.tt__card{position:absolute;left:50%;top:0;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 90% at 80% 10%,#FAFAFA,transparent 60%),linear-gradient(180deg,var(--leaf) 20%,var(--c,var(--acc)));backface-visibility:hidden;cursor:pointer;
+  box-shadow:0 40px 90px -40px rgba(9,9,9,.9),0 0 0 1px rgba(250,250,250,.08);
+  transition:transform 1s cubic-bezier(.22,.8,.18,1),opacity .8s var(--soft),filter .8s var(--soft);will-change:transform}
+.tt__card.is-active{cursor:default;box-shadow:0 60px 120px -50px rgba(9,9,9,.95),0 0 0 1px rgba(250,250,250,.12),0 30px 140px -60px var(--acc)}
+.tt__card.is-jump{transition:none}
+/* pages in the stacks: ivory paper edges, like the leaves of a closed book */
+.tt__card:not(.is-active){box-shadow:0 30px 60px -30px rgba(9,9,9,.9),0 0 0 1.5px rgba(250,250,250,.5),inset 0 0 0 1px rgba(255,255,255,.08)}
+.tt__media{position:absolute;top:0;bottom:0;left:0;width:50%;overflow:hidden;background:var(--ink-2)}
+.tt__media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06) translateZ(0);transform-origin:50% 45%;backface-visibility:hidden;
+  transition:transform 1.4s var(--soft),filter 1s var(--soft);filter:brightness(.7) saturate(.8);will-change:transform}
+/* the new page arrives slightly zoomed in and settles back, slowly, once the leaf has landed */
+.tt__card.is-active .tt__media img{transform:scale(1) translateZ(0);filter:saturate(.95);transition:transform 3.2s cubic-bezier(.16,.84,.24,1),filter 1.2s var(--soft)}
+.tt__card.is-active.is-turning .tt__media img,
+.tt__face--back .tt__media img{transform:scale(1.06) translateZ(0)!important;filter:saturate(.95)!important;transition:none!important}
+/* pages without a photo yet: warm paper-and-ink art with the page number */
+.tt__art{position:absolute;top:0;bottom:0;left:0;width:50%;overflow:hidden;background:
+  radial-gradient(70% 90% at 18% 22%,color-mix(in srgb,var(--c) 38%,transparent),transparent 70%),
+  radial-gradient(60% 80% at 85% 90%,color-mix(in srgb,var(--c) 18%,#090909),transparent 70%),
+  linear-gradient(135deg,#090909,#090909)}
+.tt__art b{position:absolute;left:5%;bottom:-8%;font:400 min(20vw,300px)/1 var(--serif);font-style:italic;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--c) 75%,white)}
+.tt__veil{position:absolute;top:0;bottom:0;left:50%;width:14%;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(9,9,9,.16),rgba(9,9,9,.05) 35%,transparent)}
+/* pages waiting in the stacks: photos on the left, plain ivory leaves on the right */
+.tt__card:not(.is-active)::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(9,9,9,.45),rgba(9,9,9,.15),rgba(9,9,9,.45))}
+.tt__card.is-r:not(.is-active)::after{background:linear-gradient(90deg,rgba(9,9,9,.22),rgba(9,9,9,.04) 40%,rgba(9,9,9,.14))}
+.tt__card.is-r:not(.is-active) .tt__media,.tt__card.is-r:not(.is-active) .tt__art,.tt__card.is-r:not(.is-active) .tt__body{visibility:hidden}
+/* the spine: a faint crease down the middle of the open page */
+.tt__card.is-active::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:50%;width:40px;margin-left:-20px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(9,9,9,.18) 48%,rgba(250,250,250,.10) 52%,transparent)}
+
+/* ---------- page text ---------- */
+.tt__body{position:absolute;z-index:2;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;gap:clamp(12px,2vh,20px);padding:clamp(28px,3.4vw,56px) clamp(28px,3.6vw,60px) clamp(56px,7vh,76px)}
+.tt__kicker{margin:0;font:500 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--type-3);display:flex;gap:10px;align-items:center}
+.tt__kicker b{color:color-mix(in srgb,var(--c) 55%,#090909);font-weight:500}
+.tt__kicker i{width:18px;height:1px;background:currentColor;opacity:.5}
+.tt__h{margin:0;font:400 clamp(22px,2vw,32px)/1.12 var(--serif);font-variation-settings:'opsz' 72;letter-spacing:-.018em;color:var(--type);text-wrap:balance}
+.tt__card--cover .tt__h{font-size:clamp(26px,2.5vw,40px);line-height:1.08}
+.tt__h em{font-style:italic;font-weight:400;color:color-mix(in srgb,var(--c) 55%,#090909)}
+.tt__p{margin:0;font:400 clamp(13px,.95vw,15px)/1.7 var(--sans);color:var(--type-2);max-width:36em;text-wrap:pretty}
+.tt__stats{display:flex;flex-wrap:wrap;gap:16px clamp(22px,2.8vw,44px);margin-top:6px;padding-top:18px;border-top:1px solid var(--rule)}
+.tt__stats div{display:flex;flex-direction:column;gap:8px}
+.tt__stats b{font:400 clamp(22px,2vw,30px)/1 var(--serif);letter-spacing:-.015em;color:var(--type);font-variant-numeric:lining-nums}
+.tt__stats span{font:500 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--type-3)}
+.tt__rule{width:56px;height:1px;background:color-mix(in srgb,var(--c) 70%,#090909)}
+.tt__count{display:flex;align-items:baseline;gap:12px;margin:0;font:400 clamp(22px,2vw,30px)/1 var(--serif);font-style:italic;color:var(--type)}
+.tt__count small{font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.22em;color:var(--type-3)}
+/* running footer, like a printed page */
+.tt__foot{position:absolute;left:clamp(28px,3.6vw,60px);right:clamp(28px,3.6vw,60px);bottom:clamp(20px,3vh,30px);display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--rule);font:500 9.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--type-3)}
+/* text settles in once the page lands */
+.tt__body > *:not(.tt__foot){opacity:0;transform:translateY(12px);transition:opacity .6s var(--soft),transform .8s var(--ease)}
+.tt__card.is-active .tt__body > *{opacity:1;transform:none}
+.tt__card.is-active .tt__body > *:nth-child(1){transition-delay:.1s}
+.tt__card.is-active .tt__body > *:nth-child(2){transition-delay:.18s}
+.tt__card.is-active .tt__body > *:nth-child(3){transition-delay:.26s}
+.tt__card.is-active .tt__body > *:nth-child(4){transition-delay:.34s}
+.tt__card.is-active .tt__body > *:nth-child(5){transition-delay:.42s}
+.tt__card.is-active.is-turning .tt__body > *{opacity:0;transform:translateY(12px);transition:none}
+
+/* ---------- the turning leaf ---------- */
+.tt__turn{position:absolute;z-index:300;left:50%;top:0;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);pointer-events:none;perspective:1500px;perspective-origin:50% 50%}
+.tt__half{position:absolute;top:0;width:50%;height:100%;overflow:hidden}
+.tt__half--l{left:0}.tt__half--r{left:50%}
+.tt__half > .tt__card{position:absolute;top:0;width:200%;height:100%;margin:0;transform:none!important;opacity:1!important;cursor:default}
+.tt__half--l > .tt__card,.tt__face--l > .tt__card{left:0}
+.tt__half--r > .tt__card,.tt__face--r > .tt__card{left:-100%}
+.tt__half *,.tt__half *::before,.tt__half *::after{transition:none!important}
+.tt__under-sh{position:absolute;inset:0;opacity:0}
+.tt__half--l .tt__under-sh{background:linear-gradient(270deg,rgba(9,9,9,.55),rgba(9,9,9,0) 70%)}
+.tt__half--r .tt__under-sh{background:linear-gradient(90deg,rgba(9,9,9,.55),rgba(9,9,9,0) 70%)}
+.tt__leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;will-change:transform}
+.tt__leaf--next{left:50%;transform-origin:0 50%}
+.tt__leaf--prev{left:0;transform-origin:100% 50%}
+.tt__face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tt__face--back{transform:rotateY(180deg)}
+.tt__face > .tt__card{position:absolute;top:0;width:200%;height:100%;margin:0;transform:none!important;opacity:1!important}
+.tt__face *,.tt__face *::before,.tt__face *::after{transition:none!important}
+.tt__face-sh{position:absolute;inset:0;z-index:5;opacity:0}
+.tt__leaf--next .tt__face--front .tt__face-sh{background:linear-gradient(90deg,rgba(9,9,9,.7),rgba(9,9,9,.25) 40%,rgba(250,250,250,.08))}
+.tt__leaf--next .tt__face--back  .tt__face-sh{background:linear-gradient(270deg,rgba(9,9,9,.7),rgba(9,9,9,.25) 40%,rgba(250,250,250,.08))}
+.tt__leaf--prev .tt__face--front .tt__face-sh{background:linear-gradient(270deg,rgba(9,9,9,.7),rgba(9,9,9,.25) 40%,rgba(250,250,250,.08))}
+.tt__leaf--prev .tt__face--back  .tt__face-sh{background:linear-gradient(90deg,rgba(9,9,9,.7),rgba(9,9,9,.25) 40%,rgba(250,250,250,.08))}
+/* a sliver of page-edge light where the leaf curls */
+.tt__face-gl{position:absolute;inset:0;z-index:6;opacity:0;mix-blend-mode:screen}
+.tt__leaf--next .tt__face--front .tt__face-gl,.tt__leaf--prev .tt__face--back .tt__face-gl{background:linear-gradient(270deg,rgba(250,250,250,.35),transparent 18%)}
+.tt__leaf--next .tt__face--back .tt__face-gl,.tt__leaf--prev .tt__face--front .tt__face-gl{background:linear-gradient(90deg,rgba(250,250,250,.35),transparent 18%)}
+
+/* ---------- controls ---------- */
+.tt__bar{width:var(--cw);margin:clamp(22px,3.8vh,38px) auto 0;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:20px;padding:0 4px}
+.tt__btn{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,250,250,.16);color:var(--paper);cursor:pointer;
+  background:linear-gradient(180deg,rgba(250,250,250,.08),rgba(250,250,250,.02));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.tt__btn:hover{background:rgba(250,250,250,.12);border-color:rgba(250,250,250,.32)}
+.tt__btn:active{transform:scale(.94)}
+.tt__btn:focus-visible,.tt__seg:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tt__btn svg{width:16px;height:16px}
+.tt__btn--play{position:relative;width:48px;height:48px;background:var(--paper);border-color:transparent;color:var(--ink);box-shadow:0 10px 30px -12px var(--acc)}
+.tt__btn--play:hover{background:#fff}
+.tt__btn--play::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(var(--acc) calc(var(--tp,0) * 1turn),rgba(250,250,250,.14) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#090909 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#090909 calc(100% - 1.5px))}
+.tt__btn--play .i-play{display:none}
+.tt.is-paused .tt__btn--play .i-play{display:block}
+.tt.is-paused .tt__btn--play .i-pause{display:none}
+.tt__num{font:400 15px/1 var(--serif);font-style:italic;letter-spacing:.02em;color:rgba(250,250,250,.5);font-variant-numeric:tabular-nums;min-width:68px}
+.tt__num b{font:500 13px/1 var(--mono);font-style:normal;letter-spacing:.06em;color:var(--paper)}
+.tt__segs{display:flex;gap:6px;height:22px;align-items:center}
+.tt__seg{position:relative;flex:1;height:2px;border:0;padding:0;border-radius:2px;background:rgba(250,250,250,.14);cursor:pointer;overflow:hidden;transition:height .25s var(--ease)}
+.tt__seg::before{content:"";position:absolute;inset:-10px 0}
+.tt__seg:hover{height:4px}
+.tt__seg i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));background:var(--acc);border-radius:inherit;box-shadow:0 0 10px var(--acc)}
+.tt__nav{display:flex;gap:10px}
+.tt__hint{grid-column:1 / -1;justify-self:center;margin:2px 0 0;font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(250,250,250,.34)}
+.tt__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- small screens: text over the photo, from the bottom ---------- */
+@media (max-width:760px){
+  .tt{--cw:84vw;--ch:80vh;--ch:80dvh}
+  .tt__head{gap:14px}
+  .tt__ctrl{gap:8px}
+  .tt__ctrl .tt__btn{width:38px;height:38px}
+  .tt__ctrl .tt__btn--play{width:40px;height:40px;margin-right:2px}
+  .tt__media,.tt__art{width:auto;right:0;bottom:auto;height:42%}
+  .tt__body{width:auto;left:0;top:42%;justify-content:flex-start;gap:10px;padding:20px 20px 52px}
+  .tt__veil{display:none}
+  .tt__h,.tt__card--cover .tt__h{font-size:clamp(20px,5.6vw,26px)}
+  .tt__p{font-size:13px;line-height:1.6}
+  .tt__stats{gap:12px 22px;padding-top:12px}
+  .tt__stats b{font-size:22px}
+  .tt__foot{left:20px;right:20px;bottom:16px}
+  .tt__art b{font-size:40vw}
+  .tt__card.is-active::before{opacity:.5}
+}
+@media (prefers-reduced-motion:reduce){.tt__card,.tt__media img{transition-duration:.01s!important}}
+
+/* ---------- SECTION 2, light theme: clean ivory page, no ambient blur, glow or grain ---------- */
+.tt{--ink:#090909;--bg:#FAFAFA;--paper:#090909;--paper-dim:rgba(9,9,9,.56);--hair:rgba(9,9,9,.1);
+  background:var(--bg);color:var(--ink)}
+/* a slightly smaller book so the heading and the whole card fit in one screen */
+.tt{--cw:min(860px,58vw);--ch:min(calc(100vh - 280px),520px);--ch:min(calc(100dvh - 280px),520px);
+  padding:clamp(80px,11vh,110px) 0 clamp(28px,4vh,48px)}
+.tt__head{margin-bottom:clamp(18px,3vh,30px)}
+@media (max-width:760px){.tt{--cw:86vw;--ch:min(calc(100dvh - 200px),600px)}}
+
+/* the page text: a smaller heading and tighter spacing, so a shorter card still holds every line
+   (lib/sections/tt.js grows the card if a page ever needs more room, so nothing is cut) */
+@media (min-width:761px){
+  .tt__body{gap:clamp(10px,1.6vh,16px);padding:clamp(24px,2.6vw,40px) clamp(26px,3vw,48px) clamp(50px,6vh,62px)}
+  .tt__h{font-size:clamp(19px,1.5vw,25px);line-height:1.18}
+  .tt__card--cover .tt__h{font-size:clamp(22px,1.85vw,31px);line-height:1.12}
+  .tt__p{font-size:clamp(13px,.9vw,14.5px);line-height:1.62}
+  .tt__stats{gap:12px clamp(18px,2.2vw,34px);margin-top:2px;padding-top:14px}
+  .tt__stats b{font-size:clamp(20px,1.6vw,26px)}
+  .tt__foot{bottom:clamp(16px,2.4vh,24px)}
+}
+@media (max-width:760px){
+  .tt__h,.tt__card--cover .tt__h{font-size:clamp(18px,5vw,22px)}
+}
+.tt__amb,.tt::after{display:none}
+.tt::before{display:none}
+.tt__label{color:var(--paper-dim)}
+.tt__title{color:var(--ink)}
+.tt__title .i{color:color-mix(in srgb,var(--acc) 70%,#090909)}
+/* cards: plain white pages with a hairline and a soft shadow */
+.tt__card{background:linear-gradient(180deg,#FFFFFF 62%,color-mix(in srgb,var(--c,var(--acc)) 12%,#FFFFFF));
+  box-shadow:0 1px 2px rgba(9,9,9,.04),0 12px 28px -10px rgba(9,9,9,.12),0 0 0 1px rgba(9,9,9,.06)}
+.tt__card.is-active{box-shadow:0 2px 4px rgba(9,9,9,.04),0 18px 40px -12px rgba(9,9,9,.16),0 40px 90px -40px rgba(9,9,9,.18),0 0 0 1px rgba(9,9,9,.06)}
+.tt__card:not(.is-active){box-shadow:0 1px 2px rgba(9,9,9,.04),0 10px 24px -10px rgba(9,9,9,.12),0 0 0 1px rgba(9,9,9,.08)}
+.tt__card:not(.is-active)::after{background:rgba(250,250,250,.35)}
+.tt__card.is-r:not(.is-active)::after{background:rgba(250,250,250,.2)}
+.tt__media{background:#E5E5E5}
+.tt__art{background:radial-gradient(70% 90% at 18% 22%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),#F5F5F5}
+.tt__art b{-webkit-text-stroke:1.2px color-mix(in srgb,var(--c) 60%,#090909)}
+.tt__card.is-active::before{background:linear-gradient(90deg,transparent,rgba(9,9,9,.08) 48%,rgba(255,255,255,.6) 52%,transparent)}
+/* page-turn shading, lighter so it suits a bright room */
+.tt__half--l .tt__under-sh{background:linear-gradient(270deg,rgba(9,9,9,.18),rgba(9,9,9,0) 70%)}
+.tt__half--r .tt__under-sh{background:linear-gradient(90deg,rgba(9,9,9,.18),rgba(9,9,9,0) 70%)}
+.tt__leaf--next .tt__face--front .tt__face-sh,.tt__leaf--prev .tt__face--back .tt__face-sh{background:linear-gradient(90deg,rgba(9,9,9,.22),rgba(9,9,9,.06) 40%,transparent)}
+.tt__leaf--next .tt__face--back .tt__face-sh,.tt__leaf--prev .tt__face--front .tt__face-sh{background:linear-gradient(270deg,rgba(9,9,9,.22),rgba(9,9,9,.06) 40%,transparent)}
+/* controls */
+.tt__btn{border-color:rgba(9,9,9,.14);color:var(--ink);background:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 2px rgba(9,9,9,.06)}
+.tt__btn:hover{background:#FFFFFF;border-color:rgba(9,9,9,.32)}
+.tt__btn--play{background:var(--ink);color:#FAFAFA;border-color:transparent;box-shadow:0 8px 20px -10px rgba(9,9,9,.4)}
+.tt__btn--play:hover{background:#262626}
+.tt__btn--play::before{background:conic-gradient(color-mix(in srgb,var(--acc) 80%,#090909) calc(var(--tp,0) * 1turn),rgba(9,9,9,.12) 0)}
+.tt__num{color:rgba(9,9,9,.5)}
+.tt__num b{color:var(--ink)}
+.tt__seg{background:rgba(9,9,9,.12)}
+.tt__seg i{box-shadow:none}
+.tt__hint{color:rgba(9,9,9,.4)}

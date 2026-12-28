@@ -1,0 +1,94 @@
+/* =====================================================================
+   Gradient lab (/gradients). Every gradient has a light and a dark value:
+   --gl-<key>-light / --gl-<key>-dark. To adopt one, copy its pair into tokens.css.
+   All linear gradients run 90deg, teal on the left (DESIGN-SYSTEM.md › Gradient).
+   ===================================================================== */
+
+:root{
+  /* Dawn Mist (new): highlight + five-stop blend of soft and accent */
+  --gl-dawn-light:
+    radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 45%),
+    linear-gradient(90deg,#C4E7EF 0%,#DCEDDF 24%,#F8EDC8 50%,#F6DCC2 74%,#EDC3A6 100%);
+  /* Dawn Mist Night (new): the same hues in deep tones, for large dark surfaces */
+  --gl-dawn-dark:
+    radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 45%),
+    linear-gradient(90deg,#173840 0%,#1E3A34 24%,#3A3522 50%,#3F2E22 74%,#45291C 100%);
+
+  /* Dawn Mist Rich (new) */
+  --gl-rich-light:
+    radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 45%),
+    linear-gradient(90deg,#A9DCE6 0%,#CFE4CF 26%,#F4E2AE 52%,#F0C9A2 76%,#E6A989 100%);
+  --gl-rich-dark:linear-gradient(90deg,rgba(169,220,230,.5) 0%,rgba(207,228,207,.5) 26%,rgba(244,226,174,.5) 52%,rgba(240,201,162,.5) 76%,rgba(230,169,137,.5) 100%);
+
+  /* the previous tokens (replaced by Dawn Mist), for comparison */
+  --gl-soft-light:linear-gradient(90deg,#D7F0F7 0%,#FEF6D6 55%,#F9E6D6 100%);
+  --gl-soft-dark:linear-gradient(90deg,rgba(215,240,247,.5) 0%,rgba(254,246,214,.5) 55%,rgba(249,230,214,.5) 100%);
+  --gl-accent-light:linear-gradient(90deg,#A9DDE7 0%,#F1DB9A 55%,#ECB283 100%);
+  --gl-accent-dark:linear-gradient(90deg,rgba(169,221,231,.5) 0%,rgba(241,219,154,.5) 55%,rgba(236,178,131,.5) 100%);
+}
+
+.gl-dawn--light{--g:var(--gl-dawn-light)}   .gl-dawn--dark{--g:var(--gl-dawn-dark)}
+.gl-rich--light{--g:var(--gl-rich-light)}   .gl-rich--dark{--g:var(--gl-rich-dark)}
+.gl-soft--light{--g:var(--gl-soft-light)}   .gl-soft--dark{--g:var(--gl-soft-dark)}
+.gl-accent--light{--g:var(--gl-accent-light)} .gl-accent--dark{--g:var(--gl-accent-dark)}
+
+/* ---------- page ---------- */
+.gl{min-height:100vh;background:var(--grey-90);color:var(--grey-5);font-family:var(--font-sans);padding:clamp(56px,9vh,104px) 0 120px}
+.gl__wrap{width:var(--container-w);margin-inline:auto}
+.gl__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:28px;border-bottom:1px solid var(--grey-80)}
+.gl__eyebrow{margin:0 0 18px;display:flex;align-items:center;gap:10px;font:500 var(--fs-label)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--grey-50)}
+.gl__eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--mu-yellow)}
+.gl__title{margin:0;font:var(--h2-s);letter-spacing:0}
+.gl__title em{font:italic 400 1.15em/1 var(--font-serif);display:inline-block;padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em;
+  background:var(--mu-gradient-mid);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.gl__lede{max-width:400px;margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--grey-50)}
+
+.gl__views{display:inline-flex;gap:4px;margin-top:32px;padding:4px;border-radius:var(--r-pill);background:var(--grey-100);border:1px solid var(--grey-80)}
+.gl__views button{min-height:44px;padding:0 20px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--grey-40);
+  font:500 15px/1 var(--font-sans);cursor:pointer;transition:background-color .25s,color .25s}
+.gl__views button[aria-pressed="true"]{background:var(--grey-5);color:var(--grey-100)}
+.gl__views button:focus-visible{outline:2px solid var(--mu-teal);outline-offset:2px}
+
+/* ---------- one gradient ---------- */
+.gl-item{margin-top:clamp(48px,7vh,72px)}
+.gl-item__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:18px}
+.gl-item__name{margin:0;font:400 var(--fs-h3)/var(--lh-h3) var(--font-serif)}
+.gl-item__tag{font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--grey-50)}
+.gl-item__tag.is-new{color:var(--mu-orange)}
+
+.gl-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gl-pair--light,.gl-pair--dark{grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px){.gl-pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.gl__head{flex-direction:column;align-items:flex-start}}
+
+/* ---------- panel: one theme ---------- */
+.gl-panel{display:flex;flex-direction:column;gap:20px;padding:20px;border-radius:var(--r-3);
+  --ink:var(--grey-5);--mute:var(--grey-50);--hair:var(--grey-80);--card:var(--grey-100);
+  background:var(--grey-95);color:var(--ink);border:1px solid var(--hair)}
+.gl-panel--dark{--ink:var(--grey-100);--mute:rgba(255,255,255,.66);--hair:var(--grey-20);--card:#000;background:#000}
+.gl-panel__top{display:flex;justify-content:space-between;font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.gl-panel__note{margin:0;font-size:13px;line-height:1.55;color:var(--mute)}
+
+.gl-swatch{height:clamp(160px,18vw,220px);border-radius:var(--r-2);background:var(--g)}
+.gl-panel--light .gl-swatch{box-shadow:0 24px 48px -28px rgba(120,80,50,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.gl-panel--dark .gl-swatch{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+
+/* in use */
+.gl-use{display:grid;gap:14px}
+.gl-banner{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 24px;border-radius:var(--r-2);background:var(--g);color:var(--grey-5)}
+.gl-panel--dark .gl-banner{color:var(--grey-100)}
+.gl-banner__kicker{font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;opacity:.7}
+.gl-banner__title{margin:0;font:400 22px/1.2 var(--font-sans)}
+.gl-banner__title em{font:italic 400 1.12em/1 var(--font-serif)}
+.gl-banner__btn{margin-top:6px;padding:10px 20px;border-radius:var(--r-pill);font:500 15px/1.5 var(--font-sans);background:var(--grey-5);color:var(--grey-100)}
+.gl-panel--dark .gl-banner__btn{background:var(--grey-100);color:var(--grey-5)}
+
+.gl-row{display:flex;align-items:center;gap:16px}
+/* gradient border: the gradient behind, the panel's card colour inset 1.5px */
+.gl-border{flex:none;position:relative;padding:1.5px;border-radius:var(--r-pill);background:var(--g)}
+.gl-border b{display:block;padding:9px 20px;border-radius:var(--r-pill);background:var(--card);font:500 14px/1.4 var(--font-sans)}
+.gl-line{flex:1;height:3px;border-radius:3px;background:var(--g)}
+
+.gl-stops{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none}
+.gl-stops li{display:flex;align-items:center;gap:6px;font:500 12px/1 var(--font-sans);color:var(--mute);font-variant-numeric:tabular-nums}
+.gl-stops i{width:12px;height:12px;border-radius:50%;border:1px solid var(--hair)}

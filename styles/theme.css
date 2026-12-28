@@ -1,0 +1,237 @@
+/* =====================================================================
+   MU theme layer. Loaded last; applies DESIGN-SYSTEM.md on top of the
+   converted sections. Sections alternate light and dark:
+   hero D · tt L · st L · pf D · ev D · fa L · mc D · dy L · cs D · fj D
+   ===================================================================== */
+
+/* ---------- 1. Buttons: Main Button (pill 54px, Galano Medium 16/1.5) ---------- */
+.btn{gap:8px;min-height:0;padding:10px 20px;border:1px solid transparent;border-radius:var(--r-pill);
+  font:500 15px/1.5 var(--font-sans);letter-spacing:0;-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);
+  transition:background-color .25s,border-color .25s,color .25s}
+.btn--lg{padding:14px 24px;font-size:16px}                                   /* Size L: 52px tall */
+/* Primary, light: white, Grey/70 border, Grey/5 text */
+.btn--primary{background:var(--grey-100);border-color:var(--grey-70);color:var(--grey-5)}
+.btn--primary:hover{background:var(--grey-90)}
+/* Transparent (on photos and dark surfaces): 20% white, white border */
+.btn--ghost{background:rgba(255,255,255,.2);border-color:var(--grey-100);color:var(--grey-100)}
+.btn--ghost:hover{background:rgba(255,255,255,.3)}
+.btn:focus-visible{outline:2px solid var(--mu-teal);outline-offset:3px}
+/* the design's ↗ arrow replaces the old → arrow */
+.btn > svg{display:none}
+.btn:has(> svg)::after{content:"";flex:none;width:22px;height:22px;background:var(--g-arrow-on-light) center/contain no-repeat;
+  transition:transform .3s var(--ease)}
+.btn--ghost:has(> svg)::after{background-image:var(--g-arrow-on-dark)}
+.btn:hover::after{transform:translate(2px,-2px)}
+
+/* ---------- 2. Header ---------- */
+.nav__apply{padding:8px 18px;font-size:14px}
+.nav__apply::after{width:18px!important;height:18px!important}
+
+/* ---------- 3. Hero type: Display (Galano regular + Fraunces italic) ---------- */
+h1 .l{font-weight:400;letter-spacing:0}
+h1 .d{font-weight:400;letter-spacing:0}
+.eyebrow{font:500 12px/1.5 var(--font-sans);letter-spacing:1px}
+.eyebrow i{background:var(--mu-yellow)}
+.proof b{font-family:var(--font-serif);font-weight:400}
+
+/* ---------- 4. Section headings: one Display-2 pair everywhere ---------- */
+.cs-h2{font:var(--h2-s);letter-spacing:0}
+.cs-h2 em{font:italic 400 1.15em/1 var(--font-serif);letter-spacing:0}
+/* italic accent word: brand colours that read on each surface */
+.tt__title .i,.st__title .i,.fa__title .i,.dy__title .i{color:var(--grey-5)}
+.dy.is-night .dy__title .i{color:var(--grey-100)}
+.pf__title .i,.ev__title .i,.mc__title .i,.fj__title .i,.cs-h2 em{color:var(--mu-yellow)}
+/* "knowing" (Ten Things): the MU gradient, deepened to --mu-gradient-mid so the word reads on white.
+   inline-block + padding give the italic overhang and the "g" descender room inside the painted box;
+   the negative margin cancels it so the layout doesn't move. */
+.tt__title .i{display:inline-block;background:var(--mu-gradient-mid);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
+
+/* No scribbles anywhere: not under headings, not in section backgrounds. */
+
+/* ---------- 5. Labels: Galano label style (letter-spacing 1px) ---------- */
+:is(.tt__label,.st__label,.pf__label,.ev__label,.fa__label,.mc__label,.dy__cat,.fj__label,.cs-eyebrow){letter-spacing:1px!important}
+
+/* ---------- 6. Surfaces: no grain, no colour fog; the design's graphics instead ---------- */
+.st::after,.pf::after,.ev::after,.mc::after{display:none}
+
+/* Student stories (light): the Circle Glow, top right */
+.st::before{background:var(--g-circle-glow) no-repeat right -320px top -360px / 1022px auto,var(--grey-95)}
+
+/* Programme finder and Founders (dark): flat Grey/5 */
+.pf::before,.fj::before{background:var(--grey-5)}
+
+/* Admissions connect and Masterclasses (dark): flat Grey/5, a faint teal-to-orange light */
+.ev::before{background:radial-gradient(50% 45% at 20% 70%,rgba(57,181,215,.10),transparent 70%),radial-gradient(45% 40% at 85% 20%,rgba(227,131,48,.10),transparent 70%)}
+/* Masterclasses (dark): the shared dark surface. Pure black, the studio light from the top,
+   and the faintest warm light behind the reel so the posters sit in a pool of light. */
+.mc{--bg:var(--dark-bg)}
+.mc::before{opacity:1;background:var(--dark-spot),radial-gradient(44% 40% at 50% 60%,rgba(241,219,154,.06),transparent 72%)}
+
+/* Student stories (dark): the shared dark surface; see styles/sections/sx.css › dark */
+
+/* Faculty (light): the World map (India highlighted) behind the heading */
+.fa{background:var(--g-world-map) no-repeat right max(2vw,16px) top clamp(40px,8vh,96px) / min(46vw,720px) auto,var(--grey-95)}
+
+/* A day at MU (light, daytime): plain white */
+.dy:not(.is-night){--bg:#FFFFFF;background:#FFFFFF}
+
+/* ---------- 7. Cards: radius 16, hairline Grey/80 on light, Grey/20 on dark ---------- */
+.tt__card{border-radius:var(--r-2)}
+
+/* ---------- 8. Tag buttons (Figma Tag Button): Fraunces, pill 60px ---------- */
+.pf__tab,.pf__chip,.ev__fpill{border-radius:60px}
+
+/* ---------- 9. Phones ---------- */
+.btn{white-space:nowrap}
+@media (max-width:760px){
+  .nav__apply{padding:7px 14px;font-size:13px}
+  .nav__apply::after{width:16px!important;height:16px!important}
+}
+
+/* ---------- 9. Site buttons in the sections (styles/components/buttons.css) ---------- */
+/* hero: the glass button hides on stacked (phone / tall) layouts, as the old ghost button did */
+.hero.is-stacked .mu-btn--glass{display:none}
+/* student stories: keep the heading's entrance fade on "All stories"; the story CTA sits left */
+.st__head > .mu-btn{transition:opacity 1s var(--soft) .15s,transform 1s var(--ease) .15s,box-shadow .4s}
+.st__cta{align-self:flex-start}
+/* masterclasses: "Watch" sits beside the reel controls */
+.mc .mc__cta{min-height:46px;margin-left:6px}
+@media (max-width:900px){.mc .mc__cta{margin-left:auto}}
+/* a day at MU: the CTA under the last hour; at night the milky glass turns clear */
+.dy__go{align-self:flex-start;margin-top:6px}
+.dy.is-night .mu-btn--glass.mu-btn--on-light{color:#FFFFFF;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -10px 18px -12px rgba(169,220,230,.45),0 12px 32px -14px rgba(0,0,0,.5)}
+.dy.is-night .mu-btn--glass.mu-btn--on-light::before{background:radial-gradient(closest-side,rgba(169,220,230,.6),rgba(244,226,174,.4) 55%,rgba(230,169,137,0))}
+
+/* ---------- 10. Section spacing: the same 80px top and bottom everywhere (60px on phones) ----------
+   The hero is a full-screen photo, so it has no padding. Day at MU is pinned to the screen, so its
+   content column gets the same space instead (desktop only; on phones it sits under the dial). */
+@media (max-width:760px){:root{--section-py:60px}}
+.tt,.st,.mc{padding-top:var(--section-py);padding-bottom:var(--section-py)}
+@media (min-width:901px) and (min-aspect-ratio:1/1){
+  .dy__right{top:var(--section-py);bottom:var(--section-py)}
+}
+
+/* =====================================================================
+   11. TYPE SYSTEM: one size per role, the same in every section.
+   Sizes and gaps are tokens in tokens.css (fixed values, stepped at 1024px / 760px).
+   See DESIGN-SYSTEM.md › 2. Typography. Big decorative numbers (story count, stats,
+   the dial's phase word) are graphics, not text roles, and keep their own sizes.
+   ===================================================================== */
+
+/* ---- Display: the hero heading, fixed size ---- */
+.hero .copy{width:min(480px,40vw)}
+.hero h1{line-height:var(--lh-display)}
+.hero h1 .l,.hero.is-stacked h1 .l{font-size:var(--fs-display-s);white-space:nowrap}
+.hero h1 .d,.hero.is-stacked h1 .d{font-size:var(--fs-display-i);white-space:nowrap}
+.hero .lede,.hero.is-stacked .lede{font-size:var(--fs-lede-hero);line-height:var(--lh-body)}
+
+/* ---- Section eyebrow label: L1, 12px, 1px tracking, uppercase ---- */
+.tt .tt__label,.st .st__label,.mc .mc__label,.dy .dy__label{font:500 var(--fs-label)/1 var(--font-sans);letter-spacing:1px}
+
+/* ---- Section heading (H2): the same pair everywhere; label → heading = --gap-label ---- */
+:is(.tt__title,.st__title,.mc__title,.dy__title){line-height:var(--lh-h2)}
+.tt .tt__htext{gap:var(--gap-label)}
+.st .st__label,.mc .mc__label,.dy .dy__label{margin:0 0 var(--gap-label)}
+
+/* ---- Heading → paragraph right under it = --gap-head-text ---- */
+.dy .dy__sub{margin-top:var(--gap-head-text);font-size:var(--fs-body);line-height:var(--lh-body)}
+.mc .mc__lede{font-size:var(--fs-body);line-height:var(--lh-body)}
+
+/* ---- Heading block → section content = --gap-head-content ---- */
+.tt .tt__head{margin-bottom:var(--gap-head-content)}
+.st{row-gap:var(--gap-head-content)}
+.mc .mc__stage{margin-top:var(--gap-head-content)}
+.dy .dy__right{row-gap:var(--gap-head-content)}
+
+/* ---- Subheading (H3): Fraunces regular, one size for every card / story / hour title ---- */
+.tt .tt__h,.tt .tt__card--cover .tt__h,
+.st .st__h,
+.mc .mc__t,
+.dy .dy__h{font-family:var(--font-serif);font-size:var(--fs-h3);line-height:var(--lh-h3);font-style:normal;font-weight:400;letter-spacing:-.01em}
+
+/* ---- Body: every paragraph under a heading or subheading ---- */
+.tt .tt__p,.st .st__p,.dy .dy__p{font-size:var(--fs-body);line-height:var(--lh-body)}
+
+/* ---- Subheading → its text, and between the blocks of one card = --gap-h3-text ---- */
+.tt .tt__body{gap:var(--gap-h3-text)}
+.st .st__text{gap:var(--gap-h3-text)}
+.dy .dy__txt{gap:var(--gap-h3-text)}
+.mc .mc__kick{margin-bottom:var(--gap-h3-text)}
+/* the CTA under a block of text sits a little further away: 2 × the text gap */
+.st .st__cta,.dy .dy__go{margin-top:var(--gap-h3-text)}
+
+/* ---- Small labels inside content (kickers, meta): L2, 11px, 1px tracking ---- */
+.tt .tt__kicker,.mc .mc__kick,.dy .dy__meta small,.st .st__count small,.tt .tt__stats span{font-size:var(--fs-label-sm);letter-spacing:1px}
+
+/* =====================================================================
+   12. SECTIONS SIZE TO THEIR CONTENT, AND NOTHING IS HIDDEN
+   No section is forced to a full screen any more (only the hero, a full-screen photo, and
+   Day at MU, which pins while you scroll through the hours). Height = 80px + content + 80px.
+   No text is clamped, cut with "…" or hidden on smaller screens.
+   ===================================================================== */
+
+/* Ten things: no full-screen minimum */
+.tt{min-height:0}
+
+/* Student stories: height from content; the photo frame takes its height from its width (4:3) */
+.st{height:auto;min-height:0}
+.st .st__stage{container-type:normal}
+.st .st__frame{width:100%}
+.st .st__p{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
+.st .st__count{display:flex}
+@media (max-width:860px){.st{padding-top:var(--section-py)}}
+
+/* Masterclasses: exactly one screen. The heading and the caption bar take their natural height,
+   the reel takes whatever is left (lib/sections/mc.js sizes the posters from the stage on resize).
+   min-height:min-content lets it grow past the screen only when even a small reel can't fit. */
+.mc{height:100vh;height:100svh;min-height:min-content;
+  padding-top:clamp(40px,7vh,var(--section-py));padding-bottom:clamp(32px,6vh,var(--section-py))}
+.mc .mc__stage{flex:1 1 auto;height:auto;min-height:260px;margin-top:clamp(16px,3vh,var(--gap-head-content))}
+.mc .mc__bar{margin-top:clamp(20px,3.5vh,36px)}   /* room for the posters' reflection */
+.mc .mc__t{white-space:normal}
+.mc .mc__t > span{overflow:visible;text-overflow:clip}
+.mc .mc__lede{display:block;-webkit-line-clamp:unset;overflow:visible}
+@media (max-width:760px){.mc .mc__stage{min-height:220px}}
+
+/* Day at MU: every line of every hour shows; if an hour is ever taller than the space, it scrolls
+   inside its card instead of being cut */
+.dy .dy__p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.dy .dy__meta{display:flex}
+.dy .dy__cards{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.dy .dy__cards::-webkit-scrollbar{display:none}
+.dy .dy__card{align-items:safe center}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .dy .dy__title,.dy .dy__sub{display:block}      /* the heading shows on phones too */
+}
+
+/* Hero: the intro line, the stats and the second button stay on every screen */
+.hero.is-stacked .mu-btn--glass{display:inline-flex}
+@media (max-height:640px){.hero.is-stacked .lede{display:block}}
+.hero.is-stacked .proof{display:flex;flex-wrap:wrap;row-gap:12px;top:calc(var(--section-py) + 24px);bottom:auto;left:var(--container-x);right:var(--container-x)}
+.hero.is-stacked .proof div{padding:0 16px}
+.hero.is-stacked .proof b{font-size:18px}
+
+/* =====================================================================
+   13. ONE HEADING COLOUR SYSTEM
+   Every section heading: the plain part in the surface's text colour, the italic key word in
+   the MU gradient. On light: --mu-gradient-mid (deepened so it reads on white). On dark:
+   --mu-gradient (the pastel reads on #090909). The eyebrow label is the same everywhere too:
+   a small gradient dot + 12px label in the surface's secondary text colour.
+   ===================================================================== */
+.tt__title .s,.st__title .s,.dy__title .s{color:var(--grey-5)}
+.mc__title .s,.dy.is-night .dy__title .s{color:#FAFAFA}
+.tt__title .i,.st__title .i,.dy__title .i,.mc__title .i{display:inline-block;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
+.tt__title .i,.st__title .i,.dy__title .i{background-image:var(--mu-gradient-mid)}
+.mc__title .i,.dy.is-night .dy__title .i{background-image:var(--mu-gradient)}
+
+.tt__label,.st__label,.dy__label{color:rgba(9,9,9,.56)}
+.mc__label,.dy.is-night .dy__label{color:rgba(250,250,250,.6)}
+.tt .tt__label{gap:10px}
+.tt .tt__label::before,.st__label i,.mc__label i,.dy__label i{width:7px;height:7px;border-radius:50%;
+  background:var(--mu-gradient);box-shadow:none}

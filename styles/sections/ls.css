@@ -1,0 +1,204 @@
+/* =====================================================================
+   Live sessions & campus events. components/sections/LiveSessions.jsx
+   One screen: heading, then a date timeline on the left and the open session
+   as a ticket on the right (poster with the date as its stub · perforated tear
+   line · details). On phones the timeline runs across the top.
+   The ticket and the timeline take the height left under the heading; if the
+   details are ever taller than that, they scroll inside the ticket.
+   Two themes from one set of variables: .ls (dark) and .ls.ls--light.
+   The one gradient is the accent, kept small: the timeline bar and dots,
+   the heading word and a hairline of light along the ticket's top edge.
+   ===================================================================== */
+
+/* ---------- theme ---------- */
+.ls{--bg:var(--dark-bg);--ink:var(--dark-ink);--mute:var(--dark-mute);--faint:var(--dark-faint);--hair:var(--dark-hair);
+  --label:rgba(250,250,250,.6);--word:var(--mu-gradient);--kind:var(--mu-yellow);--bar:var(--mu-gradient);
+  --ticket:linear-gradient(180deg,#151515,#0E0E0E);
+  --ticket-sh:inset 0 1px 0 rgba(255,255,255,.05),0 50px 90px -60px rgba(0,0,0,.95);
+  --edge:linear-gradient(90deg,transparent,rgba(169,220,230,.55),rgba(244,226,174,.7),rgba(230,169,137,.55),transparent);
+  --on:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,0));--hover:rgba(255,255,255,.03);
+  --pill:rgba(255,255,255,.04);--pill-b:rgba(255,255,255,.14);--perf:rgba(255,255,255,.2);--link-b:rgba(255,255,255,.3);
+  --glow-a:rgba(57,181,215,.08);--glow-b:rgba(227,131,48,.07)}
+.ls--light{--bg:#FFFFFF;--ink:var(--grey-5);--mute:var(--grey-50);--faint:rgba(9,9,9,.46);--hair:var(--grey-80);
+  --label:rgba(9,9,9,.56);--word:var(--mu-gradient-mid);--kind:#C9651F;--bar:var(--mu-gradient-mid);
+  --ticket:linear-gradient(180deg,#FFFFFF,#FCFBF9);
+  --ticket-sh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px -2px rgba(9,9,9,.06),0 40px 80px -48px rgba(60,40,20,.28);
+  --edge:linear-gradient(90deg,transparent,rgba(79,169,196,.6),rgba(201,160,58,.65),rgba(217,128,74,.6),transparent);
+  --on:linear-gradient(90deg,rgba(9,9,9,.05),rgba(9,9,9,0));--hover:rgba(9,9,9,.025);
+  --pill:rgba(9,9,9,.03);--pill-b:rgba(9,9,9,.12);--perf:rgba(9,9,9,.2);--link-b:rgba(9,9,9,.3);
+  --glow-a:rgba(169,220,230,.28);--glow-b:rgba(240,201,162,.26)}
+
+/* ---------- section ---------- */
+.ls{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);font-family:var(--font-sans);
+  height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;
+  padding-block:clamp(36px,6.5vh,var(--section-py));
+  background:
+    radial-gradient(40% 50% at 0% 100%,var(--glow-a),transparent 70%),
+    radial-gradient(36% 46% at 100% 0%,var(--glow-b),transparent 70%),
+    var(--bg)}
+.ls__wrap{width:var(--container-w);margin-inline:auto;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+
+/* ---------- heading ---------- */
+.ls__head{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:end;gap:48px}
+.ls__label{margin:0 0 var(--gap-label);display:flex;align-items:center;gap:10px;
+  font:500 var(--fs-label)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--label)}
+.ls__label i{width:7px;height:7px;border-radius:50%;background:var(--mu-gradient)}
+.ls__title{margin:0;line-height:var(--lh-h2)}
+.ls__title .s{font:var(--h2-s)}
+.ls__title .i{font:var(--h2-i);font-style:italic;display:inline-block;
+  background:var(--word);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
+.ls__side{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.ls__lede{margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--mute)}
+.ls__all{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:500 15px/1.5 var(--font-sans);
+  border-bottom:1px solid var(--link-b);padding-bottom:2px;transition:border-color .3s}
+.ls__all svg{transition:transform .3s var(--ease)}
+.ls__all:hover{border-color:var(--ink)}
+.ls__all:hover svg{transform:translate(2px,-2px)}
+.ls__all:focus-visible{outline:2px solid var(--mu-teal);outline-offset:4px;border-radius:2px}
+
+/* ---------- body: timeline | ticket ---------- */
+.ls__body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:clamp(196px,17vw,232px) minmax(0,1fr);
+  gap:clamp(20px,2.4vw,36px);margin-top:clamp(20px,3.6vh,var(--gap-head-content))}
+
+/* ---------- timeline: nine dates down a line ---------- */
+.ls-rail{min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;
+  border-left:1px solid var(--hair);padding-block:2px}
+.ls-rail::-webkit-scrollbar{display:none}
+.ls-date{position:relative;flex:1 1 0;min-height:52px;max-height:88px;display:flex;align-items:center;gap:14px;
+  padding:6px 12px 6px 20px;background:none;border:0;border-radius:0 12px 12px 0;color:var(--faint);text-align:left;cursor:pointer;
+  font-family:var(--font-sans);transition:color .35s var(--soft),background-color .35s var(--soft)}
+/* the dot on the line */
+.ls-date::before{content:"";position:absolute;left:-4px;top:50%;z-index:1;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--hair);transition:background-color .35s,border-color .35s,transform .35s var(--ease)}
+.ls-date b{flex:none;min-width:1.25em;font:400 30px/1 var(--font-serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.ls-date__t{min-width:0;display:flex;flex-direction:column;gap:5px}
+.ls-date small{font:500 10.5px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.ls-date__k{font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-date:hover{color:var(--ink);background:var(--hover)}
+.ls-date.is-on{color:var(--ink);background:var(--on)}
+.ls-date.is-on b{font-style:italic}
+.ls-date.is-on::before{background:var(--mu-gradient);border-color:transparent;transform:scale(1.4)}
+.ls-date:focus-visible{outline:2px solid var(--mu-teal);outline-offset:-2px}
+/* the open date's bar runs down the line, then the timeline moves on */
+.ls-date__bar{position:absolute;left:-1px;top:6px;bottom:6px;width:2px}
+.ls-date__bar i{position:absolute;inset:0;background:var(--bar);transform-origin:50% 0;transform:scaleY(0);
+  box-shadow:0 0 12px rgba(241,219,154,.45);animation:lsFillY var(--dur) linear forwards}
+.ls.is-hold .ls-date__bar i{animation-play-state:paused}
+@keyframes lsFillY{to{transform:scaleY(1)}}
+@keyframes lsFillX{to{transform:scaleX(1)}}
+
+/* ---------- ticket ---------- */
+.ls-ticket{position:relative;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) 1px minmax(0,7fr);grid-template-rows:minmax(0,1fr);
+  border:1px solid var(--hair);border-radius:var(--r-3);background:var(--ticket);box-shadow:var(--ticket-sh)}
+.ls-ticket::before{content:"";position:absolute;top:-1px;left:12%;right:12%;height:1px;pointer-events:none;background:var(--edge)}
+
+/* poster: tilts a little towards the pointer; the date is set large over it, as the ticket stub */
+.ls-ticket__poster{--tx:0;--ty:0;position:relative;min-height:0;padding:12px;perspective:1000px}
+.ls-ticket__img{position:relative;height:100%;border-radius:12px;overflow:hidden;background:var(--grey-20);
+  transform:rotateY(calc(var(--tx) * 5deg)) rotateX(calc(var(--ty) * -5deg));transition:transform .6s var(--ease)}
+.ls-ticket__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:lsImg 1.1s var(--ease) both}
+.ls-ticket__img::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 60% at calc(50% + var(--tx) * 80%) calc(30% + var(--ty) * 80%),rgba(255,255,255,.14),transparent 60%),
+             linear-gradient(0deg,rgba(9,9,9,.82) 0%,rgba(9,9,9,.35) 32%,transparent 55%)}
+@keyframes lsImg{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.ls-chip{position:absolute;left:28px;top:28px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--r-pill);
+  font:500 13px/1 var(--font-sans);color:#FFFFFF;background:rgba(9,9,9,.38);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ls-chip i{width:6px;height:6px;border-radius:50%;background:var(--mu-gradient)}
+.ls-stub{position:absolute;left:30px;bottom:26px;z-index:1;margin:0;display:flex;align-items:flex-end;gap:12px;color:#FFFFFF;pointer-events:none;
+  animation:lsIn .8s var(--ease) .1s both}
+.ls-stub b{font:italic 400 76px/.8 var(--font-serif);letter-spacing:-.03em}
+.ls-stub span{display:flex;flex-direction:column;gap:4px;padding-bottom:2px;font:500 15px/1 var(--font-sans)}
+.ls-stub small{font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+/* perforation: a dashed tear line with a notch bitten out of the top and bottom edge */
+.ls-perf{position:relative}
+.ls-perf::before{content:"";position:absolute;inset:26px 0;background:repeating-linear-gradient(180deg,var(--perf) 0 6px,transparent 6px 13px)}
+.ls-perf i{position:absolute;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--hair)}
+.ls-perf i:first-child{top:-15px;clip-path:inset(50% 0 0 0)}
+.ls-perf i:last-child{bottom:-15px;clip-path:inset(0 0 50% 0)}
+
+/* details */
+.ls-ticket__info{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--hair) transparent;
+  display:flex;flex-direction:column;gap:12px;padding:clamp(22px,3.2vh,40px) clamp(24px,3vw,44px)}
+.ls-ticket__info > *{margin:0;animation:lsIn .7s var(--ease) both;animation-delay:calc(var(--k,0) * 55ms)}
+@keyframes lsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ls-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+.ls-when{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:var(--r-pill);
+  background:var(--pill);border:1px solid var(--pill-b);
+  font:500 12px/1 var(--font-sans);letter-spacing:.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ls-when i{width:6px;height:6px;border-radius:50%;background:var(--mu-gradient)}
+.ls-when.is-live{border-color:var(--kind);color:var(--kind)}
+.ls-when.is-live i{background:var(--kind);animation:lsPulse 1.6s var(--soft) infinite}
+.ls-when.is-past{opacity:.5}
+@keyframes lsPulse{0%{box-shadow:0 0 0 0 rgba(227,131,48,.5)}100%{box-shadow:0 0 0 8px rgba(227,131,48,0)}}
+.ls-no{font:italic 400 18px/1 var(--font-serif);color:var(--ink)}
+.ls-no small{font-size:14px;color:var(--faint)}
+.ls-kind{margin-top:4px!important;font:500 13px/1.4 var(--font-sans);color:var(--kind)}
+.ls-h{font:500 32px/1.15 var(--font-sans);letter-spacing:-.015em;max-width:24ch;text-wrap:balance}
+.ls-host{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.ls-host small{font:500 var(--fs-label-sm)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--faint)}
+.ls-host b{font:italic 400 21px/1.2 var(--font-serif)}
+.ls-host span{font-size:13px;color:var(--faint)}
+.ls-desc{max-width:60ch;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--mute)}
+.ls-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px!important;border-top:1px solid var(--hair)}
+.ls-meta div{padding:12px 14px 0 0}
+.ls-meta div + div{padding-left:14px;border-left:1px solid var(--hair)}
+.ls-meta dt{font:500 10.5px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--faint)}
+.ls-meta dd{margin:7px 0 0;font-size:14px;line-height:1.35}
+.ls-acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 12px;margin-top:auto!important;padding-top:10px}
+.ls-ended{font-size:15px;color:var(--faint)}
+
+/* ---------- shorter screens: tighten, never cut ---------- */
+@media (max-height:780px) and (min-width:901px){
+  .ls-h{font-size:28px}
+  .ls-stub b{font-size:64px}
+  .ls-date{min-height:44px}
+  .ls-date b{font-size:26px}
+}
+
+/* ---------- narrower screens ---------- */
+@media (max-width:1024px){
+  .ls-h{font-size:28px}
+  .ls-meta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  .ls-meta div:nth-child(3){padding-left:0;border-left:0}
+  .ls-ticket{grid-template-columns:minmax(0,4fr) 1px minmax(0,7fr)}
+}
+@media (max-width:900px){
+  .ls{min-height:600px}
+  .ls__head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ls__side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .ls__body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px}
+  /* the timeline runs across the top */
+  .ls-rail{flex-direction:row;overflow:auto hidden;border-left:0;border-top:1px solid var(--hair);padding:0}
+  .ls-date{flex:none;min-height:0;max-height:none;gap:10px;padding:14px 16px 10px 2px;border-radius:0 0 12px 12px}
+  .ls-date::before{display:none}
+  .ls-date b{font-size:28px}
+  .ls-date__bar{left:0;right:0;top:-1px;bottom:auto;width:auto;height:2px}
+  .ls-date__bar i{transform-origin:0 50%;transform:scaleX(0);animation-name:lsFillX}
+  .ls-date.is-on{background:linear-gradient(180deg,var(--hover),transparent)}
+  /* the ticket stands up: a poster band on top, the tear line runs across */
+  .ls-ticket{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(130px,24svh,230px) 1px minmax(0,1fr)}
+  .ls-ticket__poster{padding:10px}
+  .ls-chip{left:22px;top:22px}
+  .ls-stub{left:24px;bottom:20px}
+  .ls-stub b{font-size:56px}
+  .ls-perf::before{inset:0 26px;background:repeating-linear-gradient(90deg,var(--perf) 0 6px,transparent 6px 13px)}
+  .ls-perf i{top:50%!important;bottom:auto!important;left:auto;margin:-14px 0 0}
+  .ls-perf i:first-child{left:-15px;clip-path:inset(0 0 0 50%)}
+  .ls-perf i:last-child{right:-15px;clip-path:inset(0 50% 0 0)}
+}
+@media (max-width:760px){
+  .ls-h{font-size:22px}
+  .ls-host b{font-size:18px}
+  .ls-acts .mu-btn{flex:1 1 auto}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ls-date__bar i{animation:none!important;transform:none!important}
+  .ls-ticket__img{transform:none!important}
+  .ls-ticket__img img,.ls-ticket__info > *,.ls-stub{animation:none}
+  .ls-when.is-live i{animation:none}
+}
