@@ -38,6 +38,11 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap"
         />
+        {/* FONT TRIAL (temporary): the four options for the hero, picked with ?font=a|b|c|d. Remove once one is chosen. */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap"
+        />
       </head>
       <body>{children}<ButtonFx /></body>
     </html>

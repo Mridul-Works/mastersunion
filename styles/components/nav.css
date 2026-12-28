@@ -225,3 +225,24 @@
 @media (prefers-reduced-motion:reduce){
   .mn,.mn__bar,.mn__drop,.mn__pane,.mn__lamp,.mn__caret,.mn__acc > li,.mn__acc__p,.mn__progs,.mn__scrim,.mf,.mf__box{transition:none !important;animation:none !important}
 }
+
+/* ---------- no background at the top of the page ----------
+   Over the hero (an evening sky with black text) the bar has no background at all: black
+   links and logo sit straight on the sky. Once you scroll (or open a menu or the phone sheet) it goes back to the
+   dark glass above, which reads over the dark sections further down. */
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__bar{color:#090909}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__bar::after{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__mark{
+  background-image:linear-gradient(100deg,#090909 0 42%,#F7D344 48%,#E38330 50%,#F7D344 52%,#090909 58% 100%);background-color:#090909}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__links button,
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__links a{color:rgba(9,9,9,.72)}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__links button:hover,
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__links a:hover{color:#090909}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__lamp{background:rgba(9,9,9,.06);box-shadow:inset 0 0 0 1px rgba(9,9,9,.05)}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__search{background:none;box-shadow:inset 0 0 0 1px rgba(9,9,9,.18);color:rgba(9,9,9,.72)}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__search:hover{background:rgba(9,9,9,.05);color:#090909}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__search kbd{background:rgba(9,9,9,.06);color:rgba(9,9,9,.55)}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__burger{background:rgba(9,9,9,.06);box-shadow:inset 0 0 0 1px rgba(9,9,9,.1)}
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__burger i{background:#090909}
+/* Apply: black with a yellow arrow on the light glass */
+.mn:not(.is-scrolled):not(.is-open):not(.is-sheet) .mn__bar .mu-btn--apply{--o-bg:#090909;--o-fg:#FAFAFA;--o-orb:var(--mu-yellow);--o-on:#090909}

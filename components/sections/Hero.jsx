@@ -173,7 +173,7 @@ export default function Hero() {
             <i aria-hidden="true" />
             {"A day at Masters' Union · "}
             <span className="phase" id="phase">
-              Morning
+              Evening
             </span>
           </p>
           {" "}
@@ -204,7 +204,7 @@ export default function Hero() {
               </span>
             </a>
             {" "}
-            <a href="#" className="mu-btn mu-btn--glass">
+            <a href="#" className="mu-btn mu-btn--glass mu-btn--on-light">
               Explore programmes
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                 <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
