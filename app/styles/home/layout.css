@@ -1,0 +1,114 @@
+/* Shared section layout for the homepage. Every section has 60px of padding
+   above and below, and its content sits in one container: 1280px wide at most,
+   centred, with overflow hidden. Imported after the section sheets and scoped
+   under .home-page, so it overrides each section's own padding and width (the
+   older values are still in those sheets, unused). The side gutters inside the
+   container stay with each section (20px, 32px from 640px, 48px from 1024px).
+   Not included, on purpose: the hero and Ten Things, which are full-screen.
+   A new section adds its section class and its container class to the lists. */
+
+.home-page :is(
+  .campus-stories,
+  .doors,
+  .tuesday,
+  .career,
+  .founder-quote,
+  .ventures,
+  .partners,
+  .masters,
+  .faculty-model,
+  .radio,
+  .student-life
+) {
+  padding-block: 60px;
+}
+
+.home-page :is(
+  .campus-stories__inner,
+  .doors__inner,
+  .tuesday__inner,
+  .career__inner,
+  .career__strip-inner,
+  .founder-quote__inner,
+  .ventures__inner,
+  .partners__inner,
+  .masters__inner,
+  .faculty-model__inner,
+  .radio__inner,
+  .student-life__inner
+) {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-block: 0;
+  overflow: hidden;
+}
+
+/* ─── Colour bars ───
+   The bar is the last child of its section; with padding on the section it
+   would float 60px above the bottom edge, so it is pinned to the edge. */
+
+.home-page :is(.campus-stories, .tuesday, .founder-quote, .masters) {
+  position: relative;
+}
+
+.home-page :is(.campus-stories__bar, .tuesday__bar, .founder-quote__bar, .masters__bar) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* ─── Programmes (Doors) ───
+   Its container had no side padding (it used a width formula) and its gutter
+   grew with the screen. Same gutters as the other sections now. overflow is
+   clip, not hidden: hidden would stop the tab bar sticking on phones. */
+
+.home-page .doors {
+  --gutter: 20px;
+}
+
+.home-page .doors__inner {
+  padding-inline: var(--gutter);
+  overflow: clip;
+}
+
+@media (min-width: 640px) {
+  .home-page .doors {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page .doors {
+    --gutter: 48px;
+    /* Stage height: the screen minus the 60px paddings, heading, tabs and gaps. */
+    --doors-fit: calc(100svh - 17.5rem);
+  }
+}
+
+/* ─── Career ───
+   The grid-paper strip is a second band inside the section: it keeps its own
+   top padding and runs down through the section's bottom padding. */
+
+.home-page .career__strip {
+  margin-top: 48px;
+  margin-bottom: -60px;
+  padding-block: 40px 60px;
+}
+
+/* ─── Faculty Model, pinned stage ───
+   Same query as in faculty-model.css and FacultyModel.tsx. The section is a
+   tall scroll track there, so the 60px goes on the one-screen stage inside
+   it. The stage is already clipped by its sticky box, so the container lets
+   the cards fly in from outside its edges. */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .home-page .faculty-model {
+    padding-block: 0;
+  }
+
+  .home-page .faculty-model__inner {
+    padding-block: 60px;
+    overflow: visible;
+  }
+}
