@@ -1,7 +1,7 @@
-// /v1: the homepage with a logo intro in front of it. The intro (white screen,
-// the wordmark, its "m" picked out in the MU gradient, the gradient growing
-// over the screen as you scroll) opens onto the homepage hero. The sections
-// after the hero are the homepage's own, in the same order as app/page.tsx.
+// /v1: the homepage with a logo loader in front of it. The loader (the logo on
+// white paper; the first scroll tears the paper open along the logo's scribble
+// in about a second) opens onto the homepage hero. The sections after the hero
+// are the homepage's own, in the same order as app/page.tsx.
 import MuIntro from "@/components/v1/MuIntro";
 import HomeHero from "@/components/home/HomeHero";
 import TenThings from "@/components/home/TenThings";
