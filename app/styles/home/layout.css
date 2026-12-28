@@ -9,6 +9,7 @@
 
 .home-page :is(
   .hero-proof,
+  .built-by,
   .campus-stories,
   .doors,
   .tuesday,
@@ -26,6 +27,7 @@
 
 .home-page :is(
   .hero-proof__inner,
+  .built-by__inner,
   .campus-stories__inner,
   .doors__inner,
   .tuesday__inner,
