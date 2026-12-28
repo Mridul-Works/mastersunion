@@ -34,7 +34,6 @@
   .doors__inner,
   .tuesday__inner,
   .career__inner,
-  .career__strip-inner,
   .founder-quote__inner,
   .ventures__inner,
   .partners__inner,
@@ -94,13 +93,14 @@
 }
 
 /* ─── Career ───
-   The grid-paper strip is a second band inside the section: it keeps its own
-   top padding and runs down through the section's bottom padding. */
+   The grid-paper strip is a second band inside the section: 60px top and
+   bottom, and it runs down through the section's bottom padding. It has no
+   container: the logo lanes run the full width of the screen. */
 
 .home-page .career__strip {
   margin-top: 48px;
   margin-bottom: -60px;
-  padding-block: 40px 60px;
+  padding-block: 60px;
 }
 
 /* ─── Faculty Model, pinned stage ───

@@ -6,15 +6,16 @@
 // map is left out; its "12 international locations" is kept as a line of text.
 // The podcast card and its video dialog are in CareerFilm (client). The grey
 // strip at the foot, "Where our graduates work", shows the live site's 28
-// recruiter logos in the layout of masters-union-website.vercel.app #abroad:
-// a pyramid of logo tiles with a stat card at each top corner.
+// recruiter logos as two running strips of logo tiles under two stat cards.
 import type { CSSProperties } from "react";
 import { CAREER_ALUMNI, PLACEMENT_LOCATIONS, PLACEMENT_REPORT_URL, PLACEMENT_STATS, RECRUITER_COUNT, RECRUITER_LOGOS } from "@/data/home/career";
 import CareerFilm from "./CareerFilm";
 
-// Logo wall, eight columns: rows of 2, 4, 6, 8 and 8 tiles. The first tile of
-// each short row starts further in, which centres the row and builds a pyramid.
-const WALL_ROW_START: Record<number, number> = { 0: 4, 2: 3, 6: 2 };
+// Logo wall: the recruiter logos split into two running lanes that move in
+// opposite directions. Each lane renders its logos twice (the second copy is
+// hidden from assistive tech) so the CSS loop can wrap without a seam.
+const WALL_SPLIT = Math.ceil(RECRUITER_LOGOS.length / 2);
+const WALL_LANES = [RECRUITER_LOGOS.slice(0, WALL_SPLIT), RECRUITER_LOGOS.slice(WALL_SPLIT)];
 
 function ArrowRight() {
   return (
@@ -94,27 +95,41 @@ export default function Career() {
       </div>
 
       <div className="career__strip">
-        <div className="career__strip-inner">
-          <h3 className="career__strip-title">Where our graduates work</h3>
-          <div className="career-wall">
-            <ul role="list" className="career-wall__stats">
-              <li className="career-wall__stat">
-                <p className="career-wall__num">{RECRUITER_COUNT}</p>
-                <p className="career-wall__label">Recruiting organisations</p>
-              </li>
-              <li className="career-wall__stat career-wall__stat--end">
-                <p className="career-wall__num">{PLACEMENT_LOCATIONS}</p>
-                <p className="career-wall__label">International locations</p>
-              </li>
-            </ul>
-            <ul role="list" className="career-wall__tiles" aria-label="Companies our graduates work at">
-              {RECRUITER_LOGOS.map((logo, i) => (
-                <li key={logo.name} className="career-wall__tile" style={{ "--lh": logo.height, "--start": WALL_ROW_START[i] } as CSSProperties}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={logo.src} alt={logo.name} loading="lazy" decoding="async" />
-                </li>
-              ))}
-            </ul>
+        <h3 className="career__strip-title">Where our graduates work</h3>
+        <div className="career-wall">
+          <ul role="list" className="career-wall__stats">
+            <li className="career-wall__stat">
+              <p className="career-wall__num">{RECRUITER_COUNT}</p>
+              <p className="career-wall__label">Recruiting organisations</p>
+            </li>
+            <li className="career-wall__stat career-wall__stat--end">
+              <p className="career-wall__num">{PLACEMENT_LOCATIONS}</p>
+              <p className="career-wall__label">International locations</p>
+            </li>
+          </ul>
+          <div className="career-wall__lanes">
+            {WALL_LANES.map((lane, l) => (
+              <div key={l} className={`career-wall__lane${l === 1 ? " career-wall__lane--reverse" : ""}`}>
+                <div className="career-wall__track">
+                  {[0, 1].map((copy) => (
+                    <ul
+                      key={copy}
+                      role="list"
+                      className="career-wall__tiles"
+                      aria-label={copy === 0 ? `Companies our graduates work at, ${l + 1} of 2` : undefined}
+                      aria-hidden={copy === 1 ? true : undefined}
+                    >
+                      {lane.map((logo) => (
+                        <li key={logo.name} className="career-wall__tile" style={{ "--lh": logo.height } as CSSProperties}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={logo.src} alt={copy === 0 ? logo.name : ""} loading="lazy" decoding="async" />
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

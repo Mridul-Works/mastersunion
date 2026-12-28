@@ -382,24 +382,19 @@
   background-size: var(--grid-cell) var(--grid-cell);
 }
 
-.career__strip-inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 32px var(--career-gutter) 40px;
-}
-
 .career__strip-title {
   font: 600 clamp(16px, 4.2vw, 22px) / 1.25 var(--font-galano-semibold);
+  text-align: center;
 }
 
-/* The wall, after masters-union-website.vercel.app #abroad: a stat card at
-   each top corner with a blue-to-orange edge, and between them a pyramid of
-   pale logo tiles (2, 4, 6, 8, 8) on faint grid paper. Phones: the two stats
-   side by side, then the logos four across. */
+/* The wall: two stat cards with a blue-to-orange edge, then the logos as two
+   running strips of pale tiles on faint grid paper. The lanes move in
+   opposite directions, pause on hover, and stand still with reduced motion. */
 .career-wall {
-  --u: min(calc(100vw / 2133), calc(100vh / 1111));
-  --tile-w: clamp(5.5rem, calc(163 * var(--u)), 10.1875rem);
-  --tile-gap: clamp(0.375rem, calc(8 * var(--u)), 0.5rem);
+  /* At least 7.2vw, so one copy of 14 tiles always covers the full-width lane. */
+  --tile-w: max(clamp(6.5rem, 5rem + 5vw, 10.1875rem), 7.2vw);
+  --tile-gap: 8px;
+  --lane-seconds: 48s;
   position: relative;
   margin-top: 24px;
 }
@@ -408,7 +403,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-bottom: 32px;
+  margin: 0 var(--career-gutter) 32px;
   list-style: none;
 }
 
@@ -417,7 +412,7 @@
   display: grid;
   align-content: center;
   gap: 4px;
-  min-height: clamp(6.5rem, calc(169 * var(--u)), 10.5625rem);
+  min-height: clamp(6.5rem, 5rem + 4vw, 10.5625rem);
   padding: 16px 16px 16px 24px;
   background: #fff;
   box-shadow: inset 0 4px 5px rgb(0 0 0 / 0.04);
@@ -444,36 +439,66 @@
 }
 
 .career-wall__num {
-  font: 500 clamp(2.25rem, calc(48 * var(--u)), 3rem) / 1.1 var(--font-fraunces);
+  font: 500 clamp(2.25rem, 1.8rem + 1.2vw, 3rem) / 1.1 var(--font-fraunces);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
 .career-wall__label {
-  font-size: clamp(1rem, calc(20 * var(--u)), 1.25rem);
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.25rem);
   line-height: 1.4;
   color: color-mix(in srgb, var(--career-ink) 82%, transparent);
 }
 
-.career-wall__tiles {
+.career-wall__lanes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 30rem;
-  margin-inline: auto;
+  gap: var(--tile-gap);
+}
+
+/* Logos fade out at both edges of a lane. */
+.career-wall__lane {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Two copies of the lane's logos side by side; moving the track by half its
+   width brings the second copy to where the first started, so the loop is seamless. */
+.career-wall__track {
+  display: flex;
+  width: max-content;
+  animation: career-wall-run var(--lane-seconds) linear infinite;
+}
+
+.career-wall__lane--reverse .career-wall__track {
+  animation-direction: reverse;
+}
+
+.career-wall__tiles {
+  display: flex;
+  flex: none;
+  gap: var(--tile-gap);
+  padding-right: var(--tile-gap);
   list-style: none;
+}
+
+@keyframes career-wall-run {
+  to {
+    translate: -50% 0;
+  }
 }
 
 /* Each tile is a container, so its logo scales with the tile. */
 .career-wall__tile {
   position: relative;
   display: grid;
+  flex: none;
   place-items: center;
+  width: var(--tile-w);
   aspect-ratio: 163 / 140;
   border-radius: 8px;
   background: #f7f7f7;
   container-type: inline-size;
-  transition: translate 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* --lh is the logo's height on mastersunion.org (they are drawn at different
@@ -492,7 +517,7 @@
   .career-wall__stats {
     max-width: 40rem;
     margin-inline: auto;
-    margin-bottom: 48px;
+    margin-bottom: 40px;
   }
 
   .career-wall__stat {
@@ -502,57 +527,16 @@
   .career-wall__stat--end {
     padding: 16px 32px 16px 24px;
   }
-
-  /* Eight across; --start on the first tile of a row steps it in to build the pyramid. */
-  .career-wall__tiles {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: var(--tile-gap);
-    width: min(100%, calc(8 * var(--tile-w) + 7 * var(--tile-gap)));
-    max-width: none;
-  }
-
-  .career-wall__tile {
-    grid-column-start: var(--start, auto);
-  }
-}
-
-/* Desktop: the stats sit in the empty top corners beside the pyramid. */
-@media (min-width: 1024px) {
-  .career-wall {
-    display: grid;
-    margin-top: 32px;
-  }
-
-  .career-wall__stats,
-  .career-wall__tiles {
-    grid-area: 1 / 1;
-  }
-
-  .career-wall__stats {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    max-width: none;
-    margin: 0;
-    pointer-events: none;
-  }
-
-  .career-wall__stat {
-    width: clamp(13rem, calc(254 * var(--u)), 15.875rem);
-    pointer-events: auto;
-  }
-
-  .career-wall__tiles {
-    justify-self: center;
-  }
 }
 
 @media (hover: hover) {
+  .career-wall__lane:hover .career-wall__track {
+    animation-play-state: paused;
+  }
+
   .career-wall__tile:hover {
-    z-index: 1;
     background: #fff;
-    box-shadow: 0 1px 2px rgb(10 10 10 / 0.06), 0 12px 28px -10px rgb(10 10 10 / 0.22);
-    translate: 0 -4px;
+    box-shadow: inset 0 0 0 1px rgb(10 10 10 / 0.06);
   }
 
   .career-wall__tile:hover img {
@@ -560,7 +544,21 @@
   }
 }
 
+/* Reduced motion: the lanes stand still and scroll sideways by hand instead. */
 @media (prefers-reduced-motion: reduce) {
+  .career-wall__lane {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .career-wall__track {
+    animation: none;
+  }
+
+  .career-wall__tiles[aria-hidden="true"] {
+    display: none;
+  }
+
   .career-wall__tile,
   .career-wall__tile img {
     transition: none;
@@ -709,10 +707,6 @@
     margin: 56px 0 0;
     padding: 0;
     overflow: visible;
-  }
-
-  .career__strip-inner {
-    padding-block: 48px 56px;
   }
 
 }
