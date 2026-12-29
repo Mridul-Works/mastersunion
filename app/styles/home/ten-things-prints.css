@@ -1,0 +1,248 @@
+/* "10 things to know" as taped photo prints in a swiper, on /v1
+   (components/home/TenThingsPrints.tsx, TenThingsRail.tsx). Section padding and
+   the 1280px container come from layout.css, heading fonts from headings.css. */
+
+.ten-prints {
+  --prints-bg: #edeef0;
+  --prints-ink: #0b0d10;
+  --prints-gutter: 20px;
+  background: var(--prints-bg);
+  color: var(--prints-ink);
+  font-family: var(--font-galano);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ten-prints__inner {
+  overflow: hidden;
+}
+
+.ten-prints__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-inline: var(--prints-gutter);
+}
+
+.ten-prints__head h2 {
+  margin: 0;
+}
+
+.ten-prints__nav {
+  display: none;
+  flex: none;
+  gap: 8px;
+}
+
+.ten-prints__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--prints-ink) 25%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--prints-ink);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.ten-prints__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ten-prints__btn:focus-visible {
+  outline: 2px solid var(--prints-ink);
+  outline-offset: 3px;
+}
+
+.ten-prints__rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--prints-gutter);
+  scrollbar-width: none;
+}
+
+.ten-prints__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ten-prints__rail:focus-visible {
+  outline: 2px solid var(--prints-ink);
+  outline-offset: -2px;
+}
+
+.ten-prints__rail[data-drag] {
+  scroll-snap-type: none;
+}
+
+.ten-prints__rail[data-drag="on"] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.ten-prints__list {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  margin: 0;
+  /* Room for the tilt, the tape (above the print) and the shadow (below it). */
+  padding: 28px var(--prints-gutter) 56px;
+  list-style: none;
+}
+
+.ten-prints__list > li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.ten-prints__list img {
+  -webkit-user-drag: none;
+}
+
+@media (hover: hover) {
+  .ten-prints__rail {
+    cursor: grab;
+  }
+
+  .ten-prints__btn:not(:disabled):hover {
+    background: var(--prints-ink);
+    color: var(--prints-bg);
+  }
+}
+
+@media (min-width: 640px) {
+  .ten-prints {
+    --prints-gutter: 32px;
+  }
+
+  .ten-prints__nav {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ten-prints {
+    --prints-gutter: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ten-prints__btn {
+    transition: none;
+  }
+}
+
+/* ─── Prints: tilted by position, held by tape; hover straightens and lifts ─── */
+
+.ten-prints__card {
+  width: min(74vw, 290px);
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .ten-prints__card {
+    width: 310px;
+  }
+}
+
+.ten-prints__print {
+  position: relative;
+  width: 100%;
+  padding: 12px 12px 22px;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(11 13 16 / 0.1), 0 14px 30px -12px rgb(11 13 16 / 0.28);
+}
+
+/* Tape: a strip across the top edge, colour cycles by card position. */
+.ten-prints__print::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  rotate: -3deg;
+  opacity: 0.75;
+  background: #6fc6de;
+}
+
+.ten-prints__card:nth-child(3n + 2) .ten-prints__print::before {
+  background: #edc651;
+}
+
+.ten-prints__card:nth-child(3n + 3) .ten-prints__print::before {
+  background: #de7935;
+}
+
+/* Each print lies at its own angle and height. */
+.ten-prints__card:nth-child(5n + 1) .ten-prints__print {
+  rotate: -2.5deg;
+  translate: 0 0;
+}
+
+.ten-prints__card:nth-child(5n + 2) .ten-prints__print {
+  rotate: 1.8deg;
+  translate: 0 14px;
+}
+
+.ten-prints__card:nth-child(5n + 3) .ten-prints__print {
+  rotate: -1.2deg;
+  translate: 0 4px;
+}
+
+.ten-prints__card:nth-child(5n + 4) .ten-prints__print {
+  rotate: 2.6deg;
+  translate: 0 18px;
+}
+
+.ten-prints__card:nth-child(5n + 5) .ten-prints__print {
+  rotate: -1.8deg;
+  translate: 0 8px;
+}
+
+.ten-prints__photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #d8dadf;
+}
+
+.ten-prints__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+.ten-prints__figure {
+  margin: 20px 0 0;
+  font: 500 42px/1 var(--font-fraunces);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--prints-ink);
+}
+
+.ten-prints__label {
+  min-height: calc(2 * 1.4em);
+  margin: 8px 0 0;
+  font: 400 15px/1.4 var(--font-galano);
+  color: color-mix(in srgb, var(--prints-ink) 65%, transparent);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ten-prints__print {
+    transition: rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1), translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ten-prints__card .ten-prints__print:hover {
+    z-index: 2;
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+}
