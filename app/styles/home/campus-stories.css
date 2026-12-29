@@ -1,6 +1,6 @@
 /* "The Dispatch" campus stories (components/home/CampusStories.tsx and
    CampusStoriesRail.tsx), holding the same content as mastersunion.org #news:
-   eyebrow, two-line headline, a short line beside the prev / next buttons, the
+   two-line headline beside the prev / next buttons, the
    sideways rail of story cards and a "Browse campus stories" link. */
 
 .campus-stories {
@@ -27,14 +27,6 @@
 
 /* ─── Headline ─── */
 
-.campus-stories__eyebrow {
-  margin-bottom: 14px;
-  font: 600 12px/1.2 var(--font-galano-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--stories-soft);
-}
-
 .campus-stories__title {
   font: 700 clamp(30px, 8.4vw, 68px) / 1.08 var(--font-galano-bold);
   letter-spacing: -0.015em;
@@ -57,20 +49,6 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-/* The short line and the buttons: side by side on phones, stacked to the right from 768px. */
-.campus-stories__aside {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.campus-stories__lede {
-  max-width: 28ch;
-  font: 500 13px/1.375 var(--font-galano-medium);
-  color: var(--stories-soft);
 }
 
 .campus-stories__nav {
@@ -340,11 +318,6 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-  }
-
-  .campus-stories__aside {
-    flex-direction: column;
-    flex-shrink: 0;
   }
 
   /* Two cards in view; the rail stays inside the page gutters. */

@@ -81,7 +81,6 @@
 
 .ten-prints__rail[data-drag="on"] {
   cursor: grabbing;
-  user-select: none;
 }
 
 .ten-prints__list {
@@ -106,6 +105,7 @@
 @media (hover: hover) {
   .ten-prints__rail {
     cursor: grab;
+    user-select: none;
   }
 
   .ten-prints__btn:not(:disabled):hover {

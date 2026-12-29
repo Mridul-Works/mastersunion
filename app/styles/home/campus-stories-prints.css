@@ -1,0 +1,164 @@
+/* Campus Stories as taped photo prints, on /v1 (<CampusStories look="prints" />).
+   The same prints as "10 things to know" (ten-things-prints.css), on white.
+   Imported after campus-stories.css and scoped under .campus-stories--prints,
+   so / keeps the plain cards. Below 768px the cards are a swipe deck
+   (swipe-deck.css), which places them itself: no tilt there. */
+
+.campus-stories--prints .campus-stories__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 12px 24px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(11 13 16 / 0.06), 0 1px 2px rgb(11 13 16 / 0.1), 0 14px 30px -12px rgb(11 13 16 / 0.28);
+}
+
+/* Tape: a strip across the top edge, colour cycles by card position. */
+.campus-stories--prints .campus-stories__card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  rotate: -3deg;
+  opacity: 0.75;
+  background: #6fc6de;
+}
+
+.campus-stories--prints .campus-stories__card:nth-child(3n + 2)::before {
+  background: #edc651;
+}
+
+.campus-stories--prints .campus-stories__card:nth-child(3n + 3)::before {
+  background: #de7935;
+}
+
+/* The photo comes first on a print, then the tag and date. */
+.campus-stories--prints .campus-stories__media {
+  order: -1;
+  width: 100%;
+  margin-top: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.campus-stories--prints :is(.campus-stories__meta, .campus-stories__card-title, .campus-stories__summary, .campus-stories__link) {
+  margin-inline: 8px;
+}
+
+.campus-stories--prints .campus-stories__meta {
+  margin-top: 18px;
+}
+
+.campus-stories--prints :is(.campus-stories__tag, .campus-stories__date) {
+  font-size: 10px;
+}
+
+.campus-stories--prints .campus-stories__card-title {
+  margin-top: 14px;
+  font: 500 22px/1.2 var(--font-fraunces);
+  letter-spacing: -0.02em;
+}
+
+.campus-stories--prints .campus-stories__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+}
+
+/* Links line up along the foot of the prints. */
+.campus-stories--prints .campus-stories__link {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+@media (min-width: 768px) {
+  /* Full width of the container, so tilted edges are not cut at the gutter;
+     the vertical padding holds the tilt, the tape and the shadow. */
+  .campus-stories--prints .campus-stories__rail {
+    gap: 28px;
+    margin-inline: calc(-1 * var(--stories-gutter));
+    padding: 28px var(--stories-gutter) 56px;
+    scroll-padding-inline: var(--stories-gutter);
+  }
+
+  .campus-stories--prints .campus-stories__rail-wrap {
+    margin-top: 12px;
+  }
+
+  .campus-stories--prints .campus-stories__more {
+    margin-top: 0;
+  }
+
+  .campus-stories--prints .campus-stories__rail[data-drag] {
+    scroll-snap-type: none;
+  }
+
+  .campus-stories--prints .campus-stories__card {
+    width: 340px;
+    max-width: none;
+  }
+
+  /* Each print lies at its own angle and height. */
+  .campus-stories--prints .campus-stories__card:nth-child(4n + 1) {
+    rotate: -1.6deg;
+  }
+
+  .campus-stories--prints .campus-stories__card:nth-child(4n + 2) {
+    rotate: 1.4deg;
+    translate: 0 12px;
+  }
+
+  .campus-stories--prints .campus-stories__card:nth-child(4n + 3) {
+    rotate: -1deg;
+    translate: 0 4px;
+  }
+
+  .campus-stories--prints .campus-stories__card:nth-child(4n + 4) {
+    rotate: 1.8deg;
+    translate: 0 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .campus-stories--prints .campus-stories__card {
+    width: 400px;
+  }
+}
+
+@media (hover: hover) {
+  /* No pastel wash on a print. */
+  .campus-stories--prints .campus-stories__card:hover {
+    background: #fff;
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .campus-stories--prints .campus-stories__rail {
+    cursor: grab;
+    user-select: none;
+  }
+
+  .campus-stories--prints .campus-stories__rail[data-drag="on"] {
+    cursor: grabbing;
+  }
+}
+
+/* Hover straightens and lifts the print. */
+@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .campus-stories--prints .campus-stories__card {
+    transition: rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1), translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .campus-stories--prints .campus-stories__rail .campus-stories__card:hover {
+    z-index: 2;
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+}

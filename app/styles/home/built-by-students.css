@@ -22,7 +22,8 @@
   --built-by-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --built-by-ease-stroke: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* The gradient scribble from the design system board (Figma 1:5848),
+  /* The gradient scribble from the design system board (Figma 1:5848)
+     in the "Soft" gradient (Figma IGvOGREHUnPo4PC2JYHlF4, 6:351),
      across the section behind the card, 120% wide so both rounded ends sit
      off the screen. */
   background: url("/assets/built-by/scribble.svg") center / 120% auto no-repeat, #fff;

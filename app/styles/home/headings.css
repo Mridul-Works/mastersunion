@@ -18,7 +18,8 @@
   .partners__title,
   .radio__title,
   .student-life__title,
-  .built-by__title
+  .built-by__title,
+  .scribbles__title
 ) {
   font-family: var(--font-galano);
   font-size: 22px;
@@ -39,7 +40,8 @@
   .partners__title-accent,
   .radio__title-accent,
   .student-life__title-accent,
-  .built-by__title-accent
+  .built-by__title-accent,
+  .scribbles__title-accent
 ) {
   font-family: var(--font-fraunces);
   font-size: 24px;
@@ -62,7 +64,8 @@
     .partners__title,
     .radio__title,
     .student-life__title,
-    .built-by__title
+    .built-by__title,
+    .scribbles__title
   ) {
     font-size: 30px;
   }
@@ -78,7 +81,8 @@
     .partners__title-accent,
     .radio__title-accent,
     .student-life__title-accent,
-    .built-by__title-accent
+    .built-by__title-accent,
+    .scribbles__title-accent
   ) {
     font-size: 34px;
     line-height: 1.2;

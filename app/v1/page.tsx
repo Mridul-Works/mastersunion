@@ -3,7 +3,7 @@
 // in about a second) opens onto the homepage hero. The sections after the hero
 // are the homepage's own, in the same order as app/page.tsx, except that the
 // figures band (HeroProof) is left out, Ten Things is the taped prints swiper
-// (TenThingsPrints), and "Built by students" comes after Campus Stories (#news).
+// (TenThingsPrints), Campus Stories uses the same prints look, and "Built by students" comes after Campus Stories (#news).
 import MuIntro from "@/components/v1/MuIntro";
 import HomeHero from "@/components/home/HomeHero";
 import BuiltByStudents from "@/components/home/BuiltByStudents";
@@ -27,7 +27,7 @@ export default function Page() {
         <HomeHero />
       </MuIntro>
       <TenThingsPrints />
-      <CampusStories />
+      <CampusStories look="prints" />
       <BuiltByStudents />
       <Doors />
       <TuesdayTeaser />

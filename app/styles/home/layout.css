@@ -22,7 +22,8 @@
   .masters,
   .faculty-model,
   .radio,
-  .student-life
+  .student-life,
+  .scribbles
 ) {
   padding-block: 60px;
 }
@@ -42,13 +43,21 @@
   .masters__inner,
   .faculty-model__inner,
   .radio__inner,
-  .student-life__inner
+  .student-life__inner,
+  .scribbles__inner
 ) {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
   padding-block: 0;
   overflow: hidden;
+}
+
+/* ─── Taped prints on /v1 (Ten Things, Campus Stories) ───
+   80px instead of 60px, so the heading clears the fixed site header. */
+
+.home-page :is(.ten-prints, .campus-stories--prints) {
+  padding-block: 80px;
 }
 
 /* ─── Colour bar (Campus Stories, Built by students) ───

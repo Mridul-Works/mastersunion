@@ -2,6 +2,8 @@
 
 import { useEffect, type ReactNode, type RefObject } from "react";
 import { useRail } from "@/lib/use-rail";
+import { useCardStep } from "@/lib/card-step";
+import { useRailDrag } from "@/lib/rail-drag";
 import { MOBILE_SWIPE_QUERY, mountSwipeDeck } from "@/lib/swipe-deck";
 import { CAMPUS_STORIES, CAMPUS_STORIES_URL } from "@/data/home/campus-stories";
 
@@ -52,39 +54,38 @@ function useMobileDeck(railRef: RefObject<HTMLDivElement | null>) {
   }, [railRef]);
 }
 
-// The cards: a sideways snap rail with prev / next buttons, and the browse link
+// The cards: a sideways snap rail with prev / next buttons (one card per click), and the browse link
 // under it. `header` is the section's headline block (rendered on the server
-// in CampusStories.tsx); it sits on one row with the short line and the buttons.
-export default function CampusStoriesRail({ header }: { header: ReactNode }) {
-  const { railRef, canScrollPrev, canScrollNext, scrollBy } = useRail({ distance: 0.82, maxDistance: 660 });
+// in CampusStories.tsx; `drag` adds mouse drag); it sits on one row with the short line and the buttons.
+export default function CampusStoriesRail({ header, drag = false }: { header: ReactNode; drag?: boolean }) {
+  const { railRef, canScrollPrev, canScrollNext } = useRail();
+  const step = useCardStep(railRef, ".campus-stories__card");
+  useRailDrag(railRef, ".campus-stories__card", drag);
   useMobileDeck(railRef);
 
   return (
     <div className="campus-stories__inner">
       <div className="campus-stories__top">
         {header}
-        <div className="campus-stories__aside">
-          <p className="campus-stories__lede">Notes from campus: our people, experiments, milestones, and the ideas taking shape here.</p>
-          <div className="campus-stories__nav">
-            <button
-              type="button"
-              className="campus-stories__nav-btn"
-              aria-label="Previous campus stories"
-              disabled={!canScrollPrev}
-              onClick={() => scrollBy(-1)}
-            >
-              <Chevron dir="left" />
-            </button>
-            <button
-              type="button"
-              className="campus-stories__nav-btn"
-              aria-label="Next campus stories"
-              disabled={!canScrollNext}
-              onClick={() => scrollBy(1)}
-            >
-              <Chevron dir="right" />
-            </button>
-          </div>
+        <div className="campus-stories__nav">
+          <button
+            type="button"
+            className="campus-stories__nav-btn"
+            aria-label="Previous campus stories"
+            disabled={!canScrollPrev}
+            onClick={() => step(-1)}
+          >
+            <Chevron dir="left" />
+          </button>
+          <button
+            type="button"
+            className="campus-stories__nav-btn"
+            aria-label="Next campus stories"
+            disabled={!canScrollNext}
+            onClick={() => step(1)}
+          >
+            <Chevron dir="right" />
+          </button>
         </div>
       </div>
 
