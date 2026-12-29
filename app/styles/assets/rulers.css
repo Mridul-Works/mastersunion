@@ -1,0 +1,42 @@
+/* /assets: the ruler marker in four versions (components/assets/Rulers.tsx).
+   The section, panels and captions are the scribbles' (scribbles.css, imported
+   first); this sheet holds only what differs. Lines and dots take the Soft
+   gradient on dark and black on light, where the pale colours would not show. */
+
+.rulers .scribbles__head {
+  margin-top: 0;
+}
+
+.rulers__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 16px;
+}
+
+.rulers__panel {
+  aspect-ratio: 1 / 2;
+}
+
+.scribbles__panel--light .rulers__track {
+  fill: #f3f3f3;
+}
+
+.scribbles__panel--dark .rulers__track {
+  fill: rgb(255 255 255 / 0.08);
+}
+
+.scribbles__panel--light .rulers__tick,
+.scribbles__panel--light .rulers__line {
+  stroke: var(--mu-black);
+}
+
+.scribbles__panel--light .rulers__dot {
+  fill: var(--mu-black);
+}
+
+@media (min-width: 1024px) {
+  .rulers__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}

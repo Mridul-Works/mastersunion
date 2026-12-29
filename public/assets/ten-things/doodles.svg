@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240">
+<!-- Doodles behind "10 things to know" on /v1: one column per card, in card order; top row is cropped by the foot of the card, bottom row is tucked under its photo. Cells are 120 x 120. -->
+<style>g{stroke-linecap:round;stroke-linejoin:round}.k{fill:#0b0d10}.n{fill:none}</style>
+<defs>
+<filter id="hand" x="0" y="0" width="1200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<g id="d1a"><path d="M16 46v44h68V46M10 90h80M24 66h52v24"/><path d="M18 18h64l10 24H8z"/><path class="k" d="M31 18h12l-2 24H25zM57 18h12l6 24H59z"/><path d="M8 42q8 12 17 0 8 12 17 0 8 12 17 0 8 12 16 0 9 12 17 0"/></g>
+<g id="d2a"><path class="k" d="M34 52 18 68l2 14 16-10zM66 52l16 16-2 14-16-10z"/><path d="M50 6q22 20 18 52l-6 16H38l-6-16Q28 26 50 6z"/><circle cx="50" cy="38" r="9"/><path class="n" d="M42 80v10M50 80v16M58 80v10"/></g>
+<g id="d3b"><path d="M20 8h44l16 18v66H20zM64 8v18h16"/><path class="n" d="M30 28h22M30 40h38M30 52h38"/><circle class="k" cx="62" cy="74" r="14"/><path class="n" stroke="#fff" d="M55 74l5 6 9-11"/></g>
+<g id="d4a"><path d="M46 40l10-6 26 50-10 6z"/><path class="k" d="M18 40 58 16q14-4 22 8l-10 2-3 8-39 22z"/><path class="n" d="M14 62l-6 8M24 68l-2 10M8 54H1"/></g>
+<g id="d5a"><path d="M24 10h52q8 0 8 10v46q0 10-10 10H26q-10 0-10-10V20q0-10 8-10z"/><path class="k" d="M24 24h22v20H24zM54 24h22v20H54z"/><path class="n" d="M30 76 18 94M70 76l12 18M24 86h52M40 16h20"/><circle cx="30" cy="60" r="5"/><circle cx="70" cy="60" r="5"/></g>
+<g id="d6b"><path d="M14 40h22l38-24v60L36 56H14z"/><path class="k" d="M20 56h14l6 26H27z"/><path class="n" d="M82 36q8 10 0 20M86 20l8-6M88 74l8 6"/></g>
+<g id="d7a"><circle cx="30" cy="30" r="13"/><circle class="k" cx="70" cy="30" r="13"/><path d="M8 88V68q0-18 22-18t22 18v20z"/><path class="k" d="M56 88V68q-1-10-5-14 6-4 19-4 22 0 22 18v20z"/></g>
+<g id="d8a"><path d="M26 62Q6 56 10 38q6-14 20-10Q36 10 52 12q16 0 20 16 16-2 19 12 0 18-19 22v26H26z"/><path class="k" d="M26 76h46v13H26z"/><path class="n" d="M40 62V50M58 62V50"/></g>
+<g id="d9a"><path class="n" d="M50 4v8M34 66 22 94M66 66l12 28M50 66v20"/><path d="M8 12h84v54H8z"/><path class="n" d="M20 54l16-16 12 8 20-22M58 23l11 0 0 10"/></g>
+<g id="d10a"><path d="M10 40h30v52H10zM40 10h30v82H40z"/><path class="k" d="M70 52h20v40H70z"/><path class="n" d="M18 52h14M18 64h14M18 76h14M48 24h14M48 36h14M48 48h14M48 60h14M4 92h92M55 10V2"/></g>
+<g id="d1b"><path d="M20 34h60l7 56H13z"/><path class="n" d="M35 46V26q0-15 15-15t15 15v20M40 56h20M40 65h20M43 56q18 0 14 9-3 7-14 7l14 12"/></g>
+<g id="d2b"><path d="M38 72q0-12-9-20-9-9-6-22 5-18 27-18t27 18q3 13-6 22-9 8-9 20z"/><path class="n" d="M42 72V50l8 6 8-6v22M50 2v-1M8 34H2M98 34h-6M16 10l-5-4M84 10l5-4"/><path class="k" d="M39 78h22v6H39zM43 88h14l-4 6h-6z"/></g>
+<g id="d3c"><path d="M22 20h72v40H22z"/><path d="M8 34h72v42H8z"/><circle cx="44" cy="55" r="14"/><path class="n" d="M38 49h12M38 54h12M40 49q9 0 7 5-2 4-7 4l7 6"/><path class="k" d="M13 39h8l-8 8zM75 71h-8l8-8z"/></g>
+<g id="d4c"><path d="M6 68h28v20H6zM36 68h28v20H36zM66 68h28v20H66zM20 46h28v20H20zM50 46h28v20H50z"/><path class="k" d="M36 24h28v20H36z"/><path class="n" d="M74 34V10M66 18l8-9 8 9"/></g>
+<g id="d5b"><path class="n" stroke-dasharray="7 8" d="M12 88q30 8 32-10t24-10"/><path d="M68 64Q44 38 46 26 50 6 68 6t22 20q2 12-22 38z"/><circle class="k" cx="68" cy="27" r="9"/><path class="n" d="M6 72l12 12M18 72 6 84"/></g>
+<g id="d6c"><path d="M10 14h80v52H48L30 86V66H10z"/><path class="k" d="M50 58Q30 44 34 32q7-10 16 0 9-10 16 0 4 12-16 26z"/></g>
+<g id="d7c"><path d="M6 10h56v36H32L18 58V46H6z"/><path class="n" d="M16 22h36M16 33h22"/><path class="k" d="M40 54h54v30H82v12L68 84H40z"/></g>
+<g id="d8b"><path d="M16 46h68v32q0 12-12 12H28q-12 0-12-12z"/><path class="k" d="M10 38h80v8H10z"/><path class="n" d="M16 58H6M84 58h10M34 28q-7-8 0-14t0-12M50 28q-7-8 0-14t0-12M66 28q-7-8 0-14t0-12"/></g>
+<g id="d9b"><path d="M24 48v24q26 16 52 0V48"/><path class="k" d="M50 20 96 42 50 64 4 42z"/><path class="n" d="M90 46v26M86 84l4-12 5 12"/></g>
+<g id="d10c"><path d="M46 6h8v88h-8z"/><path d="M16 16h58l14 11-14 11H16z"/><path class="k" d="M84 46H30L16 57l14 11h54z"/><path class="n" d="M32 94h36"/></g>
+</defs>
+<g filter="url(#hand)" fill="#fff" stroke="#0b0d10" stroke-width="3">
+<use href="#d1a" x="10" y="10"/><use href="#d1b" x="10" y="130"/>
+<use href="#d2a" x="130" y="10"/><use href="#d2b" x="130" y="130"/>
+<use href="#d3b" x="250" y="10"/><use href="#d3c" x="250" y="130"/>
+<use href="#d4a" x="370" y="10"/><use href="#d4c" x="370" y="130"/>
+<use href="#d5a" x="490" y="10"/><use href="#d5b" x="490" y="130"/>
+<use href="#d6b" x="610" y="10"/><use href="#d6c" x="610" y="130"/>
+<use href="#d7a" x="730" y="10"/><use href="#d7c" x="730" y="130"/>
+<use href="#d8a" x="850" y="10"/><use href="#d8b" x="850" y="130"/>
+<use href="#d9a" x="970" y="10"/><use href="#d9b" x="970" y="130"/>
+<use href="#d10a" x="1090" y="10"/><use href="#d10c" x="1090" y="130"/>
+</g></svg>

@@ -45,7 +45,7 @@ const CURVES = [
  * sideways from its middle. A curve handle moves with the
  * anchor it belongs to, so the line stays smooth while the amounts differ.
  */
-function scribblePath(height: (anchor: number) => number, width = 1) {
+export function scribblePath(height: (anchor: number) => number, width = 1) {
   const x = (value: number) => (CX + (value - CX) * width).toFixed(2);
   const y = (value: number, anchor: number) => (CY + (value - CY) * height(anchor)).toFixed(2);
   return CURVES.reduce(

@@ -10,6 +10,9 @@
   color: var(--prints-ink);
   font-family: var(--font-galano);
   -webkit-font-smoothing: antialiased;
+  /* Keeps the doodle layer (z-index -1) above this background. */
+  position: relative;
+  isolation: isolate;
 }
 
 .ten-prints__inner {
@@ -245,4 +248,57 @@
     rotate: 0deg;
     translate: 0 -6px;
   }
+}
+
+/* ─── Doodles on the print: two per card, drawn for its topic ───
+   Printed on the white of the card, behind the photo and the text: large,
+   turned, and cut off by the card's edges and the photo. The sprite has one
+   column per card (--i, set in TenThingsPrints.tsx). */
+
+.ten-prints__doodles {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ten-prints__doodles::before,
+.ten-prints__doodles::after {
+  --doodle: 150px;
+  content: "";
+  position: absolute;
+  width: var(--doodle);
+  height: var(--doodle);
+  background: url("/assets/ten-things/doodles.svg") calc(var(--i) * -1 * var(--doodle)) 0 / calc(10 * var(--doodle)) auto no-repeat;
+  opacity: 0.14;
+}
+
+/* Cut off by the bottom corner. */
+.ten-prints__doodles::before {
+  right: -42px;
+  bottom: -48px;
+  rotate: -14deg;
+}
+
+/* Cut off by the side, its top under the photo. */
+.ten-prints__doodles::after {
+  bottom: 34px;
+  left: -62px;
+  rotate: 12deg;
+  background-position-y: calc(-1 * var(--doodle));
+}
+
+/* Every second card is the other way round. */
+.ten-prints__card:nth-child(even) .ten-prints__doodles::before {
+  right: auto;
+  left: -42px;
+  rotate: 14deg;
+}
+
+.ten-prints__card:nth-child(even) .ten-prints__doodles::after {
+  right: -62px;
+  left: auto;
+  rotate: -12deg;
 }

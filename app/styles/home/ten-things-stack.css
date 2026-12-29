@@ -1,0 +1,493 @@
+/* /ten-things and /v1: ten stacked cards (components/home/TenThingsStack.tsx).
+   Ported from the Immersions section of tetr-mu.vercel.app (#immersions):
+   pastel sky, dashed stitched lettering, a sticky vertical rail, and cards with
+   a coloured grid side, a spiral note and tilted photos. Fonts are ours
+   (Fraunces, Galano), the rail blocks use ocean / energy / spark.
+   Not in layout.css: its containers have overflow hidden, which would stop the
+   cards and the rail from sticking. */
+
+.things-stack {
+  --settle: cubic-bezier(0.23, 1, 0.32, 1);
+  --grid: 46px;
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(8.5rem, 6rem + 6vw, 11rem) clamp(4.5rem, 3rem + 6vw, 7rem);
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: var(--font-galano);
+}
+
+/* On /v1: the same 80px above the heading as the prints sections there. */
+.things-stack--embedded {
+  padding-block: 80px;
+}
+
+/* A fixed height, not a share of the section: the section is ten cards tall. */
+.things-stack__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1700px;
+  background:
+    radial-gradient(40% 14% at 22% 9%, #ffffffb3, #fff0),
+    radial-gradient(32% 10% at 78% 14%, #fff9, #fff0),
+    radial-gradient(50% 12% at 60% 26%, #ffffff80, #fff0),
+    linear-gradient(#9dbbe3 0%, #bcd3ee 22%, #dfeaf7 50%, #f6f9fd 78%, #ffffff 100%);
+}
+
+/* ─── Stitched figures ─── */
+
+.things-stack__stitches {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.things-stack__stitch {
+  position: absolute;
+  overflow: visible;
+}
+
+.things-stack__stitch text {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1.5px;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+  font-family: var(--font-fraunces);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .things-stack__stitch text {
+    opacity: 0;
+  }
+
+  .things-stack.is-sewn .things-stack__stitch text {
+    animation: things-stack-sew 2.6s var(--settle) both;
+  }
+
+  .things-stack__stitch:nth-child(2n) text {
+    animation-delay: 0.25s !important;
+  }
+
+  .things-stack__stitch:nth-child(3n) text {
+    animation-delay: 0.5s !important;
+  }
+}
+
+@keyframes things-stack-sew {
+  from {
+    opacity: 0;
+    stroke-dasharray: 0 10;
+  }
+
+  to {
+    opacity: 1;
+    stroke-dasharray: 6 4;
+  }
+}
+
+/* The heading sits higher on /v1, so the figures around it do too. */
+.things-stack--embedded .things-stack__stitches {
+  top: -90px;
+}
+
+/* ─── Heading ─── */
+
+.things-stack__head,
+.things-stack__body {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.5rem, 1280px);
+  margin-inline: auto;
+}
+
+.things-stack__head {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(3rem, 2rem + 4vw, 5rem);
+  text-align: center;
+}
+
+.things-stack__title {
+  max-width: 17em;
+  margin: 0;
+  font-family: var(--font-fraunces);
+  font-size: clamp(2rem, 1.46rem + 2.2vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.things-stack__intro {
+  max-width: 34rem;
+  margin: 0;
+  color: #1f2a33;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+/* ─── Rail (desktop only) ─── */
+
+.things-stack__rail {
+  display: none;
+}
+
+.things-stack__blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: 42px;
+  height: 27px;
+  filter: drop-shadow(0 8px 10px #14233f40);
+}
+
+.things-stack__blocks i {
+  background: #6fc6de;
+}
+
+.things-stack__blocks i:nth-of-type(3n + 2) {
+  background: #edc651;
+}
+
+.things-stack__blocks i:nth-of-type(3n) {
+  background: #de7935;
+}
+
+.things-stack__count {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.things-stack__labels {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+}
+
+.things-stack__label {
+  position: relative;
+  grid-area: 1 / 1;
+  opacity: 0;
+  color: #111111;
+  font-size: clamp(1.125rem, 0.6rem + 2.2vh, 1.75rem);
+  letter-spacing: -0.01em;
+  writing-mode: vertical-rl;
+  transform: translateY(12px);
+  transition: opacity 0.3s var(--settle), transform 0.5s var(--settle);
+}
+
+.things-stack__label.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* The dashed thread that runs on from the label. */
+.things-stack__label::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 0.9rem);
+  left: 50%;
+  width: 22px;
+  height: 9vh;
+  background: repeating-linear-gradient(#1a1a1a33 0 2px, #0000 2px 9px);
+  translate: -50%;
+}
+
+/* ─── Cards ─── */
+
+.things-stack__cards {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.things-stack__card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 3px solid var(--tone);
+  border-radius: 10px;
+  background: #eeede9;
+  box-shadow: 0 30px 60px -40px #0a0a0a66;
+}
+
+.things-stack__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  background-color: var(--tone);
+  background-image: linear-gradient(90deg, #ffffff1f 1px, #0000 1px), linear-gradient(#ffffff1f 1px, #0000 1px);
+  background-size: var(--grid) var(--grid);
+}
+
+.things-stack__frame {
+  position: relative;
+  align-self: flex-start;
+  padding: clamp(1rem, 0.8rem + 0.7vw, 1.5rem) clamp(1.1rem, 0.8rem + 1vw, 1.75rem);
+  background: var(--tone);
+  box-shadow: inset 0 0 0 1px #ffffff40;
+}
+
+/* The four corner rings. */
+.things-stack__frame > i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #ffffffcc;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.things-stack__frame > i:nth-of-type(1) { top: -4.5px; left: -4.5px; }
+.things-stack__frame > i:nth-of-type(2) { top: -4.5px; right: -4.5px; }
+.things-stack__frame > i:nth-of-type(3) { bottom: -4.5px; left: -4.5px; }
+.things-stack__frame > i:nth-of-type(4) { right: -4.5px; bottom: -4.5px; }
+
+.things-stack__headline {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-fraunces);
+  font-size: clamp(1.5rem, 1.15rem + 0.95vw, 2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.things-stack__note {
+  position: relative;
+  align-self: center;
+  width: min(100% - 1.25rem, 25rem);
+}
+
+.things-stack__note-under {
+  position: absolute;
+  inset: -0.5rem 1rem 1.5rem -1rem;
+  background: #ffffff59;
+  rotate: -3deg;
+}
+
+.things-stack__paper {
+  position: relative;
+  padding: 1.15rem 1.25rem 0.6rem 2.5rem;
+  background: #ffffff;
+  box-shadow: 0 12px 30px -14px #0007;
+}
+
+.things-stack__spiral {
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 0.85rem;
+  width: 8px;
+  background: radial-gradient(circle, #c4c4c4 3px, #0000 3.5px) 0 0 / 8px 13px repeat-y;
+}
+
+.things-stack__text {
+  margin: 0 0 0.85rem;
+  color: #444444;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.things-stack__stats {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.things-stack__stats li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  align-items: baseline;
+  color: #555555;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.things-stack__stats strong {
+  color: #111111;
+  font-family: var(--font-galano-semibold);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.things-stack__aside {
+  margin: 0.6rem 0 0;
+  color: #111111;
+  font-family: var(--font-fraunces);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.things-stack__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: #111111;
+  font-family: var(--font-galano-medium);
+  font-size: 0.875rem;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+}
+
+.things-stack__link span {
+  transition: transform 0.3s var(--settle);
+}
+
+.things-stack__link:hover span {
+  transform: translateX(4px);
+}
+
+.things-stack__link:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+
+/* ─── Photo side ─── */
+
+.things-stack__right {
+  position: relative;
+  aspect-ratio: 1 / 0.92;
+  background-color: #eeede9;
+  background-image: linear-gradient(90deg, #0a0a0a0d 1px, #0000 1px), linear-gradient(#0a0a0a0d 1px, #0000 1px);
+  background-size: var(--grid) var(--grid);
+}
+
+.things-stack__photo {
+  position: absolute;
+  margin: 0;
+  padding: 6px;
+  background: #ffffff;
+  box-shadow: 0 16px 30px -18px #0008;
+}
+
+.things-stack__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.things-stack__tag,
+.things-stack__mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.things-stack__tag {
+  position: absolute;
+  right: -10px;
+  bottom: 16px;
+  padding: 3px 8px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.things-stack__mono {
+  position: absolute;
+  bottom: 4%;
+  left: 4%;
+  z-index: 1;
+  margin: 0;
+  padding: 2px 6px;
+  background: #eeede9;
+  color: #222222;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 719.98px) {
+  .things-stack__tag {
+    right: -4px;
+    bottom: 10px;
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+
+  /* No room beside the photos on a phone. */
+  .things-stack__mono {
+    display: none;
+  }
+
+  .things-stack__stitches {
+    display: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .things-stack__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  }
+
+  .things-stack__right {
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .things-stack__body {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    column-gap: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .things-stack__rail {
+    position: sticky;
+    top: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: start;
+    gap: 1rem;
+    height: calc(100svh - 150px);
+    padding-top: 6vh;
+  }
+
+  .things-stack__card {
+    min-height: 560px;
+  }
+}
+
+/* Cards stick and stack only where a whole card fits under the site header;
+   on a shorter window they scroll past as a plain list. Each stops 4px lower
+   than the one before, so the edges of the pile show. In em (1024 x 720px), so
+   a larger browser font size, which makes the cards taller, raises the limit. */
+@media (min-width: 64em) and (min-height: 45em) {
+  .things-stack__cards {
+    grid-auto-rows: 1fr; /* equal heights, so no card shows under the next */
+    gap: 24vh;
+    padding-bottom: 6vh;
+  }
+
+  .things-stack__card {
+    position: sticky;
+    top: calc(72px + var(--n) * 4px);
+  }
+
+  /* Ten shadows in one pile add up to black; only the last card has one. */
+  .things-stack__card:not(:last-child) {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .things-stack__label,
+  .things-stack__link span {
+    transition: none;
+  }
+}
