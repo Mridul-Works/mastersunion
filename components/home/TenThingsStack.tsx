@@ -6,6 +6,7 @@
 // (#immersions); fonts and colours are ours. Content: data/home/ten-things-stack.ts.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { STACK_CARDS, STACK_INTRO, STACK_TITLE } from "@/data/home/ten-things-stack";
+import { uncoverCard } from "@/lib/uncover-card";
 
 // Figures from the cards, stitched into the background. Tetr stitches greetings.
 // `top` is px in the heading area, % further down.
@@ -37,19 +38,6 @@ const TWO = [
   { x: 7, y: 6, w: 55, r: -2 },
   { x: 43, y: 54, w: 50, r: 1.8 },
 ];
-
-// Tabbing to a link on a card that lies under the pile: the browser thinks the
-// link is on screen and does not scroll, so go to where that card is on top.
-function uncover(link: HTMLElement, index: number) {
-  const card = link.closest<HTMLElement>(".things-stack__card");
-  const list = card?.parentElement;
-  if (!card || !list || !link.matches(":focus-visible")) return;
-  const style = getComputedStyle(card);
-  if (style.position !== "sticky") return;
-  const step = card.offsetHeight + parseFloat(getComputedStyle(list).rowGap);
-  const top = list.getBoundingClientRect().top + window.scrollY + index * step;
-  window.scrollTo({ top: top - parseFloat(style.top), behavior: "instant" });
-}
 
 // `embedded` is for use as a section of a longer page (/v1): headings one level
 // down, and less space above, as no site header sits over it at the start.
@@ -135,7 +123,7 @@ export default function TenThingsStack({ embedded = false }: { embedded?: boolea
           {STACK_CARDS.map((card, i) => {
             const spots = card.photos.length === 2 ? TWO : THREE[i % 2];
             return (
-              <article key={card.n} className="things-stack__card" style={{ "--tone": card.tone, "--n": i } as CSSProperties} aria-labelledby={`things-stack-${card.n}`}>
+              <article key={card.n} className="things-stack__card" data-stack-card style={{ "--tone": card.tone, "--n": i } as CSSProperties} aria-labelledby={`things-stack-${card.n}`}>
                 <div className="things-stack__left">
                   <div className="things-stack__frame">
                     <i /> <i /> <i /> <i />
@@ -157,7 +145,7 @@ export default function TenThingsStack({ embedded = false }: { embedded?: boolea
                         ))}
                       </ul>
                       {card.note ? <p className="things-stack__aside">{card.note}</p> : null}
-                      <a className="things-stack__link" href={card.cta.href} onFocus={(e) => uncover(e.currentTarget, i)}>
+                      <a className="things-stack__link" href={card.cta.href} onFocus={(e) => uncoverCard(e.currentTarget, i)}>
                         {card.cta.label}
                         <span aria-hidden="true">→</span>
                       </a>
