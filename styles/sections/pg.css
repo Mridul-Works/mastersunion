@@ -1,0 +1,261 @@
+/* =====================================================================
+   Programmes (light): components/sections/Programmes.jsx
+   White page, a slow fluid wash of the soft MU gradient, file-folder cards.
+   ===================================================================== */
+/* ONE VIEW: the whole section fits one screen. Everything but the photo has a fixed height, and the photo
+   takes what is left: --ph = screen height − --rest. */
+.pg{--pad:64px;--copy:103px;--rest:549px;--min:84px;--ph:max(var(--min),100svh - var(--rest));
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-block:var(--pad);background:var(--grey-100);color:var(--grey-5)}
+/* top and bottom space are always equal: same --pad on both sides, the rest is centred, and --copy gives the
+   text block one height in every tab so the section never changes size */
+.pg__wrap{position:relative;width:var(--container-w);margin:0 auto}
+.pg__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pg button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pg :is(a,button):focus-visible{outline:2px solid var(--mu-teal);outline-offset:3px}
+
+/* ---- fluid background: soft radial pools (no blur filter, so it stays cheap) that drift past each other ---- */
+.pg__fluid{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pg__fluid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 160px,rgba(255,255,255,0) calc(100% - 160px),#fff 100%)}
+.pg__fluid i{position:absolute;width:72vw;min-width:620px;aspect-ratio:1.25;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);
+  animation:pgFlow 24s ease-in-out infinite alternate}
+.pg__fluid i:nth-child(1){--c:rgba(196,231,239,.95);left:-24%;top:-6%}
+.pg__fluid i:nth-child(2){--c:rgba(248,237,200,.95);left:24%;top:12%;animation-duration:30s;animation-direction:alternate-reverse}
+.pg__fluid i:nth-child(3){--c:rgba(246,220,194,.95);right:-26%;top:20%;animation-duration:27s}
+.pg__fluid i:nth-child(4){--c:rgba(220,237,223,.95);left:-12%;bottom:-8%;animation-duration:33s;animation-direction:alternate-reverse}
+@keyframes pgFlow{
+  0%{transform:translate(0,0) rotate(0) scale(1,1)}
+  50%{transform:translate(9%,7%) rotate(24deg) scale(1.16,.92)}
+  100%{transform:translate(-7%,12%) rotate(-14deg) scale(.94,1.14)}
+}
+
+/* ---- heading ---- */
+.pg__side{flex:1;min-width:0}
+.pg__head{position:relative;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:24px}
+.pg__label{display:flex;align-items:center;gap:10px;margin:0 0 var(--gap-label);font:500 var(--fs-label)/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:rgba(9,9,9,.62)}
+.pg__label i{width:7px;height:7px;border-radius:50%;background:var(--mu-gradient)}
+.pg__head > :first-child{flex:none}
+.pg__title{margin:0;white-space:nowrap;font:var(--h2-s)}
+.pg__side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+
+/* ---- tabs ---- */
+.pg__row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:36px}
+/* FLUID SHADOW, shared by the selected tab, Compare and Apply: a white surface with soft teal, gold and peach light
+   under it. The colours drift all the time on the selected tab and Apply; on a card and its Compare, while hovered or focused. */
+.pg{--glow-a:0 0 0 1px rgba(9,9,9,.05),0 5px 9px -3px rgba(50,75,85,.24),-7px 5px 14px -4px rgba(57,181,215,.28),0 8px 16px -5px rgba(247,205,84,.34),7px 5px 14px -4px rgba(232,140,96,.24);
+  --glow-b:0 0 0 1px rgba(9,9,9,.05),0 5px 9px -3px rgba(50,75,85,.24),6px 7px 16px -4px rgba(57,181,215,.28),-8px 5px 16px -5px rgba(247,205,84,.34),0 3px 14px -3px rgba(232,140,96,.24);
+  --glow-c:0 0 0 1px rgba(9,9,9,.05),0 5px 9px -3px rgba(50,75,85,.24),0 8px 17px -4px rgba(57,181,215,.28),8px 4px 16px -5px rgba(247,205,84,.34),-7px 6px 14px -4px rgba(232,140,96,.24)}
+/* the same light, scaled up for the cards */
+.pg{--lift-a:0 2px 5px rgba(9,9,9,.03),-8px 12px 28px -10px rgba(57,181,215,.18),0 16px 32px -12px rgba(247,205,84,.22),8px 12px 28px -10px rgba(232,140,96,.16);
+  --lift-b:0 2px 5px rgba(9,9,9,.03),7px 14px 30px -10px rgba(57,181,215,.18),-9px 12px 30px -11px rgba(247,205,84,.22),0 10px 28px -9px rgba(232,140,96,.16);
+  --lift-c:0 2px 5px rgba(9,9,9,.03),0 16px 32px -10px rgba(57,181,215,.18),9px 11px 30px -11px rgba(247,205,84,.22),-8px 13px 28px -10px rgba(232,140,96,.16)}
+@keyframes pgLift{0%,100%{box-shadow:var(--lift-a)}33%{box-shadow:var(--lift-b)}66%{box-shadow:var(--lift-c)}}
+@keyframes pgGlow{0%,100%{box-shadow:var(--glow-a)}33%{box-shadow:var(--glow-b)}66%{box-shadow:var(--glow-c)}}
+/* the bar is drawn by .pg__bar; .pg__tabs is taller than it so the shadow isn't cut off when the tabs scroll */
+.pg__bar{min-width:0;clip-path:inset(0 round 23px);height:46px;border-radius:var(--r-pill);background:#F3F6F6;box-shadow:inset 0 0 0 1px rgba(9,9,9,.07),inset 0 2px 4px rgba(50,75,85,.1)}
+.pg__tabs{position:relative;display:flex;height:84px;margin:-14px 0 -24px;padding:18px 4px 28px;overflow-x:auto;scrollbar-width:none}
+.pg__thumb{position:absolute;left:2px;top:21px;width:calc(var(--w,4px) - 4px);height:32px;border-radius:var(--r-pill);pointer-events:none;transform:translateX(var(--x,0));
+  background:var(--grey-100);box-shadow:var(--glow-a);animation:pgGlow 7s ease-in-out infinite;
+  transition:transform .55s cubic-bezier(.3,1.15,.4,1),width .55s cubic-bezier(.3,1.15,.4,1),opacity .3s}
+.pg__thumb[data-off]{opacity:0}
+.pg__tabs::-webkit-scrollbar{display:none}
+.pg__tabs button{position:relative;flex:none;height:38px;padding:0 17px;border:0;border-radius:var(--r-pill);background:none;font-size:15px;font-weight:500;color:var(--grey-30);transition:color .35s}
+.pg__tabs button:is(:hover,[aria-selected=true]){color:var(--grey-5)}
+.pg__tabs button:focus-visible{outline-offset:-3px}
+
+/* ---- who it's for · search · sort ---- */
+.pg__who{margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--grey-30)}
+/* one bar: chosen filters, the text, and a button for the panel with start date, duration and sorting */
+.pg__find{position:relative;width:min(440px,100%)}
+.pg__search,.pg__sort{display:flex;align-items:center;height:44px;border:1px solid rgba(9,9,9,.12);border-radius:var(--r-pill);background:rgba(255,255,255,.8)}
+.pg__search{padding:0 4px 0 16px;gap:8px;transition:border-color .25s,background-color .25s}
+.pg__search:focus-within{border-color:var(--grey-60);background:var(--grey-100)}
+.pg__search > svg{flex:none;width:16px;height:16px;color:var(--grey-40)}
+.pg__search input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;font:400 15px/1 var(--font-sans);color:var(--grey-5);text-overflow:ellipsis}
+.pg__search input::placeholder{color:var(--grey-40)}
+.pg__search input::-webkit-search-cancel-button{display:none}
+.pg__search button{flex:none;border:0}
+.pg__token{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 12px;border-radius:var(--r-pill);background:var(--mu-gradient-soft);font-size:13px;font-weight:500;white-space:nowrap}
+.pg__token svg{width:8px}
+.pg__x,.pg__more{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;background:none;transition:background-color .25s,color .25s}
+.pg__x svg{width:10px}
+.pg__more svg{width:16px}
+.pg__x:hover,.pg__more{background:var(--grey-90)}
+.pg__more:hover{background:var(--grey-80)}
+.pg__more[aria-expanded=true]{background:var(--grey-80)}
+.pg__pop{position:absolute;z-index:1;top:calc(100% + 8px);right:0;width:100%;display:grid;gap:18px;padding:20px;border:1px solid rgba(9,9,9,.08);border-radius:var(--r-2);background:var(--grey-100);box-shadow:0 24px 48px -16px rgba(9,9,9,.28);animation:pgIn .25s var(--ease)}
+.pg__grp p{margin:0 0 8px;font-size:13px;color:var(--grey-40)}
+.pg__grp > div:not(.pg__sort){display:flex;flex-wrap:wrap;gap:6px}
+.pg__grp > div:not(.pg__sort) button{height:36px;padding:0 14px;border:1px solid var(--grey-70);border-radius:var(--r-pill);background:none;font-size:14px;transition:background-color .2s,color .2s,border-color .2s}
+.pg__grp > div:not(.pg__sort) button:hover:enabled{border-color:var(--grey-5)}
+.pg__grp > div:not(.pg__sort) button[aria-pressed=true]{background:var(--mu-gradient-soft);border-color:transparent;font-weight:500}
+.pg__grp > div:not(.pg__sort) button:disabled{border-color:var(--grey-80);color:var(--grey-60);cursor:default}
+.pg__done{height:44px;border:0;border-radius:var(--r-pill);background:var(--grey-90);transition:background-color .25s;font-size:14px;font-weight:500}
+.pg__done:hover{background:var(--grey-80)}
+.pg__grp .pg__sort{border-color:transparent;background:var(--grey-90)}
+.pg__sort button{flex:1;justify-content:center}
+.pg__sort{padding:3px}
+.pg__sort button{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:0;border-radius:var(--r-pill);background:none;font-size:14px;font-weight:500;white-space:nowrap;color:var(--grey-40);transition:background-color .25s,color .25s}
+.pg__sort button:hover{color:var(--grey-5)}
+.pg__sort button[aria-pressed=true]{background:var(--grey-100);color:var(--grey-5);box-shadow:0 1px 4px rgba(9,9,9,.14)}
+.pg__sort svg{width:9px;height:11px;transition:transform .35s var(--ease)}
+.pg__sort button[aria-pressed=false] svg{opacity:.45}
+.pg__sort svg[data-down]{transform:rotate(180deg)}
+
+/* ---- cards: a file folder. The index tab carries the degree, round and cohort; the sheet of paper
+        sticking out is the compare button, and lifts when picked ---- */
+.pg__track{--n:3;--gap:24px;--side:20px;display:flex;gap:var(--gap);margin:-30px calc(var(--side) * -1) -44px;padding:30px var(--side) 44px;list-style:none;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 var(--side),#000 calc(100% - var(--side)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--side),#000 calc(100% - var(--side)),transparent)}
+.pg__track::-webkit-scrollbar{display:none}
+.pg__track > li{flex:0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));scroll-snap-align:start}
+.pg__ctrl{display:flex;flex:none;align-items:center;gap:6px}
+.pg__ctrl p{margin:0 8px 0 0;font-size:14px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg__ctrl button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(9,9,9,.14);border-radius:50%;background:var(--grey-100);transition:background-color .25s,color .25s,opacity .25s}
+.pg__ctrl button svg{width:16px}
+.pg__ctrl button:hover:enabled{background:var(--grey-90)}
+.pg__ctrl button:disabled{opacity:.4;cursor:default}
+/* 3D. The raised look (shadows, light on the photo) is always on; hovering adds the movement. Three numbers drive that: --on (0 to 1, hovered) and --mx/--my (-1 to 1, where the mouse is).
+   They are registered, so the browser glides them and every layer moves together, in and out. The li stays still, so
+   hovering is steady and the carousel measures it; .pg__folder scales as a whole, dotted border included, and the
+   things on it float at different heights. */
+@property --on{syntax:'<number>';inherits:true;initial-value:0}
+@property --mx{syntax:'<number>';inherits:true;initial-value:0}
+@property --my{syntax:'<number>';inherits:true;initial-value:0}
+.pg__card{--tab:38px;--in:18px;--out:16px;display:grid;perspective:1000px;animation:pgCard .7s var(--ease) backwards;
+  transition:--on .7s cubic-bezier(.22,1,.36,1),--mx .6s cubic-bezier(.22,1,.36,1),--my .6s cubic-bezier(.22,1,.36,1)}
+.pg__card:nth-child(2){animation-delay:.08s}
+.pg__card:nth-child(3){animation-delay:.16s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.pg__card:hover{--on:1}}
+.pg__folder{position:relative;transform-style:preserve-3d;display:flex;flex-direction:column;min-width:0;padding-top:var(--tab);
+  transform:translateY(calc(var(--on) * -4px)) scale(calc(1 + var(--on) * .022)) rotateX(calc(var(--my) * var(--on) * -5.5deg)) rotateY(calc(var(--mx) * var(--on) * 7deg))}
+.pg__body,.pg__sheet,.pg__foot{transform-style:preserve-3d}
+.pg__sheet{transform:translateZ(calc(var(--on) * 28px)) scale(calc(1 - var(--on) * .028))}   /* just above the photo, so its shadow never falls on the text */
+.pg__deg,.pg__border{transform:translateZ(calc(var(--on) * 1px))}
+.pg__photo{transform:translateZ(calc(var(--on) * 26px)) scale(calc(1 - var(--on) * .026))}   /* closer, but no bigger: stays inside the dots */
+.pg__copy{transform:translateZ(calc(var(--on) * 14px)) scale(calc(1 - var(--on) * .014))}
+.pg__facts{transform:translateZ(calc(var(--on) * 10px)) scale(calc(1 - var(--on) * .01))}
+.pg__foot .pg__apply{transform:translateZ(calc(var(--on) * 22px)) scale(calc(1 - var(--on) * .02))}
+.pg__card .pg__cmp{translate:0 0 calc(var(--on) * -10px)}   /* the sheet behind the folder */
+/* shadow on the "ground": always there, a little deeper while lifted */
+.pg__folder::before{content:"";position:absolute;z-index:-3;inset:auto 7% -14px;height:32px;border-radius:50%;background:rgba(70,105,115,.24);filter:blur(13px);opacity:calc(.75 + var(--on) * .25);transform:translateZ(calc(var(--on) * -24px))}
+@keyframes pgCard{from{opacity:0;transform:translateY(26px) rotateX(-10deg)}}
+/* dotted border along the folder shape */
+.pg__border{position:absolute;z-index:1;top:0;left:0;overflow:visible;pointer-events:none}
+.pg__border path{fill:none;stroke:rgba(9,9,9,.4);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:0 5}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}}
+.pg__cmp{position:absolute;z-index:-1;top:5px;right:14px;display:flex;align-items:flex-start;gap:7px;height:62px;padding:8px 13px 0 11px;border:0;border-radius:var(--r-1) var(--r-1) 0 0;
+  background:var(--grey-100);box-shadow:var(--glow-a);font-size:14px;font-weight:500;line-height:17px;transition:transform .4s var(--ease)}
+.pg__card:is(:hover,:focus-within) .pg__cmp{animation:pgGlow 5s ease-in-out infinite}
+.pg__card:is(:hover,:focus-within) .pg__body{animation:pgLift 6s ease-in-out infinite}
+.pg__cmp i{display:grid;place-items:center;width:17px;height:17px;border:1.5px solid rgba(9,9,9,.45);border-radius:5px;background:rgba(255,255,255,.7);color:transparent;transition:background-color .2s,border-color .2s}
+.pg__cmp i svg{width:11px}
+.pg__cmp:hover:enabled,.pg__cmp[aria-pressed=true]{transform:translateY(-5px)}
+.pg__cmp:hover:enabled i{border-color:var(--grey-5)}
+.pg__cmp[aria-pressed=true] i{background:var(--grey-5);border-color:var(--grey-5);color:var(--grey-100)}
+.pg__cmp:disabled{color:var(--grey-40)!important;cursor:not-allowed}
+.pg__cmp:disabled i{opacity:.5}
+/* the outline is the dotted .pg__border */
+.pg__deg{filter:drop-shadow(0 0 4px rgba(57,181,215,.1));clip-path:inset(-12px -44px 0 -12px);position:absolute;top:0;left:0;display:flex;align-items:center;gap:12px;color:var(--grey-40);height:calc(var(--tab) + 1px);margin:0;padding:4px 4px 0 24px;border-radius:var(--r-2) 0 0 0;background:var(--grey-100);
+  font:400 13px/1 var(--font-sans);white-space:nowrap}
+.pg__deg b{font-weight:500;color:var(--grey-5)}
+.pg__deg::after{content:"";position:absolute;left:calc(100% - 1px);top:0;width:36px;height:39px;background:inherit;clip-path:path('M0 0C17 0 15 39 36 39L0 39Z')}
+.pg__body{box-shadow:var(--lift-a);flex:1;display:flex;flex-direction:column;padding:8px 24px var(--in);border-radius:0 var(--r-2) var(--r-2) var(--r-2);background:var(--grey-100)}
+.pg__photo{position:relative;flex:none;box-shadow:0 1px 2px rgba(50,75,85,.14),0 calc(12px + var(--on) * 3px) calc(20px + var(--on) * 4px) -7px rgba(50,75,85,.46);aspect-ratio:5/3;max-height:var(--ph);margin:0 calc(var(--out) * -1) var(--in);border-radius:var(--r-1);overflow:hidden;background:var(--grey-90)}
+/* always slightly raised: a shadow below (above), and a fine light rim on top */
+.pg__photo::before{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(9,9,9,.12)}
+/* soft light that follows the mouse */
+.pg__photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(260px circle at calc(22% + var(--on) * 28% + var(--mx) * 50%) calc(8% + var(--on) * 42% + var(--my) * 50%),rgba(255,255,255,.07),transparent)}
+.pg__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pg__round{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:#2F6B1E}
+.pg__round.is-closed{color:var(--grey-40)}
+.pg__round::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+/* text, dates and Apply: one layer that floats on hover, no surface of its own, so the card stays one piece.
+   --in: same space above the name (under the photo) and below the dates */
+.pg__sheet{flex:1;display:flex;flex-direction:column}
+.pg__copy{min-height:var(--copy)}
+.pg__name{margin:0;font:400 22px/1.15 var(--font-serif);letter-spacing:-.01em;text-wrap:balance}
+.pg__name a{text-decoration:none}
+.pg__name a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pg__text{margin:8px 0 0;font-size:var(--fs-body);line-height:1.45;color:var(--grey-40)}
+.pg__facts{display:flex;gap:16px;margin:0}
+.pg__facts dt{margin-bottom:4px;font-size:13px;line-height:1.2;color:var(--grey-50)}
+.pg__facts dd{margin:0;font-size:14px;font-weight:500;line-height:1.3;white-space:nowrap}
+.pg__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px}
+
+/* the site's Apply button (buttons.css): the arrow's circle flows left and fills it. White, with the soft gradient on the arrow only */
+.pg__apply.mu-btn.mu-btn--apply{--o-bg:#FFFFFF;--o-orb:var(--mu-gradient);--o-on:#090909;--o-d:26px;--o-p:5px;box-shadow:var(--glow-a);animation:pgGlow 7s ease-in-out infinite;
+  flex:none;justify-content:space-between;gap:8px;min-width:108px;min-height:36px;height:36px;padding-left:16px}
+.pg__apply svg{width:11px}
+.pg__apply.mu-btn:active::before{width:calc(100% - var(--o-p) * 2)}   /* taps on phones */
+
+.pg__empty{margin:0;padding:48px 0;font-size:var(--fs-body);color:var(--grey-30)}
+.pg__empty button,.pg__none{min-height:44px;padding:0 6px;border:0;background:none;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+
+/* ---- the compare list: replaces the intro line beside the heading ---- */
+.pg__tray{display:flex;align-items:center;gap:12px;max-width:100%;height:32px;margin-block:-4px}
+.pg__tray p{flex:none;margin:0;font-size:14px;color:var(--grey-40)}
+.pg__tray b{margin-left:4px;font-weight:500;color:var(--grey-5)}
+.pg__tray ul{display:flex;gap:6px;min-width:0;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.pg__tray li{flex:none}
+.pg__tray li button{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--grey-100);box-shadow:inset 0 0 0 1px rgba(9,9,9,.12);font-size:13px;white-space:nowrap}
+.pg__tray li button:hover{background:var(--grey-90)}
+.pg__tray :is(a,button):focus-visible{outline-offset:-2px}
+.pg__tray .pg__none{flex:none;min-height:32px}
+
+@media (max-height:720px) and (min-width:1101px){   /* small laptops */
+  .pg{--rest:506px;--pad:52px}
+  .pg__label{margin-bottom:8px}
+  .pg__head{margin-bottom:16px}
+  .pg__row{margin-bottom:30px}
+  .pg__card{--in:16px}
+  .pg__foot{padding-top:10px}
+}
+@media (min-width:1101px) and (max-width:1240px){.pg{--rest:549px}.pg__track{--n:2}.pg__head{column-gap:16px}.pg__who{font-size:14px;white-space:nowrap}}
+@media (min-width:1101px) and (max-width:1240px) and (max-height:720px){.pg{--rest:506px}}
+@media (min-width:1241px) and (max-width:1365px){   /* narrower cards: keep dates and Apply on one row */
+  .pg__card{--out:8px}
+  .pg__body{padding-inline:16px}
+  .pg__facts{gap:14px}
+  .pg__apply.mu-btn.mu-btn--apply{min-width:96px;padding-left:14px}
+  .pg__foot{gap:8px}
+}
+@media (min-width:1241px){.pg__bar{clip-path:none}.pg__tabs{overflow:visible}}   /* every tab fits: nothing to scroll */
+@media (max-width:1100px){
+  .pg{--rest:630px}
+  .pg__track{--n:2}
+  .pg__head{flex-direction:column;align-items:stretch}
+  .pg__side{flex:none;align-items:stretch}
+  .pg__find{width:100%}
+}
+@media (max-width:760px){
+  .pg{--rest:650px;--pad:56px;--copy:116px}
+  .pg__head{gap:10px;margin-bottom:8px}
+  .pg__side{gap:10px}
+  .pg__who{min-height:calc(2 * var(--fs-body) * var(--lh-body))}   /* so the cards don't jump between tabs */
+  .pg__row{margin-bottom:16px}
+  .pg__name{font-size:20px}
+  .pg__apply.mu-btn.mu-btn--apply{--o-d:32px;width:100%;height:42px;padding-left:20px}
+  .pg__ctrl{position:absolute;top:18px;right:0}
+  .pg__ctrl p{position:absolute;top:-19px;right:0;margin:0}   /* level with the section label */
+  .pg__search input{font-size:16px}
+  .pg__track{margin-top:-14px;padding-top:14px;--gap:14px;--side:var(--gutter);-webkit-mask:none;mask:none}
+  .pg__track > li{flex-basis:88%}   /* the next card peeks in: a cue to swipe */
+  .pg__card{--in:16px;--out:12px}
+  .pg__body{padding:8px 20px 20px}
+  .pg__foot{flex-wrap:wrap}
+  .pg__facts{width:100%}
+  .pg__deg{gap:7px;padding-left:14px;font-size:12px}
+  .pg__cmp{right:8px;padding-inline:9px}
+  .pg__tray{height:calc(2 * var(--fs-body) * var(--lh-body));margin-block:0}
+}
+@media (max-width:760px) and (min-height:800px){   /* taller phones have room for wider gaps */
+  .pg{--rest:672px}
+  .pg__head{margin-bottom:18px}
+  .pg__row{margin-bottom:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pg__fluid i,.pg__card{animation:none}
+  .pg__pop,.pg__thumb,.pg__card :is(.pg__cmp,.pg__apply,.pg__body){animation:none!important}
+  .pg__cmp,.pg__thumb,.pg__apply svg,.pg__sort svg{transition:none}
+}

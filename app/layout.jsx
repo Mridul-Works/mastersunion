@@ -13,6 +13,8 @@ import '@/styles/sections/mc.css';
 import '@/styles/sections/dy.css';
 import '@/styles/sections/cs.css';
 import '@/styles/sections/fj.css';
+import '@/styles/sections/pg.css';   // programmes (light), after the hero
+import '@/styles/sections/pg-glass.css';   // its 3D glass finish
 import '@/styles/theme.css';
 import '@/styles/components/buttons.css';
 import '@/styles/components/nav.css';

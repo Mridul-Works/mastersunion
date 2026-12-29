@@ -1,0 +1,42 @@
+/* =====================================================================
+   Programmes · 3D glass finish, on top of pg.css
+   Bright rounded rims, an inner bend and a soft drop shadow on the cards, tabs, search bar and buttons.
+   Plain white: no colour of its own. Without this file's import in app/layout.jsx, pg.css alone is the flatter look.
+   ===================================================================== */
+.pg{
+  /* light caught by the rim, the darker bend just inside it, and the shadow it throws */
+  --rim:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 2px 2px rgba(255,255,255,.95),inset 0 -2px 2px rgba(255,255,255,.75),
+    inset 0 -7px 9px -6px rgba(38,92,104,.34),inset 0 5px 8px -5px rgba(38,92,104,.2),inset 0 0 7px rgba(38,92,104,.14);
+  --drop:0 1px 2px rgba(38,80,92,.22),0 7px 12px -5px rgba(38,80,92,.34);
+  background:#F1F6F5}
+.pg .pg__fluid::after{background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 130px,rgba(255,255,255,0) calc(100% - 90px),#fff 100%)}
+
+/* ---- tabs: a shallow tray, and a white pill raised out of it ---- */
+.pg .pg__bar{background:linear-gradient(180deg,rgba(222,232,232,.62),rgba(240,245,245,.5));box-shadow:var(--rim),var(--drop)}
+.pg .pg__thumb{background:linear-gradient(180deg,#fff,#F7FAFA);box-shadow:var(--rim),var(--drop);animation:none}
+
+/* ---- round glass buttons and the search bar ---- */
+.pg .pg__ctrl button,.pg .pg__more{border:0;background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.95),rgba(255,255,255,.25) 46%,rgba(255,255,255,.45));box-shadow:var(--rim),var(--drop)}
+.pg .pg__ctrl button:hover:enabled,.pg .pg__more:is(:hover,[aria-expanded=true]){background:var(--grey-100)}
+.pg .pg__search{border-color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5));box-shadow:var(--rim),var(--drop)}
+.pg .pg__search:focus-within{background:rgba(255,255,255,.92)}
+
+/* ---- card: the folder outline (pg__border) becomes the rim ---- */
+.pg .pg__deg{filter:none}
+/* the rim: a fine bright line along the outline with a faint soft edge; kept thin so it does not read as a double border */
+.pg .pg__border path{stroke:rgba(255,255,255,.95);stroke-width:1.2;stroke-dasharray:none}
+.pg .pg__border{filter:drop-shadow(0 .5px .8px rgba(38,80,92,.18)) drop-shadow(0 0 1.5px rgba(38,92,104,.08))}
+
+/* photo: set into the glass */
+.pg .pg__photo::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 2px 2px rgba(255,255,255,.8),inset 0 -2px 2px rgba(255,255,255,.5),inset 0 -9px 12px -8px rgba(20,50,60,.4)}
+
+/* ---- Compare: a clear glass tab with a glass bead for the tick ---- */
+.pg .pg__cmp{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.4));box-shadow:var(--rim),var(--drop)}
+.pg .pg__cmp i{border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(38,80,92,.45),inset 0 2px 2px #fff,inset 0 -3px 4px -2px rgba(38,92,104,.4)}
+.pg .pg__cmp[aria-pressed=true] i{color:var(--grey-5);background:var(--grey-100)}
+
+/* ---- Apply: a clear glass pill; the arrow bead keeps the soft gradient and flows left to fill it ---- */
+.pg .pg__apply.mu-btn.mu-btn--apply{--o-bg:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.4));box-shadow:var(--rim),var(--drop);animation:none}
+.pg .pg__apply.mu-btn::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 2px 2px rgba(255,255,255,.9),inset 0 -5px 6px -4px rgba(38,80,92,.42),0 1px 3px rgba(38,80,92,.3)}
+
+.pg .pg__card:is(:hover,:focus-within) .pg__cmp{animation:none}
