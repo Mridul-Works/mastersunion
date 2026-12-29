@@ -367,6 +367,10 @@
 
 .things-stack__photo {
   position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--w) * var(--photo-scale, 1));
+  rotate: var(--r);
   margin: 0;
   padding: 6px;
   background: #ffffff;

@@ -6,6 +6,7 @@
 // (#immersions); fonts and colours are ours. Content: data/home/ten-things-stack.ts.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { STACK_CARDS, STACK_INTRO, STACK_TITLE } from "@/data/home/ten-things-stack";
+import TenThingsCard from "@/components/home/TenThingsCard";
 import { uncoverCard } from "@/lib/uncover-card";
 
 // Figures from the cards, stitched into the background. Tetr stitches greetings.
@@ -19,24 +20,6 @@ const STITCHES = [
   { text: "40%", left: "90%", top: "46%", turn: 6, size: 54, tone: "#edc651" },
   { text: "₹600 Cr+", left: "2%", top: "63%", turn: 4, size: 46, tone: "#de7935" },
   { text: "3x", left: "92%", top: "80%", turn: -4, size: 58, tone: "#6fc6de" },
-];
-
-// Where the photos sit on the card, in % of the photo side, for three or two photos.
-const THREE = [
-  [
-    { x: 8, y: 9, w: 44, r: -2 },
-    { x: 52, y: 5, w: 42, r: 2.5 },
-    { x: 33, y: 52, w: 52, r: -1 },
-  ],
-  [
-    { x: 10, y: 6, w: 40, r: -2.5 },
-    { x: 54, y: 12, w: 38, r: 2 },
-    { x: 37, y: 53, w: 52, r: -1.2 },
-  ],
-];
-const TWO = [
-  { x: 7, y: 6, w: 55, r: -2 },
-  { x: 43, y: 54, w: 50, r: 1.8 },
 ];
 
 // `embedded` is for use as a section of a longer page (/v1): headings one level
@@ -120,54 +103,9 @@ export default function TenThingsStack({ embedded = false }: { embedded?: boolea
         </div>
 
         <div className="things-stack__cards">
-          {STACK_CARDS.map((card, i) => {
-            const spots = card.photos.length === 2 ? TWO : THREE[i % 2];
-            return (
-              <article key={card.n} className="things-stack__card" data-stack-card style={{ "--tone": card.tone, "--n": i } as CSSProperties} aria-labelledby={`things-stack-${card.n}`}>
-                <div className="things-stack__left">
-                  <div className="things-stack__frame">
-                    <i /> <i /> <i /> <i />
-                    <Headline id={`things-stack-${card.n}`} className="things-stack__headline">
-                      {card.headline}
-                    </Headline>
-                  </div>
-                  <div className="things-stack__note">
-                    <span className="things-stack__note-under" aria-hidden="true" />
-                    <div className="things-stack__paper">
-                      <span className="things-stack__spiral" aria-hidden="true" />
-                      <p className="things-stack__text">{card.body}</p>
-                      <ul className="things-stack__stats">
-                        {card.stats.map((stat) => (
-                          <li key={stat.label}>
-                            <strong>{stat.value}</strong>
-                            <span>{stat.label}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {card.note ? <p className="things-stack__aside">{card.note}</p> : null}
-                      <a className="things-stack__link" href={card.cta.href} onFocus={(e) => uncoverCard(e.currentTarget, i)}>
-                        {card.cta.label}
-                        <span aria-hidden="true">→</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="things-stack__right">
-                  {card.photos.map((photo, p) => (
-                    <figure key={photo.src} className="things-stack__photo" style={{ left: `${spots[p].x}%`, top: `${spots[p].y}%`, width: `${spots[p].w}%`, rotate: `${spots[p].r}deg` }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={photo.focus ? { objectPosition: photo.focus } : undefined} />
-                      <figcaption className="things-stack__tag">{photo.tag}</figcaption>
-                    </figure>
-                  ))}
-                  <p className="things-stack__mono">
-                    {card.n} / {card.tag}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+          {STACK_CARDS.map((card, i) => (
+            <TenThingsCard key={card.n} card={card} index={i} headline={Headline} onLinkFocus={(e) => uncoverCard(e.currentTarget, i)} />
+          ))}
         </div>
       </div>
     </section>

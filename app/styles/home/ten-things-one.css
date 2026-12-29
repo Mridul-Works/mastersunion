@@ -1,0 +1,789 @@
+/* Ten Things in one screen, two versions: the slider (TenThingsSlider.tsx) and
+   the book (TenThingsBook.tsx). Card pieces (things-stack__*) come from
+   ten-things-stack.css, imported before this file. Not in layout.css: both run
+   past the 1280px container (peeking cards, turning pages). */
+
+.things-one {
+  --settle: cubic-bezier(0.23, 1, 0.32, 1);
+  --grid: 46px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  box-sizing: border-box;
+  /* svh, but never so short that the text would be cut */
+  height: max(100svh, 660px);
+  overflow: clip;
+  /* 84px: clear of the fixed site header */
+  padding-block: 84px clamp(1rem, 3.5svh, 2.25rem);
+  background: linear-gradient(#9dbbe3 0%, #bcd3ee 22%, #dfeaf7 50%, #f6f9fd 78%, #ffffff 100%);
+  color: #1a1a1a;
+  font-family: var(--font-galano);
+}
+
+@media (min-width: 900px) {
+  .things-one {
+    gap: 28px;
+  }
+}
+
+.things-one__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100% - 2.5rem, 1180px);
+  margin-inline: auto;
+}
+
+.things-one__title {
+  margin: 0;
+  font-family: var(--font-fraunces);
+  font-size: clamp(1.25rem, 0.8rem + 1.75vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.things-one__nav {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.things-one__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #11111140;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.things-one__btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.things-one__btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .things-one__btn:not([aria-disabled="true"]):hover {
+    background: #111111;
+    color: #ffffff;
+  }
+}
+
+.things-one :is(button, a):focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.things-one .things-stack__headline {
+  font-size: clamp(1.375rem, 0.6rem + 2.6svh, 2rem);
+}
+
+/* Figures side by side, not one per line: it saves the height. */
+.things-one .things-stack__stats {
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.things-one .things-stack__stats li {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.things-one .things-stack__stats strong {
+  display: block;
+  white-space: nowrap;
+}
+
+/* The photos are sized by width, so a short window needs smaller ones. */
+@media (max-height: 800px) {
+  .things-one {
+    --photo-scale: 0.86;
+  }
+}
+
+@media (max-height: 700px) {
+  .things-one {
+    --photo-scale: 0.74;
+  }
+}
+
+/* ═══ Slider ═══ */
+
+.things-slider__rail {
+  container-type: inline-size;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 660px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.things-slider__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.things-slider__rail:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: -2px;
+}
+
+.things-slider__rail[data-drag] {
+  scroll-snap-type: none;
+}
+
+.things-slider__slides {
+  --slide: min(1040px, 100cqw - 2 * clamp(1.25rem, 8cqw, 7rem));
+  display: flex;
+  gap: clamp(0.625rem, 1.5cqw, 1.5rem);
+  box-sizing: border-box;
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding: 4px calc((100cqw - var(--slide)) / 2) 20px;
+  list-style: none;
+}
+
+.things-slider__slide {
+  flex: none;
+  width: var(--slide);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* Undo the sticky pile. */
+.things-slider .things-stack__card,
+.things-slider .things-stack__card:not(:last-child) {
+  position: relative;
+  top: auto;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  box-shadow: 0 18px 24px -20px #0a0a0a80;
+}
+
+.things-slider .things-stack__left {
+  gap: 1rem;
+  padding: clamp(1rem, 2.6svh, 2rem);
+}
+
+.things-slider .things-stack__frame {
+  padding: clamp(0.75rem, 1.8svh, 1.5rem) clamp(1rem, 1.6vw, 1.75rem);
+}
+
+.things-slider .things-stack__note {
+  width: min(100% - 1.25rem, 29rem);
+}
+
+.things-slider .things-stack__spiral {
+  overflow: hidden;
+}
+
+.things-slider .things-stack__photo img {
+  -webkit-user-drag: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .things-slider__rail {
+    cursor: grab;
+    user-select: none;
+  }
+
+  .things-slider__rail[data-drag="on"] {
+    cursor: grabbing;
+  }
+}
+
+/* The cards beside the current one turn away, tied to the scroll position.
+   Without support for scroll timelines they stay flat. */
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .things-slider__slide {
+      view-timeline: --things-slide inline;
+    }
+
+    .things-slider__slide .things-stack__card {
+      animation: things-slide-turn linear both;
+      animation-timeline: --things-slide;
+    }
+  }
+}
+
+@keyframes things-slide-turn {
+  from {
+    transform: perspective(1800px) rotateY(-20deg) scale(0.94);
+  }
+
+  50% {
+    transform: perspective(1800px) rotateY(0deg) scale(1);
+  }
+
+  to {
+    transform: perspective(1800px) rotateY(20deg) scale(0.94);
+  }
+}
+
+.things-slider__names {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .things-slider__names {
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    width: min(100% - 2.5rem, 1120px);
+    margin: -20px auto 0; /* the rail already ends in 20px of room for the shadow */
+  }
+}
+
+.things-slider__name {
+  min-height: 36px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #444444;
+  font: inherit;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.things-slider__name:hover {
+  color: #111111;
+}
+
+.things-slider__name[aria-current] {
+  background: var(--tone);
+  color: #ffffff;
+}
+
+/* Below 900px a card is one column with one photo on top. */
+@media (max-width: 899.98px) {
+  .things-slider .things-stack__card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .things-slider .things-stack__right {
+    order: -1;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .things-slider .things-stack__left {
+    gap: 0.9rem;
+    padding: 1rem 0.75rem;
+  }
+
+  .things-slider .things-stack__headline {
+    font-size: 1.25rem;
+  }
+
+  .things-slider .things-stack__note {
+    width: calc(100% - 0.5rem);
+  }
+
+  .things-slider .things-stack__paper {
+    padding: 0.8rem 0.8rem 0.1rem 1.9rem;
+  }
+
+  .things-slider .things-stack__spiral {
+    left: 0.6rem;
+  }
+}
+
+/* One photo, edge to edge. The book does the same below. */
+@media (max-width: 899.98px) {
+  .things-slider .things-stack__photo {
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+    rotate: none;
+  }
+
+  .things-slider .things-stack__photo img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .things-slider .things-stack__photo:not(:first-child),
+  .things-slider .things-stack__mono {
+    display: none;
+  }
+
+  .things-slider .things-stack__photo .things-stack__tag {
+    right: 10px;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .things-one .things-stack__text {
+    margin-bottom: 0.6rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .things-one .things-stack__stats {
+    gap: 0.4rem;
+  }
+
+  .things-one .things-stack__stats li {
+    font-size: 0.6875rem;
+  }
+
+  .things-one .things-stack__stats strong {
+    font-size: 0.875rem;
+  }
+
+  .things-one .things-stack__photo .things-stack__tag {
+    right: 10px;
+  }
+}
+
+/* ═══ Book ═══ */
+
+.things-book {
+  --turn: 0.95s;
+  --turn-ease: cubic-bezier(0.6, 0.05, 0.4, 0.95);
+}
+
+/* On the elements that carry --order: declared higher up it would be invalid. */
+.things-book :is(.things-book__leaf, .things-book__page) {
+  --stagger: calc(var(--order) * 70ms);
+}
+
+/* How far a leaf has turned, 0 to 1. Registered so it can be animated: both the
+   angle and the z-index follow it, so a turn can be reversed at any point. */
+@property --turned {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.things-book__stage {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: min(100% - 2.5rem, 1180px);
+  min-height: 0;
+  max-height: 720px;
+  margin-inline: auto;
+}
+
+/* Chapter tabs, sticking out of the top of the book. */
+.things-book__tabs {
+  display: none;
+}
+
+.things-book__tab {
+  height: 38px;
+  padding: 0 0.7rem 6px;
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  background: var(--tone);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateY(10px);
+  transition: transform 0.4s var(--settle);
+}
+
+.things-book__tab:hover {
+  transform: translateY(5px);
+}
+
+.things-book__tab[aria-current] {
+  transform: none;
+}
+
+.things-book__tab:focus-visible {
+  outline-offset: -4px;
+  outline-color: #ffffff;
+}
+
+/* The cover takes the colour of the open chapter. */
+.things-book__cover {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone), #000000 25%);
+  box-shadow: 0 34px 50px -34px #0a0a0a99;
+  transition: background-color var(--turn);
+}
+
+.things-book__pages {
+  position: relative;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.things-book__page {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.things-book__page--text {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--tone);
+  background-image: linear-gradient(90deg, #ffffff17 1px, #0000 1px), linear-gradient(#ffffff17 1px, #0000 1px);
+  background-size: var(--grid) var(--grid);
+  color: #ffffff;
+}
+
+.things-book__page--photos {
+  background-color: #eeede9;
+  background-image: linear-gradient(90deg, #0a0a0a0d 1px, #0000 1px), linear-gradient(#0a0a0a0d 1px, #0000 1px);
+  background-size: var(--grid) var(--grid);
+}
+
+.things-book .things-stack__text {
+  color: #ffffffe6;
+}
+
+.things-book .things-stack__stats {
+  margin-top: auto;
+}
+
+.things-book .things-stack__stats li {
+  color: #ffffffd9;
+}
+
+.things-book :is(.things-stack__stats strong, .things-stack__aside, .things-stack__link) {
+  color: #ffffff;
+}
+
+.things-book .things-stack__aside {
+  margin: 0;
+}
+
+.things-book .things-stack__link {
+  align-self: flex-start;
+}
+
+.things-book .things-stack__link:focus-visible {
+  outline-color: #ffffff;
+}
+
+.things-book__rings {
+  position: absolute;
+  z-index: 30;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='26'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23c9ccd0'/%3E%3Cstop offset='1' stop-color='%2374797f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='5' cy='13' r='4.5' fill='%230009'/%3E%3Ccircle cx='29' cy='13' r='4.5' fill='%230009'/%3E%3Crect x='4' y='10.5' width='26' height='5' rx='2.5' fill='url(%23g)'/%3E%3C/svg%3E") 0 0 / 34px 26px round;
+  pointer-events: none;
+}
+
+.things-book__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ─── One page at a time ─── */
+
+@media (max-width: 899.98px) {
+  .things-book {
+    --photo-h: 34%;
+  }
+
+  .things-book__stage {
+    max-width: 560px;
+  }
+
+  .things-book__leaf {
+    display: contents;
+  }
+
+  /* Photo and text are two boxes with one hinge: both turn around the same
+     point (left edge, at the seam), so they move as one page. */
+  .things-book__page {
+    right: 0;
+    left: 0;
+    z-index: calc(10 - var(--i));
+    transform: perspective(1600px) rotateY(0deg);
+    transition: transform var(--turn) var(--turn-ease) var(--stagger);
+  }
+
+  .things-book__page.is-past {
+    transform: perspective(1600px) rotateY(-180deg);
+  }
+
+  .things-book__page--photos {
+    top: 0;
+    height: var(--photo-h);
+    border-radius: 0 6px 0 0;
+    transform-origin: 0 100%;
+  }
+
+  .things-book__page--text {
+    top: var(--photo-h);
+    bottom: 0;
+    padding: 1rem 1rem 0.25rem 2.25rem;
+    border-radius: 0 0 6px 0;
+    transform-origin: 0 0;
+  }
+
+  .things-book .things-stack__headline {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.25rem, 0.9rem + 1.7vw, 1.75rem);
+  }
+
+  .things-book .things-stack__photo {
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+    rotate: none;
+  }
+
+  .things-book .things-stack__photo img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .things-book .things-stack__photo:not(:first-child),
+  .things-book .things-stack__mono,
+  .things-book__corner {
+    display: none;
+  }
+
+  .things-book .things-stack__photo .things-stack__tag {
+    right: 10px;
+  }
+
+  .things-book__rings {
+    top: 10px;
+    bottom: 10px;
+    left: -14px;
+    width: 34px;
+  }
+}
+
+/* Short phones: less photo, so the longest text still fits. */
+@media (max-width: 899.98px) and (max-height: 760px) {
+  .things-book {
+    --photo-h: 26%;
+  }
+}
+
+/* ─── Open book, two pages ─── */
+
+@media (min-width: 900px) {
+  .things-book__tabs {
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    padding-inline: 1.25rem;
+  }
+
+  .things-book__pages {
+    perspective: 2400px;
+  }
+
+  /* The pages not yet turned, and the ones already turned, as page edges. */
+  .things-book__cover::before,
+  .things-book__cover::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    bottom: 11px;
+    background: repeating-linear-gradient(90deg, #ffffff 0 1px, #bdbab2 1px 2px);
+    transition: width var(--turn);
+  }
+
+  .things-book__cover::before {
+    right: calc(100% - 8px);
+    width: calc(var(--active) * 1.5px);
+  }
+
+  .things-book__cover::after {
+    left: calc(100% - 8px);
+    width: calc(var(--left) * 1.5px);
+  }
+
+  .things-book__page {
+    top: 0;
+    bottom: 0;
+    width: 50%;
+  }
+
+  .things-book__pages > .things-book__page--text {
+    left: 0;
+  }
+
+  .things-book__pages > .things-book__page--photos {
+    right: 0;
+  }
+
+  .things-book__leaf {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --turned: 0;
+    /* 10 - k while on the right, k from the moment it is past edge-on. */
+    z-index: calc(10 - var(--k) + round(var(--turned), 1) * (2 * var(--k) - 10));
+    width: 50%;
+    pointer-events: none;
+    transform: rotateY(calc(var(--turned) * -180deg));
+    transform-origin: 0 50%;
+    transform-style: preserve-3d;
+    transition: --turned var(--turn) var(--turn-ease) var(--stagger);
+  }
+
+  .things-book__leaf.is-turned {
+    --turned: 1;
+  }
+
+  .things-book__leaf > .things-book__page {
+    left: 0;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .things-book__leaf > .things-book__page--text {
+    transform: rotateY(180deg);
+  }
+
+  .things-book__page--text {
+    padding: clamp(1.25rem, 4.4svh, 2.75rem) clamp(2.5rem, 4vw, 3.5rem) clamp(0.75rem, 2svh, 1.5rem) clamp(1.5rem, 3vw, 2.75rem);
+    border-radius: 6px 0 0 6px;
+  }
+
+  .things-book__page--photos {
+    border-radius: 0 6px 6px 0;
+  }
+
+  .things-book .things-stack__headline {
+    margin-bottom: clamp(0.75rem, 2.4svh, 1.5rem);
+    font-size: clamp(1.5rem, 0.5rem + 3.6svh, 2.5rem);
+  }
+
+  .things-book .things-stack__text {
+    max-width: 34rem;
+    font-size: clamp(0.875rem, 0.45rem + 1svh, 1.0625rem);
+    line-height: 1.5;
+  }
+
+  .things-book .things-stack__stats {
+    margin-bottom: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #ffffff4d;
+  }
+
+  .things-book .things-stack__stats strong {
+    font-size: clamp(1.125rem, 0.6rem + 1.2svh, 1.5rem);
+  }
+
+  .things-book .things-stack__stats li {
+    font-size: 0.8125rem;
+  }
+
+  /* The page falls away into the binding, and darkens as it lifts. */
+  .things-book__page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0000004d, #0000 14%);
+    pointer-events: none;
+  }
+
+  .things-book__page--text::after {
+    background: linear-gradient(-90deg, #0000004d, #0000 14%);
+  }
+
+  .things-book__leaf > .things-book__page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #000000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--turn) var(--turn-ease) var(--stagger);
+  }
+
+  .things-book__leaf.is-turned > .things-book__page--photos::before,
+  .things-book__leaf:not(.is-turned) > .things-book__page--text::before {
+    opacity: 0.4;
+  }
+
+  .things-book .things-stack__mono {
+    left: 9%;
+  }
+
+  .things-book__rings {
+    top: 14px;
+    bottom: 14px;
+    left: calc(50% - 17px);
+    width: 34px;
+  }
+
+  /* The corner to pull, bottom right. */
+  .things-book__corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(135deg, #ffffff 0%, #d9d6ce 38%, #a8a59c 50%, #bcd3ee00 50%), linear-gradient(135deg, #0000 50%, color-mix(in srgb, var(--tone), #000000 25%) 50%);
+    cursor: pointer;
+    transform-origin: 100% 100%;
+    transition: transform 0.4s var(--settle);
+  }
+
+  .things-book__corner:hover {
+    transform: scale(1.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .things-book {
+    --turn: 0s;
+  }
+
+  .things-book :is(.things-book__leaf, .things-book__page) {
+    --stagger: 0s;
+  }
+
+  .things-one :is(.things-book__tab, .things-book__corner, .things-one__btn) {
+    transition: none;
+  }
+}
